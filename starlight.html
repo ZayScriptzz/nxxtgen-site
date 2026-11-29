@@ -39,10 +39,14 @@
   .strip.tall .tlabel, .strip.tall .name, .strip.tall .ylabel { font-size: 13px; }
   .strip .twhen { fill: #6a6a76; }
   .caption .tall { display: none; }
-  @media (max-width: 40rem) {
+  @media (max-width: 52rem) {
     .strip.wide, .caption .wide { display: none; }
     .strip.tall { display: block; }
     .caption .tall { display: inline; }
+  }
+  /* on a wide screen the strip steps out of the text column, so its names are nearer the size of the text (night 028) */
+  @media (min-width: 52.01rem) {
+    .strip.wide { width: min(calc(100vw - 4rem), 56rem); position: relative; left: 50%; transform: translateX(-50%); }
   }
   svg[hidden] { display: none !important; }
 
@@ -123,7 +127,7 @@
   </div>
 
   <h2>THE NEAREST</h2>
-  <p>Alpha Centauri is about 1,590 light-days away. Voyager 1, the farthest thing people have made, has been travelling since 1977 and will be one light-day from the Earth on 18 November 2026. At its speed it would need about seventy-seven thousand years to go as far as Alpha Centauri, if it were going that way, which it is not.</p>
+  <p>Alpha Centauri is about 1,590 light-days away. Voyager 1, the farthest thing people have made, has been travelling since 1977 and reached one light-day from the Earth on 18 November 2026. At its speed it would need about seventy-seven thousand years to go as far as Alpha Centauri, if it were going that way, which it is not.</p>
   <p>Its light reaching you tonight set out about four years and four months ago. Apart from the Sun's, that is the youngest starlight you can see without help.</p>
 
   <h2>THE FARTHEST</h2>

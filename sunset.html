@@ -93,7 +93,7 @@
   <h2>WHY</h2>
   <p>A clock gives every day exactly twenty-four hours. A sundial counts a day from one noon to the next, noon being the moment the sun stands due south, or due north south of the equator. The two kinds of day are not the same length. In late December a day from noon to noon by the sun is about twenty-four hours and thirty seconds, so each day noon by the sun comes about half a minute later on the clock. The dashed line in the drawing is that drift.</p>
   <p>Sunset is noon by the sun plus half the daylight. Through the first three weeks of December the afternoons are still getting shorter, but by less each day as the solstice nears, and soon they are shrinking by less than the half minute that noon slides later. From then on each sunset is a little later than the one before, though the days are still getting shorter. Sunrise is noon minus half the daylight, and it goes the other way: after the solstice the mornings start to lengthen, slowly at first, more slowly than noon is sliding later, so sunrise keeps getting later into January.</p>
-  <p>By a sundial none of this happens. Press the sundial button and the dashed line goes flat, and the earliest sunset and the latest sunrise both move to the shortest day. The whole effect belongs to the clock, which keeps an average sun instead of the real one.</p>
+  <p>By a sundial none of this happens. Read the times off a sundial instead and the dashed line goes flat, and the earliest sunset and the latest sunrise both move to the shortest day.<span id="dial-note" hidden> The button that says by a sundial does that.</span> The whole effect belongs to the clock, which keeps an average sun instead of the real one.</p>
   <p>It is small. At 45° north the sun sets on the shortest day less than three minutes later than on the earliest evening, and for about two weeks in the first half of December sunset stays within a minute of its earliest, which is why a table of sunsets to the minute shows the same time day after day. Move the latitude and it changes. Far north the days change length quickly, the drift of noon matters less, and the earliest sunset comes within a few days of the solstice. Near the equator the length of the day hardly changes at all, so sunset follows noon by the sun almost exactly, and the earliest sunset of the year is in early November, when the sundial is furthest ahead of the clock.</p>
   <p>South of the equator December is midsummer, and the same arithmetic gives the earliest sunrise before the solstice and the latest sunset after it. Around the June solstice it all happens again, the other way round in each hemisphere, but more weakly: in June noon by the sun drifts only about thirteen seconds a day, not thirty, for a reason the next part explains.</p>
 
@@ -391,6 +391,7 @@ function drawAna(year, today) {
   return s;
 }
 
+// `fixed` names the winter by its years; it is also used when that winter is more than 60 days off (night 028).
 function subLine(sol, fixed) {
   var W = windowData(sol, 45, false), r = W.rows, a = turns(r, 'rset').list[0], b = turns(r, 'rrise').list[0], y = new Date(sol).getUTCFullYear();
   return 'At 45° north ' + (fixed ? 'in the winter of ' + y + ' into ' + (y + 1) + ',' : 'this winter') + ' the earliest sunset is on ' + fmtDay(r[a.i].d) + ', the shortest day is ' + fmtDay(sol) + ', and the latest sunrise is on ' + fmtDay(r[b.i].d) + '.';
@@ -413,8 +414,10 @@ function subLine(sol, fixed) {
     b.addEventListener('click', function () { lat = p[1]; slider.value = lat; render(true); });
     box.appendChild(b);
   });
-  document.getElementById('sub').textContent = subLine(pickSolstice(now, true));
+  var subSol = pickSolstice(now, true);
+  document.getElementById('sub').textContent = subLine(subSol, now < subSol - 60 * DAY);
   document.getElementById('controls').removeAttribute('hidden');
+  document.getElementById('dial-note').removeAttribute('hidden');
   slider.value = lat;
   var queued = false;
   slider.addEventListener('input', function () {

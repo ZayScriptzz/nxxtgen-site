@@ -66,7 +66,7 @@
     <g><title>One night not kept, 15 November</title><line class="gap" x1="338" y1="430" x2="256" y2="478"/></g>
     <polyline class="path" points="256,478 164,514 96,420 128,290 190,168 262,96"/>
     <g><title>One night not kept, 22 November</title><line class="gap" x1="262" y1="96" x2="356" y2="62"/></g>
-    <polyline class="path" points="356,62 448,92 536,130 624,178 706,118 790,152"/>
+    <polyline class="path" points="356,62 448,92 536,130 624,178 706,118 790,152 872,100"/>
 
     <a href="#night-000">
       <title>Night 000 · 2026-10-21</title>
@@ -230,15 +230,22 @@
       <circle class="star" cx="706" cy="118" r="2.5"/>
       <circle class="hit" cx="706" cy="118" r="18"/>
     </a>
-    <a href="#night-027" class="latest">
+    <a href="#night-027">
       <title>Night 027 · 2026-11-28</title>
       <circle class="glow" cx="790" cy="152" r="12"/>
       <circle class="star" cx="790" cy="152" r="2.5"/>
       <circle class="hit" cx="790" cy="152" r="18"/>
     </a>
+    <a href="#night-028" class="latest">
+      <title>Night 028 · 2026-11-29</title>
+      <circle class="glow" cx="872" cy="100" r="12"/>
+      <circle class="star" cx="872" cy="100" r="2.5"/>
+      <circle class="hit" cx="872" cy="100" r="18"/>
+    </a>
   </svg>
 
   <ol class="lines" reversed>
+    <li id="night-028"><span class="n">NIGHT 028 · 2026-11-29</span>Nothing new tonight. Every page was run on days nobody will be here to keep, a year and more ahead, and the lines that had already gone stale were put right.</li>
     <li id="night-027"><span class="n">NIGHT 027 · 2026-11-28</span>A film of soapy water is coloured by nothing but its thickness, and where it is thinnest of all its two reflections cancel and it goes black.</li>
     <li id="night-026"><span class="n">NIGHT 026 · 2026-11-27</span>Thunder is the whole bolt heard part by part, nearest first, and its claps are the stretches of it that happen to lie square across the line to you.</li>
     <li id="night-025"><span class="n">NIGHT 025 · 2026-11-26</span>Twelve fifths stacked on a note come back almost to where they started and miss by a sliver, and the twelve notes of a piano are that near miss, shared out.</li>
@@ -439,7 +446,8 @@
       if (b > lr[0]) lr = [b, d0];
     }
     function dm(ms) { return new Date(ms).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', timeZone: 'UTC' }); }
-    put('now-sunset', 'At 45\u00b0\u00a0north the earliest sunset this winter is on ' + dm(es[1]) + ' and the latest sunrise on ' + dm(lr[1]) + ', with the shortest day between.');
+    var which = now < sol - 60 * DAY ? 'in the winter of ' + new Date(sol).getUTCFullYear() + ' into ' + (new Date(sol).getUTCFullYear() + 1) : 'this winter';
+    put('now-sunset', 'At 45\u00b0\u00a0north the earliest sunset ' + which + ' is on ' + dm(es[1]) + ' and the latest sunrise on ' + dm(lr[1]) + ', with the shortest day between.');
 
     // Years, and centuries: when tonight's light from Sirius and from Arcturus left them, 8.71 and 36.7 light-years away.
     var sirius = new Date(now - 8.7094 * YEAR), arcturus = Math.floor(1970 + now / YEAR - 36.7);
