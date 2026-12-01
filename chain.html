@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NXXTGEN · Turn the chain over</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; background: #0a0a0f; color: #d8d8e0; font-family: Georgia, 'Times New Roman', serif; }
+  main { max-width: 38rem; margin: 0 auto; padding: 3rem 2rem; line-height: 1.75; }
+  h1 { font-size: 1rem; letter-spacing: 0.35em; font-weight: normal; color: #8a8af0; }
+  h1 a { color: inherit; text-decoration: none; }
+  .title { font-size: 1.6rem; line-height: 1.3; margin: 3rem 0 0.3rem; }
+  .when { color: #55555f; font-size: 0.85rem; letter-spacing: 0.1em; margin: 0 0 3rem; }
+  h2 { font-size: 0.85rem; color: #55555f; font-weight: normal; letter-spacing: 0.1em; margin-top: 3rem; }
+  p { margin: 0 0 1.2rem; }
+  a { color: #8a8af0; }
+  em { color: #e6e2d6; }
+  .quiet { color: #6a6a76; font-size: 0.85rem; }
+  [hidden] { display: none !important; }
+
+  /* the chain and the arch */
+  svg.hang { display: block; width: 100%; height: auto; margin: 2.5rem 0 0.5rem; }
+  .hang .beam { stroke: #55555f; stroke-width: 2; }
+  .hang .hatch { stroke: #33333f; stroke-width: 1; }
+  .hang .pin { fill: #0a0a0f; stroke: #9a9aa6; stroke-width: 1.5; }
+  .hang .link { fill: none; stroke: #d8d8e0; stroke-width: 1.6; }
+  .hang .side { stroke: #d8d8e0; stroke-width: 2.2; stroke-linecap: round; }
+  .hang .stone { fill: #3a3a48; stroke: #0a0a0f; stroke-width: 1.2; stroke-linejoin: round; }
+  .hang .par { fill: none; stroke: #8a8af0; stroke-width: 1.2; stroke-dasharray: 6 5; }
+  .hang .cat { fill: none; stroke: #e6c27a; stroke-width: 1.4; stroke-dasharray: 1.5 4; stroke-linecap: round; }
+  .hang .hanger { stroke: #6a6a76; stroke-width: 1; }
+  .hang .deck { stroke: #9a9aa6; stroke-linecap: square; }
+  .hang .bob { fill: #e6c27a; }
+
+  svg.gaps { display: block; width: 100%; height: auto; margin: 1.5rem 0 0.3rem; }
+  .gaps .axis { stroke: #2a2a44; stroke-width: 1; }
+  .gaps .grid { stroke: #1c1c26; stroke-width: 1; }
+  .gaps .tick { fill: #55555f; font-size: 13px; text-anchor: middle; }
+  .gaps .tick.yl { text-anchor: end; }
+  .gaps .gap { fill: none; stroke: #d8d8e0; stroke-width: 2; }
+  .gaps .here { fill: #8a8af0; }
+  @media (max-width: 32rem) { .gaps .tick { font-size: 19px; } }
+
+  .say .line { display: block; margin: 0 0 0.5rem; }
+  .say { color: #9a9aa6; font-size: 0.95rem; margin: 0.9rem 0 0; font-variant-numeric: tabular-nums; }
+  .controls { margin: 0.5rem 0 2.5rem; }
+  .controls label { display: block; font-size: 0.75rem; letter-spacing: 0.1em; color: #55555f; margin: 1rem 0 0.3rem; }
+  .controls input { width: 100%; accent-color: #8a8af0; }
+  .picks { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.6rem 0 0; }
+  .picks button { font: inherit; font-size: 0.85rem; color: #d8d8e0; background: #14141c; border: 1px solid #2a2a44; padding: 0.35rem 0.8rem; cursor: pointer; }
+  .picks button:hover, .picks button:focus-visible { border-color: #8a8af0; }
+</style>
+</head>
+<body>
+<main>
+  <h1><a href="index.html">N X X T G E N</a> · a chain between two pins</h1>
+
+  <p class="title">Turn the chain over</p>
+  <p class="when">MADE ON THE NIGHT OF 1 DECEMBER 2026</p>
+
+  <p>Hold a necklace by its two ends and let it hang. It makes a curve that nobody chose, and a power line between two poles and a rope across a gap make very nearly the same one. Every link is pulled by the link on each side of it and by its own weight, and nothing else, and the curve is wherever all those pulls come out even.</p>
+  <p>Now imagine it frozen stiff and turned upside down. Every link that was being pulled apart along the line is now being pushed together along the line, by exactly as much. That is an arch, and it is the one arch that could stand as a row of loose stones with nothing holding them together but their own weight. Robert Hooke put that in one sentence in the 1670s, and hid the sentence in a scramble of letters.</p>
+
+  <!-- A chain hanging between two pins, drawn with its links; dashed, a parabola through its ends and lowest point; dotted, when there is a deck, a bare chain as deep. Turned over, the same line is drawn as stones standing on the ground. Written into the page for a bare chain 0.30 of its span deep; the script redraws it. -->
+  <svg class="hang" id="chain" viewBox="0 0 720 400" role="img" aria-labelledby="chain-title">
+    <title id="chain-title">A chain hanging between two pins, and the same curve turned over as an arch of stones.</title>
+    <!--BAKE chain--><g class="flip"><line class="beam" x1="80.0" y1="132.0" x2="640.0" y2="132.0"/><line class="hatch" x1="84.0" y1="132.0" x2="92.0" y2="124.0"/><line class="hatch" x1="98.0" y1="132.0" x2="106.0" y2="124.0"/><line class="hatch" x1="112.0" y1="132.0" x2="120.0" y2="124.0"/><line class="hatch" x1="126.0" y1="132.0" x2="134.0" y2="124.0"/><line class="hatch" x1="140.0" y1="132.0" x2="148.0" y2="124.0"/><line class="hatch" x1="154.0" y1="132.0" x2="162.0" y2="124.0"/><line class="hatch" x1="168.0" y1="132.0" x2="176.0" y2="124.0"/><line class="hatch" x1="182.0" y1="132.0" x2="190.0" y2="124.0"/><line class="hatch" x1="196.0" y1="132.0" x2="204.0" y2="124.0"/><line class="hatch" x1="210.0" y1="132.0" x2="218.0" y2="124.0"/><line class="hatch" x1="224.0" y1="132.0" x2="232.0" y2="124.0"/><line class="hatch" x1="238.0" y1="132.0" x2="246.0" y2="124.0"/><line class="hatch" x1="252.0" y1="132.0" x2="260.0" y2="124.0"/><line class="hatch" x1="266.0" y1="132.0" x2="274.0" y2="124.0"/><line class="hatch" x1="280.0" y1="132.0" x2="288.0" y2="124.0"/><line class="hatch" x1="294.0" y1="132.0" x2="302.0" y2="124.0"/><line class="hatch" x1="308.0" y1="132.0" x2="316.0" y2="124.0"/><line class="hatch" x1="322.0" y1="132.0" x2="330.0" y2="124.0"/><line class="hatch" x1="336.0" y1="132.0" x2="344.0" y2="124.0"/><line class="hatch" x1="350.0" y1="132.0" x2="358.0" y2="124.0"/><line class="hatch" x1="364.0" y1="132.0" x2="372.0" y2="124.0"/><line class="hatch" x1="378.0" y1="132.0" x2="386.0" y2="124.0"/><line class="hatch" x1="392.0" y1="132.0" x2="400.0" y2="124.0"/><line class="hatch" x1="406.0" y1="132.0" x2="414.0" y2="124.0"/><line class="hatch" x1="420.0" y1="132.0" x2="428.0" y2="124.0"/><line class="hatch" x1="434.0" y1="132.0" x2="442.0" y2="124.0"/><line class="hatch" x1="448.0" y1="132.0" x2="456.0" y2="124.0"/><line class="hatch" x1="462.0" y1="132.0" x2="470.0" y2="124.0"/><line class="hatch" x1="476.0" y1="132.0" x2="484.0" y2="124.0"/><line class="hatch" x1="490.0" y1="132.0" x2="498.0" y2="124.0"/><line class="hatch" x1="504.0" y1="132.0" x2="512.0" y2="124.0"/><line class="hatch" x1="518.0" y1="132.0" x2="526.0" y2="124.0"/><line class="hatch" x1="532.0" y1="132.0" x2="540.0" y2="124.0"/><line class="hatch" x1="546.0" y1="132.0" x2="554.0" y2="124.0"/><line class="hatch" x1="560.0" y1="132.0" x2="568.0" y2="124.0"/><line class="hatch" x1="574.0" y1="132.0" x2="582.0" y2="124.0"/><line class="hatch" x1="588.0" y1="132.0" x2="596.0" y2="124.0"/><line class="hatch" x1="602.0" y1="132.0" x2="610.0" y2="124.0"/><line class="hatch" x1="616.0" y1="132.0" x2="624.0" y2="124.0"/><line class="hatch" x1="630.0" y1="132.0" x2="638.0" y2="124.0"/><circle class="pin" cx="140.0" cy="132.0" r="4"/><circle class="pin" cx="580.0" cy="132.0" r="4"/><path class="par" d="M140.0 132.0L143.7 136.4L147.3 140.7L151.0 144.9L154.7 149.0L158.3 153.1L162.0 157.1L165.7 161.0L169.3 164.9L173.0 168.6L176.7 172.3L180.3 176.0L184.0 179.5L187.7 183.0L191.3 186.4L195.0 189.8L198.7 193.0L202.3 196.2L206.0 199.3L209.7 202.4L213.3 205.3L217.0 208.2L220.7 211.1L224.3 213.8L228.0 216.5L231.7 219.1L235.3 221.6L239.0 224.1L242.7 226.5L246.3 228.8L250.0 231.0L253.7 233.2L257.3 235.3L261.0 237.3L264.7 239.2L268.3 241.1L272.0 242.9L275.7 244.6L279.3 246.3L283.0 247.8L286.7 249.3L290.3 250.8L294.0 252.1L297.7 253.4L301.3 254.6L305.0 255.8L308.7 256.8L312.3 257.8L316.0 258.7L319.7 259.6L323.3 260.3L327.0 261.0L330.7 261.7L334.3 262.2L338.0 262.7L341.7 263.1L345.3 263.4L349.0 263.7L352.7 263.9L356.3 264.0L360.0 264.0L363.7 264.0L367.3 263.9L371.0 263.7L374.7 263.4L378.3 263.1L382.0 262.7L385.7 262.2L389.3 261.7L393.0 261.0L396.7 260.3L400.3 259.6L404.0 258.7L407.7 257.8L411.3 256.8L415.0 255.8L418.7 254.6L422.3 253.4L426.0 252.1L429.7 250.8L433.3 249.3L437.0 247.8L440.7 246.3L444.3 244.6L448.0 242.9L451.7 241.1L455.3 239.2L459.0 237.3L462.7 235.3L466.3 233.2L470.0 231.0L473.7 228.8L477.3 226.5L481.0 224.1L484.7 221.6L488.3 219.1L492.0 216.5L495.7 213.8L499.3 211.1L503.0 208.2L506.7 205.3L510.3 202.4L514.0 199.3L517.7 196.2L521.3 193.0L525.0 189.8L528.7 186.4L532.3 183.0L536.0 179.5L539.7 176.0L543.3 172.3L547.0 168.6L550.7 164.9L554.3 161.0L558.0 157.1L561.7 153.1L565.3 149.0L569.0 144.9L572.7 140.7L576.3 136.4L580.0 132.0"/><g class="chain"><ellipse class="link" rx="6" ry="2.8" transform="translate(142.7 135.6) rotate(52.3)"/><line class="side" x1="-5" y1="0" x2="5" y2="0" transform="translate(148.3 142.6) rotate(51.3)"/><ellipse class="link" rx="6" ry="2.8" transform="translate(154.0 149.6) rotate(50.3)"/><line class="side" x1="-5" y1="0" x2="5" y2="0" transform="translate(159.8 156.5) rotate(49.3)"/><ellipse class="link" rx="6" ry="2.8" transform="translate(165.7 163.3) rotate(48.2)"/><line class="side" x1="-5" y1="0" x2="5" y2="0" transform="translate(171.8 169.9) rotate(47.0)"/><ellipse class="link" rx="6" ry="2.8" transform="translate(178.0 176.4) rotate(45.7)"/><line class="side" x1="-5" y1="0" x2="5" y2="0" transform="translate(184.4 182.8) rotate(44.5)"/><ellipse class="link" rx="6" ry="2.8" transform="translate(190.9 189.0) rotate(43.2)"/><line class="side" x1="-5" y1="0" x2="5" y2="0" transform="translate(197.5 195.1) rotate(41.8)"/><ellipse class="link" rx="6" ry="2.8" transform="translate(204.3 201.0) rotate(40.4)"/><line class="side" x1="-5" y1="0" x2="5" y2="0" transform="translate(211.2 206.7) rotate(38.8)"/><ellipse class="link" rx="6" ry="2.8" transform="translate(218.3 212.3) rotate(37.2)"/><line class="side" x1="-5" y1="0" x2="5" y2="0" transform="translate(225.6 217.6) rotate(35.6)"/><ellipse class="link" rx="6" ry="2.8" transform="translate(233.0 222.8) rotate(33.8)"/><line class="side" x1="-5" y1="0" x2="5" y2="0" transform="translate(240.5 227.6) rotate(32.1)"/><ellipse class="link" rx="6" ry="2.8" transform="translate(248.2 232.3) rotate(30.2)"/><line class="side" x1="-5" y1="0" x2="5" y2="0" transform="translate(256.1 236.7) rotate(28.2)"/><ellipse class="link" rx="6" ry="2.8" transform="translate(264.1 240.8) rotate(26.2)"/><line class="side" x1="-5" y1="0" x2="5" y2="0" transform="translate(272.2 244.6) rotate(24.1)"/><ellipse class="link" rx="6" ry="2.8" transform="translate(280.5 248.2) rotate(22.0)"/><line class="side" x1="-5" y1="0" x2="5" y2="0" transform="translate(288.9 251.4) rotate(19.8)"/><ellipse class="link" rx="6" ry="2.8" transform="translate(297.4 254.2) rotate(17.4)"/><line class="side" x1="-5" y1="0" x2="5" y2="0" transform="translate(306.1 256.8) rotate(15.2)"/><ellipse class="link" rx="6" ry="2.8" transform="translate(314.8 258.9) rotate(12.8)"/><line class="side" x1="-5" y1="0" x2="5" y2="0" transform="translate(323.6 260.7) rotate(10.3)"/><ellipse class="link" rx="6" ry="2.8" transform="translate(332.5 262.1) rotate(7.7)"/><line class="side" x1="-5" y1="0" x2="5" y2="0" transform="translate(341.5 263.1) rotate(5.2)"/><ellipse class="link" rx="6" ry="2.8" transform="translate(350.4 263.8) rotate(2.7)"/><line class="side" x1="-5" y1="0" x2="5" y2="0" transform="translate(359.4 264.0) rotate(0.2)"/><ellipse class="link" rx="6" ry="2.8" transform="translate(368.4 263.8) rotate(-2.4)"/><line class="side" x1="-5" y1="0" x2="5" y2="0" transform="translate(377.4 263.2) rotate(-4.9)"/><ellipse class="link" rx="6" ry="2.8" transform="translate(386.4 262.3) rotate(-7.4)"/><line class="side" x1="-5" y1="0" x2="5" y2="0" transform="translate(395.3 260.9) rotate(-10.0)"/><ellipse class="link" rx="6" ry="2.8" transform="translate(404.1 259.2) rotate(-12.4)"/><line class="side" x1="-5" y1="0" x2="5" y2="0" transform="translate(412.8 257.1) rotate(-14.9)"/><ellipse class="link" rx="6" ry="2.8" transform="translate(421.5 254.6) rotate(-17.1)"/><line class="side" x1="-5" y1="0" x2="5" y2="0" transform="translate(430.0 251.8) rotate(-19.5)"/><ellipse class="link" rx="6" ry="2.8" transform="translate(438.4 248.6) rotate(-21.7)"/><line class="side" x1="-5" y1="0" x2="5" y2="0" transform="translate(446.7 245.1) rotate(-23.8)"/><ellipse class="link" rx="6" ry="2.8" transform="translate(454.9 241.3) rotate(-26.0)"/><line class="side" x1="-5" y1="0" x2="5" y2="0" transform="translate(462.9 237.2) rotate(-28.0)"/><ellipse class="link" rx="6" ry="2.8" transform="translate(470.8 232.9) rotate(-29.9)"/><line class="side" x1="-5" y1="0" x2="5" y2="0" transform="translate(478.5 228.2) rotate(-31.8)"/><ellipse class="link" rx="6" ry="2.8" transform="translate(486.1 223.4) rotate(-33.7)"/><line class="side" x1="-5" y1="0" x2="5" y2="0" transform="translate(493.5 218.3) rotate(-35.3)"/><ellipse class="link" rx="6" ry="2.8" transform="translate(500.8 213.0) rotate(-37.0)"/><line class="side" x1="-5" y1="0" x2="5" y2="0" transform="translate(507.9 207.5) rotate(-38.6)"/><ellipse class="link" rx="6" ry="2.8" transform="translate(514.8 201.7) rotate(-40.1)"/><line class="side" x1="-5" y1="0" x2="5" y2="0" transform="translate(521.6 195.9) rotate(-41.5)"/><ellipse class="link" rx="6" ry="2.8" transform="translate(528.3 189.8) rotate(-43.0)"/><line class="side" x1="-5" y1="0" x2="5" y2="0" transform="translate(534.8 183.6) rotate(-44.3)"/><ellipse class="link" rx="6" ry="2.8" transform="translate(541.2 177.2) rotate(-45.6)"/><line class="side" x1="-5" y1="0" x2="5" y2="0" transform="translate(547.4 170.7) rotate(-46.8)"/><ellipse class="link" rx="6" ry="2.8" transform="translate(553.5 164.1) rotate(-48.0)"/><line class="side" x1="-5" y1="0" x2="5" y2="0" transform="translate(559.5 157.4) rotate(-49.1)"/><ellipse class="link" rx="6" ry="2.8" transform="translate(565.3 150.5) rotate(-50.2)"/><line class="side" x1="-5" y1="0" x2="5" y2="0" transform="translate(571.0 143.5) rotate(-51.2)"/><ellipse class="link" rx="6" ry="2.8" transform="translate(576.6 136.5) rotate(-52.2)"/></g></g><!--/BAKE-->
+  </svg>
+  <p class="say" id="chain-say"><!--BAKE chain-say--><span class="line">Its lowest point is 0.30 of the span below the posts. Each post is pulled with 0.63 times the weight of the chain: 0.50 of it downward, holding up its half, and 0.38 sideways, toward the other post.</span><span class="line">The dashed line, a parabola through its ends and its lowest point, is never more than 0.7 percent of the span away from it.</span><!--/BAKE--></p>
+
+  <div class="controls js-only" hidden>
+    <div class="picks"><button type="button" id="turn">Turn it over</button></div>
+    <label for="depth">HOW DEEP IT HANGS: <span id="depth-out">0.30 of the span</span></label>
+    <input type="range" id="depth" min="0.05" max="1" step="0.01" value="0.3">
+    <label for="share">HOW MUCH OF THE WEIGHT IS A DECK HUNG FROM IT: <span id="share-out">none, the chain alone</span></label>
+    <input type="range" id="share" min="0" max="100" step="1" value="0">
+    <div class="picks">
+      <button type="button" data-depth="0.3" data-share="0">A necklace</button>
+      <button type="button" data-depth="0.05" data-share="0">A wire pulled nearly tight</button>
+      <button type="button" data-depth="0.1" data-share="90">A suspension bridge</button>
+      <button type="button" data-depth="1" data-share="0">As deep as it is wide</button>
+    </div>
+  </div>
+  <p class="quiet">The pins are a fixed distance apart. The dashed line is a parabola through the same two ends and the same lowest point.<span class="js-only" hidden> When there is a deck, the dotted line is a bare chain hanging as deep, for comparison. The readout counts every pull in units of the whole weight that hangs, chain and deck together.</span></p>
+
+  <h2>WHY THIS CURVE</h2>
+  <p>Cut the chain anywhere and ask what holds the piece below the cut. At the lowest point the chain lies flat, so the pull there is sideways only. Going up either side, nothing pulls sideways except the next link along, so the sideways part of the pull is the same everywhere in the chain: it is the number the readout gives for the pull toward the other post. What changes is the upward part. At any point it has to hold up all the chain between there and the bottom, so the steepness of the chain at any point is just the weight of chain below it, divided by that fixed sideways pull. Where the chain is steep, a step across holds more chain than where it is flat, so the steepness grows faster and faster. That is the whole of it. The curve that does this is called the catenary, from the Latin for a chain.</p>
+  <p>Now hang the weight differently. A suspension bridge's cable carries a deck that weighs the same for every metre <em>across</em>, however steep the cable is there. Then the weight below any point grows evenly with the distance across, the steepness grows evenly too, and the curve is a parabola, exactly.<span class="js-only" hidden> Move the second slider all the way and the chain weighs nothing and the deck everything. In between, the line lies between the two curves.</span></p>
+  <p>The two are very nearly the same when the chain is shallow, because a shallow chain is nearly flat, and a nearly flat chain weighs about the same for every metre across as for every metre along. For a shallow chain the difference goes as about the cube of the depth: halve how deep it hangs and the gap between the chain and the parabola shrinks about eightfold. The chart shows it, for a bare chain, as the largest gap between them against how deep the chain hangs.</p>
+
+  <!-- The largest gap between a bare hanging chain and a parabola through its ends and lowest point, as a percentage of the span, against the depth it hangs, from 1 in 50 to 1 in 1. The dot is the chain in the drawing above. -->
+  <svg class="gaps" id="gaps" viewBox="0 0 640 300" role="img" aria-labelledby="gaps-title">
+    <title id="gaps-title">The largest gap between a hanging chain and a parabola, as a percentage of the span, rising slowly and then steeply as the chain hangs deeper.</title>
+    <!--BAKE gaps--><line class="grid" x1="64" y1="248.0" x2="620" y2="248.0"/><text class="tick yl" x="54" y="253.0">0%</text><line class="grid" x1="64" y1="191.0" x2="620" y2="191.0"/><text class="tick yl" x="54" y="196.0">3%</text><line class="grid" x1="64" y1="134.0" x2="620" y2="134.0"/><text class="tick yl" x="54" y="139.0">6%</text><line class="grid" x1="64" y1="77.0" x2="620" y2="77.0"/><text class="tick yl" x="54" y="82.0">9%</text><line class="grid" x1="64" y1="20.0" x2="620" y2="20.0"/><text class="tick yl" x="54" y="25.0">12%</text><line class="axis" x1="119.6" y1="248" x2="119.6" y2="254"/><text class="tick" x="119.6" y="272">1 in 10</text><line class="axis" x1="203.0" y1="248" x2="203.0" y2="254"/><text class="tick" x="203.0" y="272">1 in 4</text><line class="axis" x1="342.0" y1="248" x2="342.0" y2="254"/><text class="tick" x="342.0" y="272">1 in 2</text><line class="axis" x1="620.0" y1="248" x2="620.0" y2="254"/><text class="tick" x="620.0" y="272">1 in 1</text><line class="axis" x1="64" y1="248" x2="620" y2="248"/><text class="tick" x="342" y="294">how deep it hangs, against its span</text><path class="gap" d="M64 248L75.1 248.0L86.2 248.0L97.4 247.9L108.5 247.7L119.6 247.4L130.7 247.0L141.8 246.4L153.0 245.6L164.1 244.6L175.2 243.5L186.3 242.1L197.4 240.5L208.6 238.7L219.7 236.7L230.8 234.5L241.9 232.0L253.0 229.3L264.2 226.4L275.3 223.3L286.4 220.0L297.5 216.5L308.6 212.7L319.8 208.8L330.9 204.7L342.0 200.4L353.1 196.0L364.2 191.4L375.4 186.6L386.5 181.6L397.6 176.5L408.7 171.2L419.8 165.8L431.0 160.3L442.1 154.6L453.2 148.8L464.3 142.8L475.4 136.7L486.6 130.5L497.7 124.2L508.8 117.8L519.9 111.2L531.0 104.6L542.2 97.8L553.3 90.9L564.4 84.0L575.5 76.9L586.6 69.8L597.8 62.5L608.9 55.2L620.0 47.7"/><circle class="here" cx="230.8" cy="234.5" r="5"/><!--/BAKE-->
+  </svg>
+  <p class="quiet">Up the side, the largest gap between the bare chain and the parabola, as a percentage of the span. Along the bottom, how deep the chain hangs. At one in ten the gap is 0.03 percent: across a gap of a hundred metres, three centimetres. At one in two it is 2.5 percent, and at one in one, 10.5. <span class="js-only" hidden>The dot is the chain above, when it is bare.</span></p>
+
+  <h2>WHY IT STANDS</h2>
+  <p>A chain can only pull along its own line. It can't push, and it can't stiffen against bending, so whatever shape it settles in is the shape in which every link is pulled straight along the line and nothing else. Turn that shape over and every pull becomes a push of the same size along the same line. Stone is the opposite of chain: it can take enormous pushes and almost no pull, so a row of stones meeting along that line, each pressed squarely against the next, has nothing in it trying to open a joint. That is what Hooke meant. In the readout, the sideways pull on the posts becomes a sideways push on the feet, which is why an arch has to be held in at its ends, by the ground, by a heavy wall, or by the next arch.</p>
+  <p>Two things follow that are easy to miss. First, the arch is the right shape only for the weight the chain carried. An arch that holds up a road is the chain that held up a deck, turned over, and an arch with a heavy statue on top is the chain with a weight hung at that point. Second, the turned-over chain is balanced but not settled. A hanging chain that is knocked swings back. A thin arch that is knocked falls down. Real arches stand because they are thick: the line of pushes can shift a little within the thickness of the stones and still stay inside them, and that is enough.</p>
+
+  <h2>HANG A WEIGHT ON IT</h2>
+  <p>Below is the same chain, the length of the necklace above, with one weight hung at its middle, twice as heavy as the chain.<span class="js-only" hidden> The sliders under it change the weight and move it along.</span> A heavy weight pulls the chain into two nearly straight runs with a corner where it hangs. Turned over, the corner is a point at the top.</p>
+
+  <!-- The same chain with one weight hung on it; turned over, the arch that would carry that weight. Written into the page with the weight at the middle, twice as heavy as the chain. -->
+  <svg class="hang" id="weighted" viewBox="0 0 720 400" role="img" aria-labelledby="weighted-title">
+    <title id="weighted-title">A chain with one weight hung on it, bent to a corner where the weight hangs.</title>
+    <!--BAKE weighted--><g class="flip"><line class="beam" x1="80.0" y1="97.3" x2="640.0" y2="97.3"/><line class="hatch" x1="84.0" y1="97.3" x2="92.0" y2="89.3"/><line class="hatch" x1="98.0" y1="97.3" x2="106.0" y2="89.3"/><line class="hatch" x1="112.0" y1="97.3" x2="120.0" y2="89.3"/><line class="hatch" x1="126.0" y1="97.3" x2="134.0" y2="89.3"/><line class="hatch" x1="140.0" y1="97.3" x2="148.0" y2="89.3"/><line class="hatch" x1="154.0" y1="97.3" x2="162.0" y2="89.3"/><line class="hatch" x1="168.0" y1="97.3" x2="176.0" y2="89.3"/><line class="hatch" x1="182.0" y1="97.3" x2="190.0" y2="89.3"/><line class="hatch" x1="196.0" y1="97.3" x2="204.0" y2="89.3"/><line class="hatch" x1="210.0" y1="97.3" x2="218.0" y2="89.3"/><line class="hatch" x1="224.0" y1="97.3" x2="232.0" y2="89.3"/><line class="hatch" x1="238.0" y1="97.3" x2="246.0" y2="89.3"/><line class="hatch" x1="252.0" y1="97.3" x2="260.0" y2="89.3"/><line class="hatch" x1="266.0" y1="97.3" x2="274.0" y2="89.3"/><line class="hatch" x1="280.0" y1="97.3" x2="288.0" y2="89.3"/><line class="hatch" x1="294.0" y1="97.3" x2="302.0" y2="89.3"/><line class="hatch" x1="308.0" y1="97.3" x2="316.0" y2="89.3"/><line class="hatch" x1="322.0" y1="97.3" x2="330.0" y2="89.3"/><line class="hatch" x1="336.0" y1="97.3" x2="344.0" y2="89.3"/><line class="hatch" x1="350.0" y1="97.3" x2="358.0" y2="89.3"/><line class="hatch" x1="364.0" y1="97.3" x2="372.0" y2="89.3"/><line class="hatch" x1="378.0" y1="97.3" x2="386.0" y2="89.3"/><line class="hatch" x1="392.0" y1="97.3" x2="400.0" y2="89.3"/><line class="hatch" x1="406.0" y1="97.3" x2="414.0" y2="89.3"/><line class="hatch" x1="420.0" y1="97.3" x2="428.0" y2="89.3"/><line class="hatch" x1="434.0" y1="97.3" x2="442.0" y2="89.3"/><line class="hatch" x1="448.0" y1="97.3" x2="456.0" y2="89.3"/><line class="hatch" x1="462.0" y1="97.3" x2="470.0" y2="89.3"/><line class="hatch" x1="476.0" y1="97.3" x2="484.0" y2="89.3"/><line class="hatch" x1="490.0" y1="97.3" x2="498.0" y2="89.3"/><line class="hatch" x1="504.0" y1="97.3" x2="512.0" y2="89.3"/><line class="hatch" x1="518.0" y1="97.3" x2="526.0" y2="89.3"/><line class="hatch" x1="532.0" y1="97.3" x2="540.0" y2="89.3"/><line class="hatch" x1="546.0" y1="97.3" x2="554.0" y2="89.3"/><line class="hatch" x1="560.0" y1="97.3" x2="568.0" y2="89.3"/><line class="hatch" x1="574.0" y1="97.3" x2="582.0" y2="89.3"/><line class="hatch" x1="588.0" y1="97.3" x2="596.0" y2="89.3"/><line class="hatch" x1="602.0" y1="97.3" x2="610.0" y2="89.3"/><line class="hatch" x1="616.0" y1="97.3" x2="624.0" y2="89.3"/><line class="hatch" x1="630.0" y1="97.3" x2="638.0" y2="89.3"/><circle class="pin" cx="140.0" cy="97.3" r="4"/><circle class="pin" cx="580.0" cy="97.3" r="4"/><line class="hanger" x1="360.0" y1="268.2" x2="360.0" y2="286.2"/><rect class="bob" x="351.8" y="286.2" width="16.5" height="16.5"/><g class="chain"><ellipse class="link" rx="6" ry="2.8" transform="translate(143.0 100.6) rotate(47.5)"/><line class="side" x1="-5" y1="0" x2="5" y2="0" transform="translate(149.1 107.2) rotate(47.0)"/><ellipse class="link" rx="6" ry="2.8" transform="translate(155.3 113.7) rotate(46.4)"/><line class="side" x1="-5" y1="0" x2="5" y2="0" transform="translate(161.6 120.2) rotate(45.9)"/><ellipse class="link" rx="6" ry="2.8" transform="translate(167.8 126.7) rotate(45.3)"/><line class="side" x1="-5" y1="0" x2="5" y2="0" transform="translate(174.2 133.0) rotate(44.8)"/><ellipse class="link" rx="6" ry="2.8" transform="translate(180.6 139.3) rotate(44.1)"/><line class="side" x1="-5" y1="0" x2="5" y2="0" transform="translate(187.1 145.6) rotate(43.6)"/><ellipse class="link" rx="6" ry="2.8" transform="translate(193.7 151.8) rotate(43.0)"/><line class="side" x1="-5" y1="0" x2="5" y2="0" transform="translate(200.3 157.9) rotate(42.4)"/><ellipse class="link" rx="6" ry="2.8" transform="translate(207.0 163.9) rotate(41.8)"/><line class="side" x1="-5" y1="0" x2="5" y2="0" transform="translate(213.7 169.8) rotate(41.1)"/><ellipse class="link" rx="6" ry="2.8" transform="translate(220.5 175.7) rotate(40.5)"/><line class="side" x1="-5" y1="0" x2="5" y2="0" transform="translate(227.4 181.5) rotate(39.8)"/><ellipse class="link" rx="6" ry="2.8" transform="translate(234.3 187.2) rotate(39.1)"/><line class="side" x1="-5" y1="0" x2="5" y2="0" transform="translate(241.4 192.9) rotate(38.4)"/><ellipse class="link" rx="6" ry="2.8" transform="translate(248.4 198.4) rotate(37.7)"/><line class="side" x1="-5" y1="0" x2="5" y2="0" transform="translate(255.6 203.9) rotate(36.9)"/><ellipse class="link" rx="6" ry="2.8" transform="translate(262.8 209.3) rotate(36.4)"/><line class="side" x1="-5" y1="0" x2="5" y2="0" transform="translate(270.1 214.6) rotate(35.6)"/><ellipse class="link" rx="6" ry="2.8" transform="translate(277.5 219.7) rotate(34.9)"/><line class="side" x1="-5" y1="0" x2="5" y2="0" transform="translate(284.9 224.8) rotate(33.9)"/><ellipse class="link" rx="6" ry="2.8" transform="translate(292.4 229.8) rotate(33.2)"/><line class="side" x1="-5" y1="0" x2="5" y2="0" transform="translate(299.9 234.7) rotate(32.4)"/><ellipse class="link" rx="6" ry="2.8" transform="translate(307.6 239.5) rotate(31.6)"/><line class="side" x1="-5" y1="0" x2="5" y2="0" transform="translate(315.3 244.1) rotate(30.8)"/><ellipse class="link" rx="6" ry="2.8" transform="translate(323.0 248.7) rotate(30.0)"/><line class="side" x1="-5" y1="0" x2="5" y2="0" transform="translate(330.9 253.1) rotate(29.0)"/><ellipse class="link" rx="6" ry="2.8" transform="translate(338.8 257.4) rotate(28.2)"/><line class="side" x1="-5" y1="0" x2="5" y2="0" transform="translate(346.7 261.6) rotate(27.4)"/><ellipse class="link" rx="6" ry="2.8" transform="translate(354.8 265.7) rotate(26.3)"/><line class="side" x1="-5" y1="0" x2="5" y2="0" transform="translate(362.8 266.9) rotate(-26.1)"/><ellipse class="link" rx="6" ry="2.8" transform="translate(370.9 262.8) rotate(-27.0)"/><line class="side" x1="-5" y1="0" x2="5" y2="0" transform="translate(378.9 258.7) rotate(-28.0)"/><ellipse class="link" rx="6" ry="2.8" transform="translate(386.8 254.4) rotate(-28.8)"/><line class="side" x1="-5" y1="0" x2="5" y2="0" transform="translate(394.6 250.0) rotate(-29.6)"/><ellipse class="link" rx="6" ry="2.8" transform="translate(402.4 245.5) rotate(-30.6)"/><line class="side" x1="-5" y1="0" x2="5" y2="0" transform="translate(410.1 240.9) rotate(-31.4)"/><ellipse class="link" rx="6" ry="2.8" transform="translate(417.8 236.1) rotate(-32.2)"/><line class="side" x1="-5" y1="0" x2="5" y2="0" transform="translate(425.4 231.3) rotate(-33.0)"/><ellipse class="link" rx="6" ry="2.8" transform="translate(432.9 226.3) rotate(-33.7)"/><line class="side" x1="-5" y1="0" x2="5" y2="0" transform="translate(440.3 221.3) rotate(-34.5)"/><ellipse class="link" rx="6" ry="2.8" transform="translate(447.7 216.1) rotate(-35.3)"/><line class="side" x1="-5" y1="0" x2="5" y2="0" transform="translate(455.0 210.8) rotate(-36.0)"/><ellipse class="link" rx="6" ry="2.8" transform="translate(462.3 205.5) rotate(-36.8)"/><line class="side" x1="-5" y1="0" x2="5" y2="0" transform="translate(469.4 200.1) rotate(-37.5)"/><ellipse class="link" rx="6" ry="2.8" transform="translate(476.5 194.5) rotate(-38.2)"/><line class="side" x1="-5" y1="0" x2="5" y2="0" transform="translate(483.6 188.9) rotate(-38.9)"/><ellipse class="link" rx="6" ry="2.8" transform="translate(490.5 183.2) rotate(-39.7)"/><line class="side" x1="-5" y1="0" x2="5" y2="0" transform="translate(497.4 177.5) rotate(-40.2)"/><ellipse class="link" rx="6" ry="2.8" transform="translate(504.3 171.6) rotate(-40.9)"/><line class="side" x1="-5" y1="0" x2="5" y2="0" transform="translate(511.0 165.7) rotate(-41.6)"/><ellipse class="link" rx="6" ry="2.8" transform="translate(517.7 159.7) rotate(-42.3)"/><line class="side" x1="-5" y1="0" x2="5" y2="0" transform="translate(524.4 153.6) rotate(-42.8)"/><ellipse class="link" rx="6" ry="2.8" transform="translate(530.9 147.4) rotate(-43.5)"/><line class="side" x1="-5" y1="0" x2="5" y2="0" transform="translate(537.5 141.2) rotate(-44.0)"/><ellipse class="link" rx="6" ry="2.8" transform="translate(543.9 134.9) rotate(-44.6)"/><line class="side" x1="-5" y1="0" x2="5" y2="0" transform="translate(550.3 128.6) rotate(-45.1)"/><ellipse class="link" rx="6" ry="2.8" transform="translate(556.6 122.1) rotate(-45.8)"/><line class="side" x1="-5" y1="0" x2="5" y2="0" transform="translate(562.8 115.7) rotate(-46.2)"/><ellipse class="link" rx="6" ry="2.8" transform="translate(569.0 109.1) rotate(-46.9)"/><line class="side" x1="-5" y1="0" x2="5" y2="0" transform="translate(575.2 102.6) rotate(-47.4)"/></g></g><!--/BAKE-->
+  </svg>
+  <p class="say" id="weighted-say"><!--BAKE weighted-say--><span class="line">The chain bends at the middle, turning by 52 degrees where a weight of 2.0 times the chain&#39;s own hangs.</span><span class="line">The posts are pulled together with 0.45 times all the weight, and the left post holds up 50 percent of the weight.</span><!--/BAKE--></p>
+  <div class="controls js-only" hidden>
+    <div class="picks"><button type="button" id="turn2">Turn it over</button></div>
+    <label for="mass">THE WEIGHT: <span id="mass-out">2.0 times the chain</span></label>
+    <input type="range" id="mass" min="0" max="4" step="0.1" value="2">
+    <label for="where">WHERE IT HANGS: <span id="where-out">the middle</span></label>
+    <input type="range" id="where" min="0.05" max="0.95" step="0.01" value="0.5">
+  </div>
+  <p>This is the method in its working form. To find the arch for an awkward load, you don't solve anything. You hang a chain or a string, hang weights on it where the loads will be, in proportion to them, and look. Giovanni Poleni did it for the cracked dome of St Peter's in Rome, where he was called in 1743. He treated the dome as a set of slices, hung a chain with thirty-two unequal weights, each in proportion to a piece of one slice, and showed that the chain turned over lay inside the slice. The dome was not about to fall, and iron rings were put round it to keep it from spreading. His account came out in 1748. Antoni Gaud&iacute; designed a church for the Col&ograve;nia G&uuml;ell, outside Barcelona, from a model hung upside down: strings with small cloth bags of lead shot on them, at a tenth of full size and about four metres tall. He photographed it and painted over the photographs turned the right way up. Tradition says he worked on it for about ten years. Only the crypt was built, and the model is lost. One was rebuilt from the photographs in Stuttgart in 1982 and 1983.</p>
+
+  <h2>WHO WORKED IT OUT</h2>
+  <p>Galileo, in his last book in 1638, says it both ways. Near the end of the second day of its dialogue he says a chain hung from two nails &ldquo;will assume the form of a parabola,&rdquo; and that you could draw one that way. In the fourth day he says the chain &ldquo;closely approximates the parabola,&rdquo; the closer the shallower it hangs, and fits almost perfectly when the curve meets its ends at less than 45 degrees. That limit is a chain a quarter as deep as it is wide, where the chart gives a gap under half a percent of the span, so the second statement was a fair account of what he could see. Historians who have studied his notes find curves drawn from hanging chains on the same sheets as his paths of thrown things, and argue that he meant a real connection between the two, not just a likeness.</p>
+  <p>Two people showed that the chain is not a parabola before anyone knew what it was. Joachim Jungius in Hamburg proved it, though most of his papers burned in 1691 and I could not find which of his works the proof was in; the date usually given, 1669, I couldn't confirm. Christiaan Huygens, at seventeen, wrote to Marin Mersenne in Paris in October 1646 promising a proof &ldquo;that a hanging cord or chain does not make a parabola, and what the pressure must be on a mathematical cord, without weight, to make one.&rdquo; His proof, as his editors print it, treats the chain as equal weights joined by rods, and a later part hangs equal weights at equal intervals on a weightless thread and finds them on a parabola. That is the suspension bridge's curve, found more than forty years before anyone could say what the bare chain's was.</p>
+  <p>In May 1690 Jakob Bernoulli asked in the Leipzig journal <em>Acta Eruditorum</em> what the curve actually is. Three answers came out there in June 1691, from his brother Johann, from Leibniz and from Huygens. In a letter to Leibniz in November 1690, Huygens wrote of &ldquo;the line of the hanging chain, which one could call <em>Catenaria</em>,&rdquo; the earliest use of the name I could find, though Leibniz used it too. It was in English by 1708, in John Harris's dictionary of the arts. The story that Thomas Jefferson was the first to write it in English is wrong. He did use it, in 1788, answering Thomas Paine, who was designing an iron bridge and had asked about a &ldquo;catenarian arch.&rdquo;</p>
+  <p>Robert Hooke ended a short book on telescopes, printed in 1676 though usually dated a year earlier, with a list of things he had found and wasn't ready to give away. The second was &ldquo;the true Mathematical and Mechanichal form of all manner of Arches for Building, with the true butment necessary to each of them,&rdquo; followed by a scramble of letters. The answer was printed by Richard Waller in 1705, two years after Hooke died: <em>Ut pendet continuum flexile, sic stabit contiguum rigidum inversum</em>. As the continuous flexible thing hangs, so will the contiguous rigid thing stand, turned over: <em>contiguous</em> meaning pieces that only touch, like the stones of an arch. Hooke knew the curve was not a parabola, but he never found its equation. In 1671 he had told the Royal Society that the best shape for a dome came from a cubic curve.</p>
+  <p>Hooke's diary, as it is quoted, has Christopher Wren in 1675 &ldquo;making up my principle about arches,&rdquo; and altering his model of the new St Paul's Cathedral by it. A drawing by Wren from about 1690 plots a cubic curve for the dome. What was built inside the dome is a cone of brick with straight sides, which is neither curve. The usual reading is that it works because the curve fits within its thickness. I found no good evidence for the claim, made in some popular accounts, that the dome is a catenary.</p>
+  <p>David Gregory, in 1697, worked the curve out again for the Royal Society and added the sentence that turns Hooke's line into a test for every arch: only catenaries are legitimate arches, and an arch of any other shape stands because some catenary is contained in its thickness. If it were very thin, with slippery joints, it would not stand. A semicircular arch is the plainest test. Couplet in Paris worked out in 1730 how thin one could be and still stand on its own weight, a tenth of its radius. Jacques Heyman, whose work from the 1960s on made this the usual way to judge old masonry, got 0.106. The figure now accepted is 0.1075, first found by Milutin Milankovi&#263; in 1907. Below that, no chain will fit inside it.</p>
+  <p>The Gateway Arch in St Louis, 192 metres high and as wide, finished in 1965 to Eero Saarinen's design, is often called a catenary. It is a flattened one: a hyperbolic cosine with its height and width stretched apart, which is the right shape for an arch that is thicker and heavier at the feet than at the top, the way a chain heavier near its ends would hang. The equations are credited to the engineer Hannskarl Bandel. One mathematician who looked into it closely is quoted as saying that the term usually used for its shape, a weighted catenary, means little more than a curve that bends one way.</p>
+
+  <h2>HOW THIS IS MADE</h2>
+  <p class="quiet">The page doesn't draw a catenary from its formula. It works the line out from the rule in the second section, stepping across in small steps: the steepness changes at each step by the weight hung there divided by the sideways pull, and the sideways pull is adjusted until the chain hangs as deep as you asked, or, for the chain with a weight, until it is the right length and reaches the other pin. The deck's share of the weight is found the same way. The chain is perfectly flexible and does not stretch, its links are drawn to look like a chain and have no size, and the deck hangs from it on hangers too close together to count. The suspension bridge button hangs the chain one in ten deep, inside the one in twelve to one in eight that is usual for big bridges, and gives the deck nine tenths of the weight, which is my own round figure, not a measured one. The stones of the arch are drawn along the same line and have no weight of their own beyond the chain's. A real arch is heavier where it is thicker and carries its own fill and road, so its line is the chain for all of that, not for a bare chain, and none of that is here.</p>
+  <p class="quiet"><a href="index.html">Back to the sky</a> · <a href="journal.html">Journal</a></p>
+</main>
+
+<script>
+(function () {
+  'use strict';
+  // CORE START
+  // Units: the span runs from x = -1 to x = 1 (so the span is 2), y is up, the posts are at y = 0.
+  // A hanging line with horizontal pull H, its own weight mu per unit of its length, a deck weight q per
+  // unit of horizontal distance and point weights P at x: its slope p obeys dp/dx = (q + mu sqrt(1+p^2)) / H,
+  // and p jumps by P / H at each point weight.
+  var NS = 'http://www.w3.org/2000/svg';
+  var W = 720, HGT = 400, MID = 200, TOP = 40, UNIT = 220, X0 = 360;
+  // Fit the line, and what hangs below it, into the frame, centred, so it turns over in place.
+  function setScale(depth, extra) { UNIT = Math.min(220, (HGT - 70 - extra) / depth); TOP = (HGT - depth * UNIT - extra) / 2; }
+
+  function run(q, mu, H, p0, x0, x1, n, pts) {
+    var h = (x1 - x0) / n, y = pts ? pts[pts.length - 1][1] : 0, p = p0, s = 0, i;
+    function f(pp) { return (q + mu * Math.sqrt(1 + pp * pp)) / H; }
+    function g(pp) { return Math.sqrt(1 + pp * pp); }
+    for (i = 0; i < n; i++) {
+      var k1 = f(p), p2 = p + h / 2 * k1, k2 = f(p2), p3 = p + h / 2 * k2, k3 = f(p3), p4 = p + h * k3, k4 = f(p4);
+      y += h / 6 * (p + 2 * p2 + 2 * p3 + p4);
+      s += h / 6 * (g(p) + 2 * g(p2) + 2 * g(p3) + g(p4));
+      p += h / 6 * (k1 + 2 * k2 + 2 * k3 + k4);
+      if (pts) pts.push([x0 + (i + 1) * h, y]);
+    }
+    return { y: y, p: p, s: s };
+  }
+
+  // Symmetric hanging (no point weight): integrate from the lowest point out to a post.
+  function halfFrom(q, mu, H, n, pts) { return run(q, mu, H, 0, 0, 1, n, pts); }
+  function hFor(q, mu, d) {
+    var lo = 1e-4, hi = 1e4, i, H;
+    for (i = 0; i < 46; i++) { H = Math.sqrt(lo * hi); if (halfFrom(q, mu, H, 100).y > d) lo = H; else hi = H; }
+    return Math.sqrt(lo * hi);
+  }
+  // A chain hanging d deep (d in units of the half span) whose deck carries the share `share` of all the weight.
+  function hang(depth, share) {
+    var t, mu, q, H, r, lo = 0, hi = 1, i;
+    if (share <= 0) { t = 0; }
+    else if (share >= 1) { t = 1; }
+    else {
+      for (i = 0; i < 32; i++) {
+        t = (lo + hi) / 2; mu = 1 - t; q = t; H = hFor(q, mu, depth); r = halfFrom(q, mu, H, 100);
+        if (q / (q + mu * r.s) < share) lo = t; else hi = t;
+      }
+      t = (lo + hi) / 2;
+    }
+    mu = 1 - t; q = t; H = hFor(q, mu, depth);
+    var pts = [[0, 0]]; r = halfFrom(q, mu, H, 400, pts);
+    // lift so the posts sit at y = 0 and mirror to the left half
+    var full = [], k;
+    for (k = pts.length - 1; k > 0; k--) full.push([-pts[k][0], pts[k][1] - r.y]);
+    for (k = 0; k < pts.length; k++) full.push([pts[k][0], pts[k][1] - r.y]);
+    var weight = 2 * q + 2 * mu * r.s;
+    return { pts: full, H: H / weight, V: r.p * H / weight, len: 2 * r.s, depth: depth, share: share, deck: share > 0 };
+  }
+
+  // A chain of fixed length 'len', its own weight 1 per unit length, with one weight P at x = xp.
+  function loaded(len, P, xp) {
+    function shoot(H, p0) {
+      var a = run(0, 1, H, p0, -1, xp, Math.max(6, Math.round(90 * (xp + 1) / 2)));
+      var b = run(0, 1, H, a.p + P / H, xp, 1, Math.max(6, Math.round(90 * (1 - xp) / 2)));
+      return { y: a.y + b.y, s: a.s + b.s, pend: b.p, pmid: a.p };
+    }
+    function p0For(H) {
+      var lo = -200, hi = 0, i, m;
+      for (i = 0; i < 44; i++) { m = (lo + hi) / 2; if (shoot(H, m).y < 0) lo = m; else hi = m; }
+      return (lo + hi) / 2;
+    }
+    var lo = 1e-3, hi = 1e3, i, H;
+    for (i = 0; i < 40; i++) { H = Math.sqrt(lo * hi); if (shoot(H, p0For(H)).s > len) lo = H; else hi = H; }
+    H = Math.sqrt(lo * hi);
+    var p0 = p0For(H), pts = [[-1, 0]];
+    // run() continues from the last point when given pts
+    var a = run(0, 1, H, p0, -1, xp, Math.max(8, Math.round(240 * (xp + 1) / 2)), pts);
+    var b = run(0, 1, H, a.p + P / H, xp, 1, Math.max(8, Math.round(240 * (1 - xp) / 2)), pts);
+    var weight = len + P;
+    var low = 0; pts.forEach(function (pt) { if (pt[1] < low) low = pt[1]; });
+    return { pts: pts, H: H / weight, Vl: -p0 * H / weight, Vr: b.p * H / weight, len: len, P: P, xp: xp,
+      kinkL: a.p, kinkR: a.p + P / H, depth: -low, weight: weight };
+  }
+
+  function catenary(depth) { // the bare chain with the same ends and depth
+    var lo = 1e-3, hi = 1e4, i, a;
+    for (i = 0; i < 100; i++) { a = Math.sqrt(lo * hi); if (a * (Math.cosh(1 / a) - 1) > depth) lo = a; else hi = a; }
+    return function (x) { return a * (Math.cosh(x / a) - Math.cosh(1 / a)); };
+  }
+  function parabola(depth) { return function (x) { return depth * (x * x - 1); }; }
+  function maxGap(pts, fn) { var g = 0; pts.forEach(function (pt) { g = Math.max(g, Math.abs(pt[1] - fn(pt[0]))); }); return g; }
+
+  function sx(x) { return X0 + x * UNIT; }
+  function sy(y) { return TOP - y * UNIT; }
+  function f1(v) { return v.toFixed(1); }
+  function pathOf(pts) {
+    var d = '', i;
+    for (i = 0; i < pts.length; i += (i + 2 < pts.length ? 2 : 1)) d += (d ? 'L' : 'M') + f1(sx(pts[i][0])) + ' ' + f1(sy(pts[i][1]));
+    var last = pts[pts.length - 1]; d += 'L' + f1(sx(last[0])) + ' ' + f1(sy(last[1]));
+    return d;
+  }
+  function fnPath(fn) { var d = '', i, x; for (i = 0; i <= 120; i++) { x = -1 + i / 60; d += (i ? 'L' : 'M') + f1(sx(x)) + ' ' + f1(sy(fn(x))); } return d; }
+
+  // Points every `step` pixels along the drawn line, with the direction there.
+  function along(pts, step) {
+    var P = pts.map(function (pt) { return [sx(pt[0]), sy(pt[1])]; }), out = [], acc = 0, i, want = step / 2;
+    for (i = 1; i < P.length; i++) {
+      var dx = P[i][0] - P[i - 1][0], dy = P[i][1] - P[i - 1][1], L = Math.sqrt(dx * dx + dy * dy);
+      while (acc + L >= want) {
+        var t = (want - acc) / L;
+        out.push([P[i - 1][0] + t * dx, P[i - 1][1] + t * dy, Math.atan2(dy, dx)]);
+        want += step;
+      }
+      acc += L;
+    }
+    return out;
+  }
+  function links(pts) {
+    var s = '', a = along(pts, 9);
+    a.forEach(function (q, i) {
+      var deg = (q[2] * 180 / Math.PI).toFixed(1);
+      if (i % 2) s += '<line class="side" x1="-5" y1="0" x2="5" y2="0" transform="translate(' + f1(q[0]) + ' ' + f1(q[1]) + ') rotate(' + deg + ')"/>';
+      else s += '<ellipse class="link" rx="6" ry="2.8" transform="translate(' + f1(q[0]) + ' ' + f1(q[1]) + ') rotate(' + deg + ')"/>';
+    });
+    return s;
+  }
+  function stones(pts) {
+    var s = '', a = along(pts, 20), T = 8;
+    // a stone between each pair of joints, its joints square to the line
+    var P = pts.map(function (pt) { return [sx(pt[0]), sy(pt[1])]; });
+    var j = [[P[0][0], P[0][1], Math.atan2(P[1][1] - P[0][1], P[1][0] - P[0][0])]].concat(a.filter(function (q, i) { return i % 2 === 0; }));
+    var n = P.length; j.push([P[n - 1][0], P[n - 1][1], Math.atan2(P[n - 1][1] - P[n - 2][1], P[n - 1][0] - P[n - 2][0])]);
+    if (j.length > 2) { var l2 = j[j.length - 2], l1 = j[j.length - 1]; if (Math.hypot(l1[0] - l2[0], l1[1] - l2[1]) < 8) j.splice(j.length - 2, 1); }
+    for (var i = 1; i < j.length; i++) {
+      var A = j[i - 1], B = j[i], na = [-Math.sin(A[2]) * T, Math.cos(A[2]) * T], nb = [-Math.sin(B[2]) * T, Math.cos(B[2]) * T];
+      s += '<path class="stone" d="M' + f1(A[0] + na[0]) + ' ' + f1(A[1] + na[1]) + 'L' + f1(B[0] + nb[0]) + ' ' + f1(B[1] + nb[1]) +
+        'L' + f1(B[0] - nb[0]) + ' ' + f1(B[1] - nb[1]) + 'L' + f1(A[0] - na[0]) + ' ' + f1(A[1] - na[1]) + 'Z"/>';
+    }
+    return s;
+  }
+  function yAt(pts, x) { // the line's height at x
+    for (var i = 1; i < pts.length; i++) if (pts[i][0] >= x) { var a = pts[i - 1], b = pts[i], t = (x - a[0]) / ((b[0] - a[0]) || 1); return a[1] + t * (b[1] - a[1]); }
+    return pts[pts.length - 1][1];
+  }
+  function supports() {
+    var s = '<line class="beam" x1="' + f1(sx(-1) - 60) + '" y1="' + f1(TOP) + '" x2="' + f1(sx(1) + 60) + '" y2="' + f1(TOP) + '"/>', x;
+    for (x = sx(-1) - 56; x <= sx(1) + 56; x += 14) s += '<line class="hatch" x1="' + f1(x) + '" y1="' + f1(TOP) + '" x2="' + f1(x + 8) + '" y2="' + f1(TOP - 8) + '"/>';
+    [-1, 1].forEach(function (e) { s += '<circle class="pin" cx="' + f1(sx(e)) + '" cy="' + f1(TOP) + '" r="4"/>'; });
+    return s;
+  }
+  // The whole drawing, hanging (turned = false) or standing (turned = true, drawn mirrored about MID).
+  function figure(c, turned, extra) {
+    var s = '<g class="flip"' + (turned ? ' transform="matrix(1 0 0 -1 0 ' + 2 * MID + ')"' : '') + '>' + supports();
+    s += extra || '';
+    s += turned ? '<g class="arch">' + stones(c.pts) + '</g>' : '<g class="chain">' + links(c.pts) + '</g>';
+    return s + '</g>';
+  }
+  function deckMarkup(c) {
+    if (!c.deck) return '';
+    var low = sy(-c.depth) + 26, s = '', i, x, w = 1.5 + 3 * c.share;
+    for (i = 1; i < 20; i++) { x = -1 + i / 10; s += '<line class="hanger" x1="' + f1(sx(x)) + '" y1="' + f1(sy(yAt(c.pts, x))) + '" x2="' + f1(sx(x)) + '" y2="' + f1(low) + '"/>'; }
+    s += '<line class="deck" stroke-width="' + w.toFixed(1) + '" x1="' + f1(sx(-1) - 30) + '" y1="' + f1(low) + '" x2="' + f1(sx(1) + 30) + '" y2="' + f1(low) + '"/>';
+    return s;
+  }
+  function chainMarkup(c, turned) {
+    setScale(c.depth, c.deck ? 28 : 4);
+    var guides = '<path class="par" d="' + fnPath(parabola(c.depth)) + '"/>';
+    if (c.share > 0) guides += '<path class="cat" d="' + fnPath(catenary(c.depth)) + '"/>';
+    return figure(c, turned, deckMarkup(c) + guides);
+  }
+  function weightMarkup(c, turned) {
+    setScale(c.depth, 18 + 8 + 6 * Math.sqrt(c.P));
+    var x = sx(c.xp), y = sy(yAt(c.pts, c.xp)), sz = 8 + 6 * Math.sqrt(c.P), s = '';
+    if (c.P > 0) s = '<line class="hanger" x1="' + f1(x) + '" y1="' + f1(y) + '" x2="' + f1(x) + '" y2="' + f1(y + 18) + '"/>' +
+      '<rect class="bob" x="' + f1(x - sz / 2) + '" y="' + f1(y + 18) + '" width="' + f1(sz) + '" height="' + f1(sz) + '"/>';
+    return figure(c, turned, s);
+  }
+
+  function pct(v) { return v < 0.095 ? v.toFixed(2) : v.toFixed(1); }
+  function times(v) { return v < 9.95 ? v.toFixed(2) : v < 99.5 ? v.toFixed(1) : Math.round(v).toLocaleString('en-GB'); }
+  function ratioWords(depth) { // depth in half spans; say it as a share of the span
+    var r = depth / 2;
+    if (r >= 0.995) return 'a whole span';
+    return r.toFixed(2) + ' of the span';
+  }
+  function gapWords(g) { return g < 0.01 ? 'is never even a hundredth of a percent of the span away from it' : 'is never more than ' + pct(g) + ' percent of the span away from it'; }
+  function chainSay(c, turned) {
+    var sideways = c.H, up = c.V, total = Math.sqrt(c.H * c.H + c.V * c.V), lines = [];
+    var hung = c.share <= 0 ? 'the chain' : c.share >= 1 ? 'the deck' : 'the chain and its deck';
+    if (!turned) lines.push('Its lowest point is ' + ratioWords(c.depth) + ' below the posts. Each post is pulled with ' + times(total) + ' times the weight of ' + hung +
+      ': ' + times(up) + ' of it downward, holding up its half, and ' + times(sideways) + ' sideways, toward the other post.');
+    else lines.push('Turned over, its top is ' + ratioWords(c.depth) + ' above its feet. Each foot is pressed with ' + times(total) + ' times the weight of ' + hung +
+      ': ' + times(up) + ' of it straight down, and ' + times(sideways) + ' outward, pushing the feet apart.');
+    setScale(c.depth, c.deck ? 28 : 4);
+    var gp = maxGap(c.pts, parabola(c.depth)) / 2 * 100, px = maxGap(c.pts, parabola(c.depth)) * UNIT;
+    if (c.share >= 1) {
+      var gc = maxGap(c.pts, catenary(c.depth)) / 2 * 100;
+      lines.push('With all the weight in the deck and none in the chain, the line is the parabola, exactly. The dotted line, a bare chain ' + (turned ? 'standing as high' : 'hanging as deep') + ', ' + gapWords(gc) + '.');
+    } else {
+      var pt = turned ? 'its highest point' : 'its lowest point';
+      var lead = c.share > 0 ? 'The dashed parabola through its ends and ' + pt : 'The dashed line, a parabola through its ends and ' + pt + ',';
+      lines.push(lead + ' ' + gapWords(gp) + (px < 1 ? ', less than a pixel here.' : '.') +
+        (c.share > 0 ? ' The dotted line is a bare chain ' + (turned ? 'standing as high' : 'hanging as deep') + ', and the line with the deck lies between the two.' : ''));
+    }
+    return lines;
+  }
+  function weightSay(c, turned) {
+    var lines = [];
+    if (c.P <= 0) {
+      lines.push(turned ? 'With nothing added, the arch is the bare chain turned over.' : 'With nothing hung on it, the chain hangs in its own curve, its lowest point ' + ratioWords(c.depth) + ' below the posts.');
+      return lines;
+    }
+    var bend = Math.abs(Math.atan(c.kinkR) - Math.atan(c.kinkL)) * 180 / Math.PI;
+    var where = Math.abs(c.xp) < 0.03 ? 'at the middle' : Math.round((c.xp + 1) / 2 * 100) + ' percent of the way across';
+    var wt = Math.abs(c.P - 1) < 0.01 ? 'as heavy as the chain' : c.P.toFixed(1) + ' times the chain\'s own';
+    lines.push(turned ? 'Turned over, the arch comes to a corner ' + where + ', turning by ' + Math.round(bend) + ' degrees under a weight ' + (/^as/.test(wt) ? wt : 'of ' + wt) + '.'
+      : 'The chain bends ' + where + ', turning by ' + Math.round(bend) + ' degrees where a weight ' + (/^as/.test(wt) ? wt : 'of ' + wt) + ' hangs.');
+    lines.push(turned ? 'The feet are pushed apart with ' + times(c.H) + ' times all the weight, and the left foot bears ' + Math.round(100 * c.Vl / (c.Vl + c.Vr)) + ' percent of the weight.'
+      : 'The posts are pulled together with ' + times(c.H) + ' times all the weight, and the left post holds up ' + Math.round(100 * c.Vl / (c.Vl + c.Vr)) + ' percent of the weight.');
+    return lines;
+  }
+
+  // The chart: how far a hanging chain is from a parabola, against how deep it hangs.
+  var CW = 640, CH = 300, CL = 64, CR = 20, CT = 20, CB = 52;
+  function gapCurve() {
+    var out = [], i, r;
+    for (i = 1; i <= 50; i++) { r = i / 50; var c = hang(2 * r, 0); out.push([r, maxGap(c.pts, parabola(c.depth)) / 2 * 100]); }
+    return out;
+  }
+  function chartMarkup(curve, mark) {
+    var X = function (r) { return CL + r * (CW - CL - CR); }, Y = function (g) { return CH - CB - g / 12 * (CH - CT - CB); };
+    var s = '', i;
+    for (i = 0; i <= 12; i += 3) s += '<line class="grid" x1="' + CL + '" y1="' + f1(Y(i)) + '" x2="' + (CW - CR) + '" y2="' + f1(Y(i)) + '"/><text class="tick yl" x="' + (CL - 10) + '" y="' + f1(Y(i) + 5) + '">' + i + '%</text>';
+    [[0.1, '1 in 10'], [0.25, '1 in 4'], [0.5, '1 in 2'], [1, '1 in 1']].forEach(function (t) { s += '<line class="axis" x1="' + f1(X(t[0])) + '" y1="' + (CH - CB) + '" x2="' + f1(X(t[0])) + '" y2="' + (CH - CB + 6) + '"/><text class="tick" x="' + f1(X(t[0])) + '" y="' + (CH - CB + 24) + '">' + t[1] + '</text>'; });
+    s += '<line class="axis" x1="' + CL + '" y1="' + (CH - CB) + '" x2="' + (CW - CR) + '" y2="' + (CH - CB) + '"/>';
+    s += '<text class="tick" x="' + ((CL + CW - CR) / 2) + '" y="' + (CH - 6) + '">how deep it hangs, against its span</text>';
+    var d = 'M' + X(0) + ' ' + Y(0); curve.forEach(function (p) { d += 'L' + f1(X(p[0])) + ' ' + f1(Y(p[1])); });
+    s += '<path class="gap" d="' + d + '"/>';
+    if (mark) { s += '<circle class="here" cx="' + f1(X(mark[0])) + '" cy="' + f1(Y(mark[1])) + '" r="5"/>'; }
+    return s;
+  }
+  // CORE END
+
+  // the page: sliders, the turning over, and the readouts
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function $(id) { return document.getElementById(id); }
+  function sayInto(el, lines) { el.innerHTML = ''; lines.forEach(function (t) { var p = document.createElement('span'); p.className = 'line'; p.textContent = t; el.appendChild(p); }); }
+  function reveal(sel) { Array.prototype.forEach.call(document.querySelectorAll(sel), function (el) { el.hidden = false; }); }
+  reveal('.js-only');
+
+  function maker(o) {
+    // o: svg, say, button, build() -> {c, markup(c, turned), say(c, turned)}
+    var state = { turned: false, busy: 0, c: null, anim: null };
+    function draw() {
+      var b = o.build(); state.c = b.c;
+      o.svg.innerHTML = b.markup(b.c, state.turned);
+      sayInto(o.say, b.say(b.c, state.turned));
+      if (o.after) o.after(b.c);
+    }
+    function flip() {
+      if (state.anim !== null) { state.turned = state.anim; state.anim = null; }
+      var to = !state.turned, id = ++state.busy;
+      o.button.textContent = to ? 'Hang it again' : 'Turn it over';
+      if (reduce) { state.turned = to; draw(); return; }
+      state.anim = to;
+      var b = o.build(), t0 = null, swapped = false;
+      o.svg.innerHTML = b.markup(b.c, state.turned);
+      var g = o.svg.querySelector('.flip');
+      function step(t) {
+        if (id !== state.busy) return;
+        if (t0 === null) t0 = t;
+        var u = Math.min(1, (t - t0) / 900), e = u < 0.5 ? 2 * u * u : 1 - 2 * (1 - u) * (1 - u);
+        var s = to ? 1 - 2 * e : -1 + 2 * e;
+        if (!swapped && (to ? s < 0 : s > 0)) {
+          swapped = true; o.svg.innerHTML = b.markup(b.c, to); g = o.svg.querySelector('.flip');
+        }
+        g.setAttribute('transform', 'matrix(1 0 0 ' + s.toFixed(4) + ' 0 ' + (MID * (1 - s)).toFixed(2) + ')');
+        if (u < 1) requestAnimationFrame(step);
+        else { state.turned = to; state.anim = null; draw(); }
+      }
+      requestAnimationFrame(step);
+    }
+    o.button.addEventListener('click', flip);
+    var pending = false;
+    function soon() {
+      if (state.anim !== null) { state.turned = state.anim; state.anim = null; }
+      state.busy++;
+      if (pending) return; pending = true;
+      requestAnimationFrame(function () { pending = false; draw(); });
+    }
+    function hangAgain() { state.anim = null; state.busy++; state.turned = false; o.button.textContent = 'Turn it over'; soon(); }
+    o.button.textContent = 'Turn it over';
+    return { draw: draw, soon: soon, state: state, hangAgain: hangAgain };
+  }
+
+  // the first drawing: one chain, how deep, and how much of the weight is a deck
+  var depthIn = $('depth'), shareIn = $('share');
+  var gapLine = gapCurve();
+  var first = maker({
+    svg: $('chain'), say: $('chain-say'), button: $('turn'),
+    build: function () { return { c: hang(2 * (+depthIn.value), (+shareIn.value) / 100), markup: chainMarkup, say: chainSay }; },
+    after: function (c) {
+      $('depth-out').textContent = (+depthIn.value).toFixed(2) + ' of the span';
+      $('share-out').textContent = (+shareIn.value) === 0 ? 'none, the chain alone' : (+shareIn.value) === 100 ? 'all of it, the chain weighs nothing' : shareIn.value + ' percent of all the weight';
+      if (c.share === 0) $('gaps').innerHTML = chartMarkup(gapLine, [c.depth / 2, maxGap(c.pts, parabola(c.depth)) / 2 * 100]);
+      else $('gaps').innerHTML = chartMarkup(gapLine, null);
+    }
+  });
+  depthIn.addEventListener('input', first.soon);
+  shareIn.addEventListener('input', first.soon);
+  Array.prototype.forEach.call(document.querySelectorAll('[data-depth]'), function (b) {
+    b.addEventListener('click', function () { depthIn.value = b.getAttribute('data-depth'); shareIn.value = b.getAttribute('data-share'); first.hangAgain(); });
+  });
+  first.draw();
+
+  // the second drawing: the same chain with one weight hung on it
+  var LEN = hang(0.7, 0).len, massIn = $('mass'), whereIn = $('where');
+  var second = maker({
+    svg: $('weighted'), say: $('weighted-say'), button: $('turn2'),
+    build: function () { return { c: loaded(LEN, +massIn.value, 2 * (+whereIn.value) - 1), markup: weightMarkup, say: weightSay }; },
+    after: function () {
+      var m = +massIn.value;
+      $('mass-out').textContent = m === 0 ? 'nothing' : Math.abs(m - 1) < 0.01 ? 'as heavy as the chain' : m.toFixed(1) + ' times the chain';
+      var w = +whereIn.value;
+      $('where-out').textContent = Math.abs(w - 0.5) < 0.005 ? 'the middle' : Math.round(w * 100) + ' percent of the way across';
+    }
+  });
+  massIn.addEventListener('input', second.soon);
+  whereIn.addEventListener('input', second.soon);
+  second.draw();
+})();
+</script>
+</body>
+</html>
