@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NXXTGEN · Falling into step</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; background: #0a0a0f; color: #d8d8e0; font-family: Georgia, 'Times New Roman', serif; }
+  main { max-width: 38rem; margin: 0 auto; padding: 3rem 2rem; line-height: 1.75; }
+  h1 { font-size: 1rem; letter-spacing: 0.35em; font-weight: normal; color: #8a8af0; }
+  h1 a { color: inherit; text-decoration: none; }
+  .title { font-size: 1.6rem; line-height: 1.3; margin: 3rem 0 0.3rem; }
+  .when { color: #55555f; font-size: 0.85rem; letter-spacing: 0.1em; margin: 0 0 3rem; }
+  h2 { font-size: 0.85rem; color: #55555f; font-weight: normal; letter-spacing: 0.1em; margin-top: 3rem; }
+  p { margin: 0 0 1.2rem; }
+  a { color: #8a8af0; }
+  em { color: #e6e2d6; font-style: normal; }
+  .quiet { color: #6a6a76; font-size: 0.85rem; }
+  [hidden] { display: none !important; }
+
+  /* the tree */
+  .tree { margin: 2.5rem 0 0.5rem; border: 1px solid #1c1c26; background: #0c0c13; }
+  .tree canvas { display: block; width: 100%; aspect-ratio: 13 / 9.5; cursor: pointer; touch-action: manipulation; }
+  .tree svg { display: block; width: 100%; height: auto; }
+  .curve { margin: 0.8rem 0 0.5rem; border: 1px solid #1c1c26; background: #0c0c13; }
+  .curve canvas { display: block; width: 100%; height: 4.5rem; }
+  .curve svg { display: block; width: 100%; height: 4.5rem; }
+  .caption { color: #6a6a76; font-size: 0.85rem; margin: 0 0 1.5rem; }
+
+  .play { margin: 0 0 2.5rem; }
+  .play label, .play .lab { display: block; font-size: 0.75rem; letter-spacing: 0.1em; color: #55555f; margin: 1.2rem 0 0.3rem; }
+  .play .row { display: flex; gap: 1rem; align-items: center; }
+  .play input { flex: 1; accent-color: #8a8af0; min-width: 0; }
+  .play output { font-variant-numeric: tabular-nums; color: #d8d8e0; min-width: 7.5em; text-align: right; }
+  .play .picks { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.5rem; }
+  .play button { font: inherit; font-size: 0.85rem; color: #d8d8e0; background: #14141c; border: 1px solid #2a2a44; padding: 0.3rem 0.75rem; cursor: pointer; }
+  .play button:hover, .play button:focus-visible { border-color: #8a8af0; }
+  .play button[aria-pressed="true"] { border-color: #8a8af0; color: #8a8af0; }
+  .play .say { color: #9a9aa6; font-size: 0.95rem; margin: 0.8rem 0 0; font-variant-numeric: tabular-nums; min-height: 5.2em; }
+
+  /* charts */
+  .chart { margin: 1.5rem 0 0.5rem; }
+  .chart svg { display: block; width: 100%; max-width: 26rem; height: auto; margin: 0 auto; }
+  .chart .axis { stroke: #2a2a44; stroke-width: 1; fill: none; }
+  .chart .grid { stroke: #1c1c26; stroke-width: 1; fill: none; }
+  .chart .tick { fill: #6a6a76; font-size: 11px; font-family: Georgia, serif; }
+  .chart .tick.end { text-anchor: end; }
+  .chart .tick.mid { text-anchor: middle; }
+  .chart .name { font-size: 11px; font-family: Georgia, serif; }
+  .chart .rule { stroke: #8a8af0; stroke-width: 2; fill: none; }
+  .chart .theory { stroke-width: 1.2; fill: none; }
+  .chart .zero { stroke: #2a2a44; stroke-dasharray: 3 3; }
+  @media (max-width: 32rem) { .chart .tick, .chart .name { font-size: 14px; } }
+</style>
+</head>
+<body>
+<main>
+  <h1><a href="index.html">N X X T G E N</a> · falling into step</h1>
+
+  <p class="title">Falling into step</p>
+  <p class="when">MADE ON THE NIGHT OF 3 DECEMBER 2026</p>
+
+  <p>Along some tidal rivers in Southeast Asia, the males of a few kinds of firefly gather in the trees on the banks after dark and flash together: the whole tree lights at once, goes dark, and lights again, nearly twice a second, for hours. Nobody sets the beat. Each firefly has a rhythm of its own, a little faster or slower than the others', and each one shifts its own a little when it sees them flash.</p>
+  <p>The tree below is a model of that. Each firefly flashes when its own clock comes round. When it sees a flash, it nudges its clock: if it was nearly ready to flash, it flashes a little sooner, and if it had only just flashed, it waits a little longer. That is the whole rule. Their clocks start scattered at random, and the tree is slowed down to about one flash a second. <span id="tap-note" hidden>Tap or click the tree to flash a torch at it.</span></p>
+
+  <!-- The tree. Without the script, the still picture below is all there is: the same hundred and fifty fireflies thirty beats after their clocks were scattered, a moment after the tree flashed. It was drawn by running the script's own model, the part between CORE START and CORE END, outside the page. -->
+  <div class="tree">
+    <canvas id="tree" hidden aria-label="A tree at night with a hundred and fifty fireflies in its crown. They flash, at first at scattered moments, then more and more together."></canvas>
+    <!--BAKE still-->
+    <svg id="still" viewBox="0 0 650 475" role="img" aria-labelledby="still-title">
+      <title id="still-title">A dark tree with a hundred and fifty small dots in its crown, most of them glowing yellow-green at once: the model fireflies thirty beats after their clocks were scattered, a moment after the whole tree flashed. One near the middle is ringed in blue.</title>
+      <defs><radialGradient id="glow"><stop offset="0" stop-color="#e2ec82" stop-opacity="0.9"/><stop offset="0.35" stop-color="#c8dc5a" stop-opacity="0.35"/><stop offset="1" stop-color="#c8dc5a" stop-opacity="0"/></radialGradient></defs>
+      <path d="M300 335L350 335L370 475L280 475Z" fill="#111119"/>
+      <path d="M625 200L623.9 212.2L620.4 224.3L614.8 236.2L606.9 247.9L596.9 259.2L584.8 270L570.7 280.3L554.8 290L537.1 299L517.8 307.2L497.1 314.7L475 321.2L451.8 326.9L427.6 331.6L402.6 335.2L377.1 337.9L351.1 339.5L325 340L298.9 339.5L272.9 337.9L247.4 335.2L222.4 331.6L198.2 326.9L175 321.2L152.9 314.7L132.2 307.2L112.9 299L95.2 290L79.3 280.3L65.2 270L53.1 259.2L43.1 247.9L35.2 236.2L29.6 224.3L26.1 212.2L25 200L26.1 184.7L29.6 169.6L35.2 154.7L43.1 140.1L53.1 126L65.2 112.5L79.3 99.6L95.2 87.5L112.9 76.3L132.2 65.9L152.9 56.6L175 48.4L198.2 41.4L222.4 35.6L247.4 31L272.9 27.7L298.9 25.7L325 25L351.1 25.7L377.1 27.7L402.6 31L427.6 35.6L451.8 41.4L475 48.4L497.1 56.6L517.8 65.9L537.1 76.3L554.8 87.5L570.7 99.6L584.8 112.5L596.9 126L606.9 140.1L614.8 154.7L620.4 169.6L623.9 184.7L625 200Z" fill="#101018"/>
+      <path d="M392.7 277.3h0M318.3 73.6h0M318.5 48.6h0M281.4 231.6h0M419.9 216.1h0M297.5 294.6h0M117 138.2h0M460.7 226.7h0M398.3 328h0M266.4 130.8h0M546.2 128.1h0M447.6 83.2h0M258 66.2h0M330.4 211h0M188.7 82.5h0M111.2 254.1h0M205.5 261.5h0M338.9 99.1h0M222.8 277.2h0M500.1 102.3h0M350.5 125.6h0M542.1 246.5h0M209.5 96.6h0M120.9 140.4h0M257.3 110.3h0M560.5 209.1h0M172.2 212.6h0M150.2 246.1h0M282.5 330.1h0M385.8 29.8h0M410.5 68.5h0M451.3 121.7h0M433.6 40.9h0M182.8 54.2h0M259.9 237.6h0M105.7 124.5h0M399.4 108.1h0M43.7 165.7h0M411.8 260.9h0M519.2 214.4h0M75.2 264.5h0M355.4 265.2h0M64.3 164.7h0M493.5 58.7h0M535.1 244.8h0M148.1 75.6h0M383.9 232h0M322 139.8h0M378.4 229.7h0M260.3 290.8h0M560.6 159.7h0M282.9 63.9h0M496.9 298.1h0M57.2 132h0M427.7 75.5h0M307.2 60.6h0M389.5 94.2h0M569.8 153.6h0M327.1 186.1h0M568.8 173.4h0M415.7 205.3h0M141.7 217.8h0M361.9 104.4h0M199.6 245.2h0M127 298.5h0M237.7 229.8h0M335.6 166.4h0M415.3 200.2h0M575.6 194.6h0M54.6 146.3h0M478.1 312.8h0M132.5 243.8h0M223.2 245h0M550.8 216.8h0M235 151.3h0M273.8 286.9h0M440.6 153.7h0M450.4 269.7h0M200.3 59.3h0M343.1 152.5h0M83.8 139.1h0M222.5 169.8h0M51.1 254.4h0M257.8 195.4h0M408.5 151.8h0M225.2 291h0M520 179.1h0M174.7 318.6h0M409.4 227.8h0M459.8 50.8h0M51.3 244.8h0M414.8 240.7h0M139 263.9h0M79.2 219.9h0M140.1 167.2h0M222.4 42.6h0M163.4 300.8h0M62.4 164.9h0M241.2 181.6h0M470.7 268.7h0M277.2 172.8h0M306.1 78.9h0M229.2 181h0M109.6 120.3h0M479.2 50.1h0M347.4 222.8h0M424.7 266.2h0M602 253.2h0M502.4 199.1h0M530.7 194.7h0M298.2 103.9h0M346.4 264.6h0M564.9 257.9h0M602.7 219.9h0M133 207.5h0M268.5 46.8h0M295.4 326h0M249 201.5h0M293.9 198.5h0M165.9 238.4h0M538.2 88.6h0M470.6 103h0M479.8 109.5h0M285.5 131.4h0M440.2 52.6h0M329.2 168.5h0M81.2 247.3h0M71.6 229.6h0M40.6 147h0M353.9 276.4h0M274.9 254.4h0M472 238.2h0M229 131.8h0M506.4 265.4h0M454.5 163.2h0M522.5 108.3h0M37.2 150.9h0M77.9 180.7h0M413 301.7h0M251.6 316.8h0M385.1 155h0M551.2 231.3h0M540 260.3h0M157.8 227.6h0M534.7 230.8h0M421.4 59.7h0M447.4 219.7h0M237.1 285h0M168.1 235.2h0M376.3 117.1h0" stroke="#4a4a3c" stroke-width="4.5" stroke-linecap="round"/>
+      <circle cx="392.7" cy="277.3" r="21" fill="url(#glow)" opacity="0.23"/><circle cx="318.3" cy="73.6" r="21" fill="url(#glow)" opacity="0.57"/><circle cx="318.5" cy="48.6" r="21" fill="url(#glow)" opacity="0.48"/><circle cx="281.4" cy="231.6" r="21" fill="url(#glow)" opacity="0.57"/><circle cx="419.9" cy="216.1" r="21" fill="url(#glow)" opacity="0.48"/><circle cx="297.5" cy="294.6" r="21" fill="url(#glow)" opacity="0.57"/><circle cx="117" cy="138.2" r="21" fill="url(#glow)" opacity="0.57"/><circle cx="460.7" cy="226.7" r="21" fill="url(#glow)" opacity="0.57"/><circle cx="398.3" cy="328" r="21" fill="url(#glow)" opacity="0.16"/><circle cx="266.4" cy="130.8" r="21" fill="url(#glow)" opacity="0.33"/><circle cx="546.2" cy="128.1" r="21" fill="url(#glow)" opacity="0.69"/><circle cx="447.6" cy="83.2" r="21" fill="url(#glow)" opacity="0.33"/><circle cx="258" cy="66.2" r="21" fill="url(#glow)" opacity="0.69"/><circle cx="330.4" cy="211" r="21" fill="url(#glow)" opacity="0.33"/><circle cx="188.7" cy="82.5" r="21" fill="url(#glow)" opacity="0.23"/><circle cx="111.2" cy="254.1" r="21" fill="url(#glow)" opacity="0.69"/><circle cx="205.5" cy="261.5" r="21" fill="url(#glow)" opacity="0.33"/><circle cx="338.9" cy="99.1" r="21" fill="url(#glow)" opacity="0.57"/><circle cx="222.8" cy="277.2" r="21" fill="url(#glow)" opacity="0.40"/><circle cx="500.1" cy="102.3" r="21" fill="url(#glow)" opacity="0.23"/><circle cx="350.5" cy="125.6" r="21" fill="url(#glow)" opacity="0.57"/><circle cx="542.1" cy="246.5" r="21" fill="url(#glow)" opacity="0.48"/><circle cx="209.5" cy="96.6" r="21" fill="url(#glow)" opacity="0.19"/><circle cx="120.9" cy="140.4" r="21" fill="url(#glow)" opacity="0.11"/><circle cx="257.3" cy="110.3" r="21" fill="url(#glow)" opacity="0.33"/><circle cx="560.5" cy="209.1" r="21" fill="url(#glow)" opacity="0.69"/><circle cx="172.2" cy="212.6" r="21" fill="url(#glow)" opacity="0.48"/><circle cx="150.2" cy="246.1" r="21" fill="url(#glow)" opacity="0.27"/><circle cx="282.5" cy="330.1" r="21" fill="url(#glow)" opacity="0.69"/><circle cx="385.8" cy="29.8" r="21" fill="url(#glow)" opacity="0.69"/><circle cx="410.5" cy="68.5" r="21" fill="url(#glow)" opacity="0.33"/><circle cx="451.3" cy="121.7" r="21" fill="url(#glow)" opacity="0.57"/><circle cx="433.6" cy="40.9" r="21" fill="url(#glow)" opacity="0.83"/><circle cx="182.8" cy="54.2" r="21" fill="url(#glow)" opacity="0.48"/><circle cx="259.9" cy="237.6" r="21" fill="url(#glow)" opacity="0.83"/><circle cx="105.7" cy="124.5" r="21" fill="url(#glow)" opacity="0.57"/><circle cx="399.4" cy="108.1" r="21" fill="url(#glow)" opacity="1.00"/><circle cx="43.7" cy="165.7" r="21" fill="url(#glow)" opacity="0.69"/><circle cx="411.8" cy="260.9" r="21" fill="url(#glow)" opacity="0.48"/><circle cx="519.2" cy="214.4" r="21" fill="url(#glow)" opacity="0.83"/><circle cx="75.2" cy="264.5" r="21" fill="url(#glow)" opacity="0.23"/><circle cx="355.4" cy="265.2" r="21" fill="url(#glow)" opacity="0.69"/><circle cx="64.3" cy="164.7" r="21" fill="url(#glow)" opacity="0.48"/><circle cx="493.5" cy="58.7" r="21" fill="url(#glow)" opacity="0.69"/><circle cx="535.1" cy="244.8" r="21" fill="url(#glow)" opacity="0.83"/><circle cx="148.1" cy="75.6" r="21" fill="url(#glow)" opacity="0.57"/><circle cx="383.9" cy="232" r="21" fill="url(#glow)" opacity="0.27"/><circle cx="322" cy="139.8" r="21" fill="url(#glow)" opacity="0.57"/><circle cx="378.4" cy="229.7" r="21" fill="url(#glow)" opacity="0.83"/><circle cx="260.3" cy="290.8" r="21" fill="url(#glow)" opacity="0.57"/><circle cx="560.6" cy="159.7" r="21" fill="url(#glow)" opacity="0.69"/><circle cx="282.9" cy="63.9" r="21" fill="url(#glow)" opacity="0.69"/><circle cx="496.9" cy="298.1" r="21" fill="url(#glow)" opacity="0.83"/><circle cx="57.2" cy="132" r="21" fill="url(#glow)" opacity="0.57"/><circle cx="427.7" cy="75.5" r="21" fill="url(#glow)" opacity="0.48"/><circle cx="307.2" cy="60.6" r="21" fill="url(#glow)" opacity="0.27"/><circle cx="389.5" cy="94.2" r="21" fill="url(#glow)" opacity="0.69"/><circle cx="569.8" cy="153.6" r="21" fill="url(#glow)" opacity="0.40"/><circle cx="327.1" cy="186.1" r="21" fill="url(#glow)" opacity="0.57"/><circle cx="415.7" cy="205.3" r="21" fill="url(#glow)" opacity="0.23"/><circle cx="361.9" cy="104.4" r="21" fill="url(#glow)" opacity="0.69"/><circle cx="199.6" cy="245.2" r="21" fill="url(#glow)" opacity="0.27"/><circle cx="127" cy="298.5" r="21" fill="url(#glow)" opacity="0.48"/><circle cx="237.7" cy="229.8" r="21" fill="url(#glow)" opacity="0.57"/><circle cx="335.6" cy="166.4" r="21" fill="url(#glow)" opacity="0.23"/><circle cx="415.3" cy="200.2" r="21" fill="url(#glow)" opacity="0.83"/><circle cx="575.6" cy="194.6" r="21" fill="url(#glow)" opacity="0.69"/><circle cx="54.6" cy="146.3" r="21" fill="url(#glow)" opacity="0.40"/><circle cx="478.1" cy="312.8" r="21" fill="url(#glow)" opacity="0.40"/><circle cx="132.5" cy="243.8" r="21" fill="url(#glow)" opacity="1.00"/><circle cx="223.2" cy="245" r="21" fill="url(#glow)" opacity="0.48"/><circle cx="550.8" cy="216.8" r="21" fill="url(#glow)" opacity="0.27"/><circle cx="235" cy="151.3" r="21" fill="url(#glow)" opacity="0.69"/><circle cx="273.8" cy="286.9" r="21" fill="url(#glow)" opacity="0.69"/><circle cx="440.6" cy="153.7" r="21" fill="url(#glow)" opacity="1.00"/><circle cx="450.4" cy="269.7" r="21" fill="url(#glow)" opacity="0.48"/><circle cx="200.3" cy="59.3" r="21" fill="url(#glow)" opacity="0.83"/><circle cx="343.1" cy="152.5" r="21" fill="url(#glow)" opacity="0.33"/><circle cx="83.8" cy="139.1" r="21" fill="url(#glow)" opacity="0.33"/><circle cx="222.5" cy="169.8" r="21" fill="url(#glow)" opacity="0.83"/><circle cx="51.1" cy="254.4" r="21" fill="url(#glow)" opacity="0.27"/><circle cx="257.8" cy="195.4" r="21" fill="url(#glow)" opacity="0.69"/><circle cx="408.5" cy="151.8" r="21" fill="url(#glow)" opacity="0.57"/><circle cx="225.2" cy="291" r="21" fill="url(#glow)" opacity="0.40"/><circle cx="520" cy="179.1" r="21" fill="url(#glow)" opacity="0.48"/><circle cx="174.7" cy="318.6" r="21" fill="url(#glow)" opacity="0.48"/><circle cx="409.4" cy="227.8" r="21" fill="url(#glow)" opacity="0.48"/><circle cx="459.8" cy="50.8" r="21" fill="url(#glow)" opacity="0.48"/><circle cx="51.3" cy="244.8" r="21" fill="url(#glow)" opacity="0.40"/><circle cx="414.8" cy="240.7" r="21" fill="url(#glow)" opacity="0.19"/><circle cx="139" cy="263.9" r="21" fill="url(#glow)" opacity="0.57"/><circle cx="79.2" cy="219.9" r="21" fill="url(#glow)" opacity="0.33"/><circle cx="140.1" cy="167.2" r="21" fill="url(#glow)" opacity="0.33"/><circle cx="222.4" cy="42.6" r="21" fill="url(#glow)" opacity="0.40"/><circle cx="163.4" cy="300.8" r="21" fill="url(#glow)" opacity="0.57"/><circle cx="62.4" cy="164.9" r="21" fill="url(#glow)" opacity="0.69"/><circle cx="241.2" cy="181.6" r="21" fill="url(#glow)" opacity="1.00"/><circle cx="470.7" cy="268.7" r="21" fill="url(#glow)" opacity="0.33"/><circle cx="277.2" cy="172.8" r="21" fill="url(#glow)" opacity="0.57"/><circle cx="306.1" cy="78.9" r="21" fill="url(#glow)" opacity="0.33"/><circle cx="229.2" cy="181" r="21" fill="url(#glow)" opacity="1.00"/><circle cx="109.6" cy="120.3" r="21" fill="url(#glow)" opacity="0.40"/><circle cx="479.2" cy="50.1" r="21" fill="url(#glow)" opacity="0.48"/><circle cx="347.4" cy="222.8" r="21" fill="url(#glow)" opacity="0.33"/><circle cx="424.7" cy="266.2" r="21" fill="url(#glow)" opacity="1.00"/><circle cx="602" cy="253.2" r="21" fill="url(#glow)" opacity="0.57"/><circle cx="502.4" cy="199.1" r="21" fill="url(#glow)" opacity="0.40"/><circle cx="530.7" cy="194.7" r="21" fill="url(#glow)" opacity="0.33"/><circle cx="298.2" cy="103.9" r="21" fill="url(#glow)" opacity="0.27"/><circle cx="346.4" cy="264.6" r="21" fill="url(#glow)" opacity="0.40"/><circle cx="564.9" cy="257.9" r="21" fill="url(#glow)" opacity="0.83"/><circle cx="602.7" cy="219.9" r="21" fill="url(#glow)" opacity="0.40"/><circle cx="133" cy="207.5" r="21" fill="url(#glow)" opacity="0.40"/><circle cx="268.5" cy="46.8" r="21" fill="url(#glow)" opacity="0.40"/><circle cx="295.4" cy="326" r="21" fill="url(#glow)" opacity="0.27"/><circle cx="249" cy="201.5" r="21" fill="url(#glow)" opacity="1.00"/><circle cx="293.9" cy="198.5" r="21" fill="url(#glow)" opacity="0.69"/><circle cx="165.9" cy="238.4" r="21" fill="url(#glow)" opacity="0.23"/><circle cx="538.2" cy="88.6" r="21" fill="url(#glow)" opacity="0.57"/><circle cx="470.6" cy="103" r="21" fill="url(#glow)" opacity="0.69"/><circle cx="479.8" cy="109.5" r="21" fill="url(#glow)" opacity="0.83"/><circle cx="285.5" cy="131.4" r="21" fill="url(#glow)" opacity="0.57"/><circle cx="440.2" cy="52.6" r="21" fill="url(#glow)" opacity="0.57"/><circle cx="329.2" cy="168.5" r="21" fill="url(#glow)" opacity="0.48"/><circle cx="81.2" cy="247.3" r="21" fill="url(#glow)" opacity="0.19"/><circle cx="71.6" cy="229.6" r="21" fill="url(#glow)" opacity="0.83"/><circle cx="40.6" cy="147" r="21" fill="url(#glow)" opacity="0.57"/><circle cx="353.9" cy="276.4" r="21" fill="url(#glow)" opacity="0.57"/><circle cx="274.9" cy="254.4" r="21" fill="url(#glow)" opacity="0.40"/><circle cx="472" cy="238.2" r="21" fill="url(#glow)" opacity="0.48"/><circle cx="229" cy="131.8" r="21" fill="url(#glow)" opacity="0.69"/><circle cx="506.4" cy="265.4" r="21" fill="url(#glow)" opacity="1.00"/><circle cx="454.5" cy="163.2" r="21" fill="url(#glow)" opacity="0.48"/><circle cx="522.5" cy="108.3" r="21" fill="url(#glow)" opacity="0.48"/><circle cx="37.2" cy="150.9" r="21" fill="url(#glow)" opacity="1.00"/><circle cx="77.9" cy="180.7" r="21" fill="url(#glow)" opacity="0.48"/><circle cx="413" cy="301.7" r="21" fill="url(#glow)" opacity="0.69"/><circle cx="251.6" cy="316.8" r="21" fill="url(#glow)" opacity="0.48"/><circle cx="385.1" cy="155" r="21" fill="url(#glow)" opacity="0.57"/><circle cx="551.2" cy="231.3" r="21" fill="url(#glow)" opacity="0.69"/><circle cx="540" cy="260.3" r="21" fill="url(#glow)" opacity="0.48"/><circle cx="157.8" cy="227.6" r="21" fill="url(#glow)" opacity="0.09"/><circle cx="534.7" cy="230.8" r="21" fill="url(#glow)" opacity="0.19"/><circle cx="421.4" cy="59.7" r="21" fill="url(#glow)" opacity="0.57"/><circle cx="447.4" cy="219.7" r="21" fill="url(#glow)" opacity="0.57"/><circle cx="237.1" cy="285" r="21" fill="url(#glow)" opacity="0.69"/><circle cx="168.1" cy="235.2" r="21" fill="url(#glow)" opacity="0.27"/><circle cx="376.3" cy="117.1" r="21" fill="url(#glow)" opacity="0.69"/>
+      <circle cx="330.4" cy="211" r="11" fill="none" stroke="#8a8af0" stroke-width="1.5"/>
+    </svg>
+    <!--END still-->
+  </div>
+  <p class="caption" id="caption">The model tree thirty beats after the fireflies' clocks were scattered, a moment after it flashed: 141 of the 150 are still glowing.</p>
+
+  <div class="curve">
+    <canvas id="curve" hidden aria-label="A strip showing how many fireflies flashed in each thirtieth of a second over the last twenty seconds."></canvas>
+    <!--BAKE curve-->
+    <svg id="still-curve" viewBox="0 0 600 72" preserveAspectRatio="none" role="img" aria-label="A strip of bars: at the left, low scattered bars of one or two flashes each; within about ten beats they gather into one tall bar a beat."><path d="M0 71.5H600" stroke="#1c1c26"/><path d="M0 71v-1.8h1v1.8zM1 71v-3.1h1v3.1zM2 71v-1.8h1v1.8zM3 71v-2.6h1v2.6zM4 71v-1.8h1v1.8zM5 71v-3.1h1v3.1zM6 71v-3.5h1v3.5zM7 71v-1.8h1v1.8zM8 71v-2.2h1v2.2zM9 71v-2.2h1v2.2zM10 71v-1.0h1v1.0zM11 71v-2.6h1v2.6zM12 71v-3.1h1v3.1zM13 71v-1.8h1v1.8zM14 71v-2.6h1v2.6zM15 71v-2.6h1v2.6zM16 71v-3.5h1v3.5zM17 71v-2.2h1v2.2zM18 71v-2.2h1v2.2zM19 71v-2.6h1v2.6zM20 71v-3.1h1v3.1zM21 71v-1.8h1v1.8zM22 71v-1.0h1v1.0zM23 71v-1.8h1v1.8zM24 71v-1.0h1v1.0zM25 71v-1.8h1v1.8zM26 71v-1.0h1v1.0zM27 71v-1.3h1v1.3zM28 71v-1.8h1v1.8zM29 71v-2.6h1v2.6zM30 71v-2.6h1v2.6zM31 71v-2.6h1v2.6zM32 71v-1.3h1v1.3zM33 71v-4.0h1v4.0zM34 71v-2.2h1v2.2zM35 71v-1.8h1v1.8zM36 71v-2.6h1v2.6zM37 71v-2.6h1v2.6zM38 71v-2.2h1v2.2zM39 71v-1.8h1v1.8zM40 71v-1.8h1v1.8zM41 71v-2.6h1v2.6zM42 71v-3.5h1v3.5zM43 71v-3.5h1v3.5zM44 71v-2.6h1v2.6zM45 71v-2.2h1v2.2zM46 71v-3.5h1v3.5zM47 71v-3.1h1v3.1zM48 71v-1.3h1v1.3zM49 71v-1.3h1v1.3zM50 71v-2.6h1v2.6zM51 71v-1.8h1v1.8zM52 71v-1.3h1v1.3zM53 71v-1.8h1v1.8zM54 71v-1.0h1v1.0zM55 71v-2.6h1v2.6zM57 71v-1.0h1v1.0zM58 71v-1.8h1v1.8zM59 71v-1.8h1v1.8zM60 71v-1.8h1v1.8zM61 71v-2.6h1v2.6zM62 71v-4.0h1v4.0zM63 71v-2.6h1v2.6zM64 71v-2.2h1v2.2zM65 71v-1.8h1v1.8zM66 71v-1.3h1v1.3zM67 71v-3.1h1v3.1zM68 71v-3.1h1v3.1zM69 71v-2.6h1v2.6zM70 71v-2.6h1v2.6zM71 71v-2.6h1v2.6zM72 71v-3.1h1v3.1zM73 71v-4.4h1v4.4zM74 71v-2.2h1v2.2zM75 71v-3.5h1v3.5zM76 71v-2.2h1v2.2zM77 71v-1.0h1v1.0zM78 71v-2.6h1v2.6zM79 71v-4.0h1v4.0zM80 71v-1.0h1v1.0zM81 71v-1.3h1v1.3zM82 71v-1.8h1v1.8zM83 71v-1.0h1v1.0zM84 71v-1.8h1v1.8zM85 71v-1.0h1v1.0zM86 71v-1.8h1v1.8zM88 71v-2.2h1v2.2zM89 71v-1.0h1v1.0zM90 71v-1.0h1v1.0zM91 71v-2.2h1v2.2zM92 71v-3.1h1v3.1zM93 71v-2.2h1v2.2zM94 71v-2.2h1v2.2zM95 71v-3.1h1v3.1zM96 71v-2.6h1v2.6zM97 71v-1.8h1v1.8zM98 71v-3.1h1v3.1zM99 71v-4.8h1v4.8zM100 71v-3.1h1v3.1zM101 71v-4.0h1v4.0zM102 71v-3.1h1v3.1zM103 71v-4.0h1v4.0zM104 71v-2.6h1v2.6zM105 71v-3.5h1v3.5zM106 71v-2.2h1v2.2zM108 71v-2.6h1v2.6zM109 71v-1.8h1v1.8zM110 71v-3.1h1v3.1zM111 71v-1.3h1v1.3zM112 71v-1.0h1v1.0zM114 71v-1.0h1v1.0zM115 71v-1.8h1v1.8zM116 71v-1.8h1v1.8zM117 71v-1.3h1v1.3zM118 71v-1.0h1v1.0zM119 71v-1.0h1v1.0zM120 71v-1.0h1v1.0zM121 71v-1.3h1v1.3zM122 71v-1.0h1v1.0zM123 71v-1.8h1v1.8zM124 71v-3.1h1v3.1zM125 71v-1.0h1v1.0zM126 71v-4.4h1v4.4zM127 71v-4.0h1v4.0zM128 71v-3.5h1v3.5zM129 71v-5.7h1v5.7zM130 71v-4.0h1v4.0zM131 71v-5.3h1v5.3zM132 71v-4.8h1v4.8zM133 71v-4.4h1v4.4zM134 71v-2.6h1v2.6zM135 71v-1.0h1v1.0zM136 71v-3.1h1v3.1zM137 71v-1.3h1v1.3zM138 71v-1.0h1v1.0zM139 71v-3.5h1v3.5zM140 71v-1.3h1v1.3zM141 71v-1.0h1v1.0zM142 71v-1.3h1v1.3zM143 71v-1.0h1v1.0zM144 71v-1.0h1v1.0zM145 71v-1.0h1v1.0zM146 71v-1.0h1v1.0zM147 71v-1.0h1v1.0zM148 71v-1.8h1v1.8zM149 71v-1.0h1v1.0zM150 71v-1.0h1v1.0zM151 71v-1.0h1v1.0zM152 71v-1.0h1v1.0zM153 71v-1.8h1v1.8zM154 71v-1.0h1v1.0zM155 71v-1.3h1v1.3zM156 71v-2.6h1v2.6zM157 71v-4.8h1v4.8zM158 71v-3.5h1v3.5zM159 71v-7.5h1v7.5zM160 71v-7.0h1v7.0zM161 71v-6.2h1v6.2zM162 71v-5.7h1v5.7zM163 71v-4.8h1v4.8zM164 71v-1.8h1v1.8zM165 71v-1.8h1v1.8zM166 71v-2.2h1v2.2zM167 71v-1.3h1v1.3zM168 71v-2.2h1v2.2zM169 71v-1.8h1v1.8zM170 71v-1.8h1v1.8zM171 71v-1.0h1v1.0zM174 71v-1.0h1v1.0zM175 71v-1.0h1v1.0zM177 71v-1.0h1v1.0zM179 71v-1.0h1v1.0zM180 71v-1.0h1v1.0zM181 71v-1.0h1v1.0zM182 71v-1.8h1v1.8zM183 71v-1.0h1v1.0zM184 71v-1.0h1v1.0zM185 71v-1.3h1v1.3zM186 71v-1.3h1v1.3zM187 71v-2.6h1v2.6zM188 71v-4.8h1v4.8zM189 71v-8.8h1v8.8zM190 71v-8.8h1v8.8zM191 71v-6.6h1v6.6zM192 71v-10.1h1v10.1zM193 71v-4.4h1v4.4zM194 71v-1.8h1v1.8zM195 71v-3.1h1v3.1zM196 71v-2.6h1v2.6zM197 71v-1.0h1v1.0zM198 71v-1.3h1v1.3zM200 71v-1.0h1v1.0zM202 71v-1.0h1v1.0zM206 71v-1.0h1v1.0zM208 71v-1.0h1v1.0zM210 71v-1.0h1v1.0zM212 71v-1.0h1v1.0zM213 71v-1.0h1v1.0zM214 71v-1.0h1v1.0zM215 71v-1.0h1v1.0zM216 71v-1.3h1v1.3zM217 71v-2.2h1v2.2zM218 71v-7.0h1v7.0zM219 71v-7.9h1v7.9zM220 71v-10.1h1v10.1zM221 71v-12.8h1v12.8zM222 71v-9.2h1v9.2zM223 71v-4.0h1v4.0zM224 71v-3.5h1v3.5zM225 71v-1.8h1v1.8zM226 71v-1.3h1v1.3zM227 71v-1.0h1v1.0zM229 71v-1.0h1v1.0zM237 71v-1.0h1v1.0zM242 71v-1.0h1v1.0zM244 71v-1.0h1v1.0zM245 71v-1.0h1v1.0zM246 71v-1.0h1v1.0zM247 71v-1.0h1v1.0zM248 71v-7.9h1v7.9zM249 71v-7.9h1v7.9zM250 71v-12.8h1v12.8zM251 71v-17.2h1v17.2zM252 71v-8.8h1v8.8zM253 71v-5.3h1v5.3zM254 71v-1.8h1v1.8zM255 71v-1.0h1v1.0zM256 71v-1.0h1v1.0zM270 71v-1.0h1v1.0zM275 71v-1.0h1v1.0zM276 71v-1.0h1v1.0zM277 71v-1.0h1v1.0zM278 71v-5.3h1v5.3zM279 71v-10.1h1v10.1zM280 71v-15.4h1v15.4zM281 71v-18.0h1v18.0zM282 71v-10.1h1v10.1zM283 71v-3.5h1v3.5zM284 71v-1.0h1v1.0zM285 71v-1.0h1v1.0zM305 71v-1.0h1v1.0zM306 71v-1.0h1v1.0zM307 71v-1.8h1v1.8zM308 71v-5.3h1v5.3zM309 71v-8.8h1v8.8zM310 71v-19.4h1v19.4zM311 71v-18.9h1v18.9zM312 71v-9.7h1v9.7zM313 71v-1.0h1v1.0zM314 71v-1.0h1v1.0zM336 71v-1.0h1v1.0zM337 71v-1.0h1v1.0zM338 71v-6.2h1v6.2zM339 71v-9.7h1v9.7zM340 71v-20.7h1v20.7zM341 71v-19.8h1v19.8zM342 71v-7.5h1v7.5zM344 71v-1.0h1v1.0zM365 71v-1.0h1v1.0zM366 71v-1.0h1v1.0zM367 71v-1.0h1v1.0zM368 71v-7.0h1v7.0zM369 71v-10.6h1v10.6zM370 71v-22.4h1v22.4zM371 71v-17.2h1v17.2zM372 71v-6.6h1v6.6zM374 71v-1.0h1v1.0zM395 71v-1.0h1v1.0zM396 71v-1.0h1v1.0zM397 71v-1.8h1v1.8zM398 71v-6.2h1v6.2zM399 71v-12.3h1v12.3zM400 71v-22.9h1v22.9zM401 71v-16.7h1v16.7zM402 71v-4.8h1v4.8zM404 71v-1.0h1v1.0zM425 71v-1.0h1v1.0zM426 71v-1.0h1v1.0zM427 71v-2.6h1v2.6zM428 71v-7.5h1v7.5zM429 71v-11.9h1v11.9zM430 71v-23.3h1v23.3zM431 71v-15.4h1v15.4zM432 71v-4.0h1v4.0zM434 71v-1.0h1v1.0zM455 71v-1.0h1v1.0zM456 71v-1.0h1v1.0zM457 71v-3.1h1v3.1zM458 71v-8.8h1v8.8zM459 71v-14.5h1v14.5zM460 71v-19.8h1v19.8zM461 71v-16.7h1v16.7zM462 71v-1.8h1v1.8zM464 71v-1.0h1v1.0zM485 71v-1.0h1v1.0zM487 71v-4.0h1v4.0zM488 71v-9.2h1v9.2zM489 71v-15.4h1v15.4zM490 71v-21.6h1v21.6zM491 71v-13.6h1v13.6zM492 71v-1.0h1v1.0zM493 71v-1.0h1v1.0zM515 71v-1.0h1v1.0zM516 71v-1.0h1v1.0zM517 71v-4.4h1v4.4zM518 71v-10.1h1v10.1zM519 71v-15.8h1v15.8zM520 71v-22.0h1v22.0zM521 71v-11.0h1v11.0zM522 71v-1.0h1v1.0zM523 71v-1.0h1v1.0zM545 71v-1.0h1v1.0zM546 71v-1.0h1v1.0zM547 71v-5.7h1v5.7zM548 71v-9.2h1v9.2zM549 71v-17.2h1v17.2zM550 71v-22.9h1v22.9zM551 71v-8.8h1v8.8zM552 71v-1.0h1v1.0zM553 71v-1.0h1v1.0zM575 71v-1.0h1v1.0zM576 71v-1.0h1v1.0zM577 71v-5.7h1v5.7zM578 71v-9.2h1v9.2zM579 71v-20.7h1v20.7zM580 71v-20.7h1v20.7zM581 71v-7.0h1v7.0zM582 71v-1.0h1v1.0zM583 71v-1.0h1v1.0z" fill="#d6e07a"/></svg>
+    <!--END curve-->
+  </div>
+  <p class="caption" id="curve-caption">The light of the whole tree for the first twenty beats after the scatter, earliest at the left. Each bar is how many flashed in that thirtieth of a beat: a low scatter of single flashes at first, then one tall bar a beat.</p>
+
+  <div class="play" id="play" hidden>
+    <span class="lab">TRY</span>
+    <div class="picks" id="presets">
+      <button type="button" data-pull="1" data-spread="5" data-sight="all" data-scatter>a strong enough pull</button>
+      <button type="button" data-pull="0.3" data-spread="5" data-sight="all" data-scatter>too weak a pull</button>
+      <button type="button" data-pull="1" data-spread="12" data-sight="all" data-scatter>too different</button>
+      <button type="button" data-pull="1" data-spread="2" data-sight="1" data-scatter>each sees only its nearest</button>
+      <button type="button" data-pull="0" data-spread="5" data-sight="all">nobody pulls</button>
+    </div>
+
+    <label for="pull">HOW HARD A FLASH PULLS</label>
+    <div class="row">
+      <input type="range" id="pull" min="0" max="2" step="0.05" value="1">
+      <output id="pull-out" for="pull">1.00</output>
+    </div>
+    <label for="spread">HOW DIFFERENT THEIR OWN RHYTHMS ARE</label>
+    <div class="row">
+      <input type="range" id="spread" min="0" max="15" step="0.5" value="5">
+      <output id="spread-out" for="spread">5 percent</output>
+    </div>
+    <label for="sight">HOW FAR EACH CAN SEE</label>
+    <div class="row">
+      <input type="range" id="sight" min="0.5" max="12" step="0.5" value="12">
+      <output id="sight-out" for="sight">the whole tree</output>
+    </div>
+    <div class="picks" style="margin-top:1.2rem">
+      <button type="button" id="scatter">Scatter their clocks</button>
+      <button type="button" id="torch">Flash a torch</button>
+      <button type="button" id="pause">Pause</button>
+    </div>
+    <p class="say" id="say" aria-live="polite"></p>
+  </div>
+
+  <h2>THE RULE</h2>
+  <p>How big the nudge is depends on where the firefly is in its own beat when it sees a flash. Just after it has flashed, and just before it flashes, the nudge is small. A quarter of the way through it is pushed back the most, and three quarters of the way through it is pulled forward the most. Halfway, it can't tell whether the flash it saw came early or late, and it does nothing.</p>
+  <div class="chart">
+    <svg viewBox="0 0 360 200" role="img" aria-labelledby="rule-title">
+      <title id="rule-title">A curve showing the nudge against where a firefly is in its own beat when it sees a flash. Just after flashing, and just before, the nudge is small. In the first half it is pushed later, most at a quarter of the way; in the second half it is pulled sooner, most at three quarters. Halfway there is no nudge.</title>
+      <path class="axis" d="M60 24V164"/>
+      <path class="zero" d="M60 94H340"/>
+      <path class="rule" d="M60.0 94.0L62.3 96.9L64.7 99.8L67.0 102.7L69.3 105.6L71.7 108.4L74.0 111.2L76.3 114.0L78.7 116.7L81.0 119.3L83.3 121.9L85.7 124.3L88.0 126.7L90.3 129.1L92.7 131.3L95.0 133.4L97.3 135.4L99.7 137.3L102.0 139.1L104.3 140.7L106.7 142.2L109.0 143.6L111.3 144.9L113.7 146.0L116.0 147.0L118.3 147.8L120.7 148.5L123.0 149.0L125.3 149.4L127.7 149.6L130.0 149.7L132.3 149.6L134.7 149.4L137.0 149.0L139.3 148.5L141.7 147.8L144.0 147.0L146.3 146.0L148.7 144.9L151.0 143.6L153.3 142.2L155.7 140.7L158.0 139.1L160.3 137.3L162.7 135.4L165.0 133.4L167.3 131.3L169.7 129.1L172.0 126.7L174.3 124.3L176.7 121.9L179.0 119.3L181.3 116.7L183.7 114.0L186.0 111.2L188.3 108.4L190.7 105.6L193.0 102.7L195.3 99.8L197.7 96.9L200.0 94.0L202.3 91.1L204.7 88.2L207.0 85.3L209.3 82.4L211.7 79.6L214.0 76.8L216.3 74.0L218.7 71.3L221.0 68.7L223.3 66.1L225.7 63.7L228.0 61.3L230.3 58.9L232.7 56.7L235.0 54.6L237.3 52.6L239.7 50.7L242.0 48.9L244.3 47.3L246.7 45.8L249.0 44.4L251.3 43.1L253.7 42.0L256.0 41.0L258.3 40.2L260.7 39.5L263.0 39.0L265.3 38.6L267.7 38.4L270.0 38.3L272.3 38.4L274.7 38.6L277.0 39.0L279.3 39.5L281.7 40.2L284.0 41.0L286.3 42.0L288.7 43.1L291.0 44.4L293.3 45.8L295.7 47.3L298.0 48.9L300.3 50.7L302.7 52.6L305.0 54.6L307.3 56.7L309.7 58.9L312.0 61.3L314.3 63.7L316.7 66.1L319.0 68.7L321.3 71.3L323.7 74.0L326.0 76.8L328.3 79.6L330.7 82.4L333.0 85.3L335.3 88.2L337.7 91.1L340.0 94.0"/>
+      <text class="tick end" x="54" y="36">sooner</text>
+      <text class="tick end" x="54" y="164">later</text>
+      <text class="tick" x="60" y="186">just flashed</text>
+      <text class="tick mid" x="200" y="186">halfway</text>
+      <text class="tick end" x="340" y="186">about to flash</text>
+    </svg>
+  </div>
+  <p class="caption">The nudge from one flash, against where the firefly is in its own beat when it sees it.</p>
+  <p>Each flash counts for one share of all the fireflies a firefly can see. If the whole tree it can see lights at once, it gets the full nudge; one flash among many is a small part of it. The first slider multiplies all of it. A firefly pulled past its own flash flashes at once, and one held back can go no further back than having just flashed. This is one rule among many that would do, and fireflies don't all use it. I chose it because it is the same pull, given in pulses, that Yoshiki Kuramoto wrote down for a crowd of clocks in 1975, so the model can be checked against his mathematics.</p>
+  
+  <h2>HOW STRONG THE PULL HAS TO BE</h2>
+  <p>With no pull at all each firefly keeps its own time, and because their rhythms differ, whatever order they start with drifts away. A weak pull does nothing either. Kuramoto showed that in a crowd too large to count there is a threshold: below it, no order at all, and above it, a share of the crowd locks together, larger the further the pull is past the threshold. Where the threshold falls is in proportion to how different the members are. Twice as different, and it takes twice the pull. For rhythms spread as the model's are, it comes at about ten times the spread: a pull of 0.2 when their rhythms differ by 2 percent, 0.5 at 5 percent, 1 at 10 percent.</p>
+  <div class="chart">
+    <svg viewBox="0 0 360 264" role="img" aria-labelledby="pull-title">
+      <title id="pull-title">How together the tree ends up, from 0 to 1, against how hard a flash pulls, from 0 to 2, for rhythms that differ by 2, 5 and 10 percent. Each set of dots stays near zero and then rises steeply, at a pull of about 0.2, 0.5 and 1 in turn, close to the lines worked out for a crowd too large to count.</title>
+      <path class="grid" d="M44 116H330M44 16H330M115.5 16V216M187 16V216M258.5 16V216M330 16V216"/>
+      <path class="axis" d="M44 16V216H330"/>
+      <path class="theory" stroke="#e6e2d6" d="M44.0 216.0L44.7 216.0L45.4 216.0L46.1 216.0L46.9 216.0L47.6 216.0L48.3 216.0L49.0 216.0L49.7 216.0L50.4 216.0L51.1 216.0L51.9 216.0L52.6 216.0L53.3 216.0L54.0 216.0L54.7 216.0L55.4 216.0L56.2 216.0L56.9 216.0L57.6 216.0L58.3 216.0L59.0 216.0L59.7 216.0L60.4 216.0L61.2 216.0L61.9 216.0L62.6 216.0L63.3 216.0L64.0 216.0L64.7 216.0L65.5 216.0L66.2 216.0L66.9 216.0L67.6 216.0L68.3 216.0L69.0 216.0L69.7 216.0L70.5 216.0L71.2 216.0L71.9 216.0L72.6 180.6L73.3 151.0L74.0 132.8L74.7 119.2L75.5 108.3L76.2 99.3L76.9 91.6L77.6 85.0L78.3 79.2L79.0 74.1L79.8 69.6L80.5 65.6L81.2 62.0L81.9 58.7L82.6 55.8L83.3 53.1L84.0 50.7L84.8 48.5L85.5 46.5L86.2 44.6L86.9 42.9L87.6 41.4L88.3 39.9L89.0 38.6L89.8 37.4L90.5 36.2L91.2 35.2L91.9 34.2L92.6 33.3L93.3 32.4L94.0 31.7L94.8 31.0L95.5 30.4L96.2 29.9L96.9 29.4L97.6 28.9L98.3 28.5L99.1 28.0L99.8 27.6L100.5 27.2L101.2 26.9L101.9 26.6L102.6 26.2L103.3 26.0L104.1 25.7L104.8 25.4L105.5 25.1L106.2 24.9L106.9 24.7L107.6 24.4L108.4 24.2L109.1 24.0L109.8 23.7L110.5 23.6L111.2 23.4L111.9 23.3L112.6 23.0L113.4 22.8L114.1 22.8L114.8 22.6L115.5 22.4L116.2 22.3L116.9 22.1L117.6 22.0L118.4 21.8L119.1 21.7L119.8 21.6L120.5 21.4L121.2 21.3L121.9 21.2L122.7 21.2L123.4 21.1L124.1 21.0L124.8 20.9L125.5 20.9L126.2 20.6L126.9 20.6L127.7 20.6L128.4 20.5L129.1 20.3L129.8 20.3L130.5 20.3L131.2 20.1L131.9 20.0L132.7 20.0L133.4 19.8L134.1 19.9L134.8 19.9L135.5 19.7L136.2 19.7L136.9 19.5L137.7 19.6L138.4 19.6L139.1 19.4L139.8 19.5L140.5 19.3L141.2 19.4L142.0 19.2L142.7 19.3L143.4 19.1L144.1 19.2L144.8 19.0L145.5 19.1L146.2 18.9L147.0 19.0L147.7 18.9L148.4 18.8L149.1 18.8L149.8 18.7L150.5 18.8L151.3 18.6L152.0 18.8L152.7 18.6L153.4 18.5L154.1 18.6L154.8 18.5L155.5 18.5L156.3 18.5L157.0 18.3L157.7 18.5L158.4 18.3L159.1 18.2L159.8 18.4L160.5 18.2L161.3 18.1L162.0 18.3L162.7 18.2L163.4 18.0L164.1 18.2L164.8 18.1L165.6 18.0L166.3 18.2L167.0 18.1L167.7 17.9L168.4 17.8L169.1 18.0L169.8 17.9L170.6 17.8L171.3 18.0L172.0 17.9L172.7 17.8L173.4 17.6L174.1 17.9L174.8 17.8L175.6 17.7L176.3 17.6L177.0 17.8L177.7 17.7L178.4 17.6L179.1 17.6L179.8 17.8L180.6 17.6L181.3 17.5L182.0 17.4L182.7 17.7L183.4 17.6L184.1 17.5L184.9 17.4L185.6 17.7L186.3 17.6L187.0 17.5L187.7 17.4L188.4 17.3L189.1 17.6L189.9 17.5L190.6 17.4L191.3 17.3L192.0 17.2L192.7 17.5L193.4 17.4L194.2 17.3L194.9 17.2L195.6 17.1L196.3 17.5L197.0 17.4L197.7 17.3L198.4 17.2L199.2 17.1L199.9 17.4L200.6 17.4L201.3 17.3L202.0 17.2L202.7 17.1L203.4 17.0L204.2 17.4L204.9 17.3L205.6 17.2L206.3 17.1L207.0 17.0L207.7 16.9L208.4 17.3L209.2 17.2L209.9 17.1L210.6 17.1L211.3 17.0L212.0 16.9L212.7 17.1L213.5 17.2L214.2 17.1L214.9 17.0L215.6 17.0L216.3 16.9L217.0 16.8L217.7 17.2L218.5 17.2L219.2 17.1L219.9 17.0L220.6 16.9L221.3 16.8L222.0 16.7L222.8 16.9L223.5 17.1L224.2 17.1L224.9 17.0L225.6 16.9L226.3 16.8L227.0 16.7L227.8 16.6L228.5 17.1L229.2 17.1L229.9 17.0L230.6 16.9L231.3 16.8L232.0 16.7L232.8 16.7L233.5 16.6L234.2 16.9L234.9 17.1L235.6 17.0L236.3 16.9L237.1 16.8L237.8 16.7L238.5 16.7L239.2 16.6L239.9 16.5L240.6 17.0L241.3 17.0L242.1 16.9L242.8 16.8L243.5 16.8L244.2 16.7L244.9 16.6L245.6 16.5L246.3 16.5L247.1 16.7L247.8 17.0L248.5 16.9L249.2 16.8L249.9 16.8L250.6 16.7L251.3 16.6L252.1 16.6L252.8 16.5L253.5 16.4L254.2 16.6L254.9 17.0L255.6 16.9L256.4 16.8L257.1 16.7L257.8 16.7L258.5 16.6L259.2 16.5L259.9 16.5L260.6 16.4L261.4 16.3L262.1 16.6L262.8 16.9L263.5 16.9L264.2 16.8L264.9 16.7L265.6 16.6L266.4 16.6L267.1 16.5L267.8 16.5L268.5 16.4L269.2 16.3L269.9 16.3L270.7 16.7L271.4 16.9L272.1 16.8L272.8 16.7L273.5 16.7L274.2 16.6L274.9 16.5L275.7 16.5L276.4 16.4L277.1 16.4L277.8 16.3L278.5 16.2L279.2 16.3L279.9 16.9L280.7 16.8L281.4 16.8L282.1 16.7L282.8 16.6L283.5 16.6L284.2 16.5L285.0 16.5L285.7 16.4L286.4 16.3L287.1 16.3L287.8 16.2L288.5 16.2L289.2 16.4L290.0 16.9L290.7 16.8L291.4 16.7L292.1 16.7L292.8 16.6L293.5 16.6L294.3 16.5L295.0 16.4L295.7 16.4L296.4 16.3L297.1 16.3L297.8 16.2L298.5 16.2L299.3 16.1L300.0 16.3L300.7 16.9L301.4 16.8L302.1 16.7L302.8 16.7L303.5 16.6L304.3 16.5L305.0 16.5L305.7 16.4L306.4 16.4L307.1 16.3L307.8 16.3L308.6 16.2L309.3 16.2L310.0 16.1L310.7 16.1L311.4 16.1L312.1 16.6L312.8 16.8L313.6 16.7L314.3 16.7L315.0 16.6L315.7 16.6L316.4 16.5L317.1 16.5L317.8 16.4L318.6 16.4L319.3 16.3L320.0 16.3L320.7 16.2L321.4 16.2L322.1 16.1L322.8 16.1L323.6 16.0L324.3 16.0L325.0 16.5L325.7 16.8L326.4 16.7L327.1 16.7L327.9 16.6L328.6 16.6L329.3 16.5L330.0 16.5"/>
+      <circle cx="44.0" cy="203.0" r="2.6" fill="#e6e2d6"/><circle cx="58.3" cy="195.2" r="2.6" fill="#e6e2d6"/><circle cx="72.6" cy="110.4" r="2.6" fill="#e6e2d6"/><circle cx="86.9" cy="40.2" r="2.6" fill="#e6e2d6"/><circle cx="101.2" cy="26.0" r="2.6" fill="#e6e2d6"/><circle cx="115.5" cy="21.8" r="2.6" fill="#e6e2d6"/><circle cx="129.8" cy="19.8" r="2.6" fill="#e6e2d6"/><circle cx="144.1" cy="18.8" r="2.6" fill="#e6e2d6"/><circle cx="158.4" cy="18.2" r="2.6" fill="#e6e2d6"/><circle cx="172.7" cy="17.6" r="2.6" fill="#e6e2d6"/><circle cx="187.0" cy="17.4" r="2.6" fill="#e6e2d6"/><circle cx="201.3" cy="17.0" r="2.6" fill="#e6e2d6"/><circle cx="215.6" cy="17.0" r="2.6" fill="#e6e2d6"/><circle cx="229.9" cy="16.8" r="2.6" fill="#e6e2d6"/><circle cx="244.2" cy="16.6" r="2.6" fill="#e6e2d6"/><circle cx="258.5" cy="16.6" r="2.6" fill="#e6e2d6"/><circle cx="272.8" cy="16.6" r="2.6" fill="#e6e2d6"/><circle cx="287.1" cy="16.4" r="2.6" fill="#e6e2d6"/><circle cx="301.4" cy="16.4" r="2.6" fill="#e6e2d6"/><circle cx="315.7" cy="16.4" r="2.6" fill="#e6e2d6"/><circle cx="330.0" cy="16.4" r="2.6" fill="#e6e2d6"/>
+      <path class="theory" stroke="#8a8af0" d="M44.0 216.0L44.7 216.0L45.4 216.0L46.1 216.0L46.9 216.0L47.6 216.0L48.3 216.0L49.0 216.0L49.7 216.0L50.4 216.0L51.1 216.0L51.9 216.0L52.6 216.0L53.3 216.0L54.0 216.0L54.7 216.0L55.4 216.0L56.2 216.0L56.9 216.0L57.6 216.0L58.3 216.0L59.0 216.0L59.7 216.0L60.4 216.0L61.2 216.0L61.9 216.0L62.6 216.0L63.3 216.0L64.0 216.0L64.7 216.0L65.5 216.0L66.2 216.0L66.9 216.0L67.6 216.0L68.3 216.0L69.0 216.0L69.7 216.0L70.5 216.0L71.2 216.0L71.9 216.0L72.6 216.0L73.3 216.0L74.0 216.0L74.7 216.0L75.5 216.0L76.2 216.0L76.9 216.0L77.6 216.0L78.3 216.0L79.0 216.0L79.8 216.0L80.5 216.0L81.2 216.0L81.9 216.0L82.6 216.0L83.3 216.0L84.0 216.0L84.8 216.0L85.5 216.0L86.2 216.0L86.9 216.0L87.6 216.0L88.3 216.0L89.0 216.0L89.8 216.0L90.5 216.0L91.2 216.0L91.9 216.0L92.6 216.0L93.3 216.0L94.0 216.0L94.8 216.0L95.5 216.0L96.2 216.0L96.9 216.0L97.6 216.0L98.3 216.0L99.1 216.0L99.8 216.0L100.5 216.0L101.2 216.0L101.9 216.0L102.6 216.0L103.3 216.0L104.1 216.0L104.8 216.0L105.5 216.0L106.2 216.0L106.9 216.0L107.6 216.0L108.4 216.0L109.1 216.0L109.8 216.0L110.5 216.0L111.2 216.0L111.9 216.0L112.6 216.0L113.4 216.0L114.1 216.0L114.8 216.0L115.5 180.6L116.2 166.2L116.9 155.5L117.6 146.8L118.4 139.3L119.1 132.8L119.8 126.9L120.5 121.7L121.2 116.8L121.9 112.4L122.7 108.3L123.4 104.5L124.1 100.9L124.8 97.6L125.5 94.5L126.2 91.6L126.9 88.8L127.7 86.2L128.4 83.8L129.1 81.4L129.8 79.2L130.5 77.1L131.2 75.1L131.9 73.2L132.7 71.3L133.4 69.6L134.1 67.9L134.8 66.4L135.5 64.8L136.2 63.4L136.9 62.0L137.7 60.6L138.4 59.4L139.1 58.1L139.8 56.9L140.5 55.8L141.2 54.7L142.0 53.7L142.7 52.6L143.4 51.7L144.1 50.7L144.8 49.8L145.5 48.9L146.2 48.1L147.0 47.3L147.7 46.5L148.4 45.7L149.1 45.0L149.8 44.3L150.5 43.6L151.3 42.9L152.0 42.3L152.7 41.7L153.4 41.1L154.1 40.5L154.8 39.9L155.5 39.4L156.3 38.9L157.0 38.4L157.7 37.9L158.4 37.4L159.1 36.9L159.8 36.5L160.5 36.0L161.3 35.6L162.0 35.2L162.7 34.8L163.4 34.4L164.1 34.0L164.8 33.6L165.6 33.3L166.3 32.9L167.0 32.6L167.7 32.3L168.4 32.0L169.1 31.7L169.8 31.4L170.6 31.2L171.3 30.9L172.0 30.7L172.7 30.4L173.4 30.2L174.1 30.0L174.8 29.8L175.6 29.6L176.3 29.4L177.0 29.2L177.7 29.0L178.4 28.8L179.1 28.6L179.8 28.5L180.6 28.3L181.3 28.1L182.0 28.0L182.7 27.8L183.4 27.6L184.1 27.5L184.9 27.3L185.6 27.2L186.3 27.0L187.0 26.9L187.7 26.8L188.4 26.6L189.1 26.5L189.9 26.4L190.6 26.2L191.3 26.1L192.0 26.0L192.7 25.9L193.4 25.8L194.2 25.7L194.9 25.6L195.6 25.5L196.3 25.3L197.0 25.2L197.7 25.1L198.4 25.0L199.2 25.0L199.9 24.8L200.6 24.7L201.3 24.7L202.0 24.5L202.7 24.4L203.4 24.4L204.2 24.3L204.9 24.2L205.6 24.1L206.3 24.0L207.0 23.9L207.7 23.9L208.4 23.7L209.2 23.7L209.9 23.7L210.6 23.5L211.3 23.5L212.0 23.4L212.7 23.3L213.5 23.2L214.2 23.2L214.9 23.2L215.6 23.0L216.3 23.0L217.0 22.9L217.7 22.9L218.5 22.8L219.2 22.8L219.9 22.6L220.6 22.7L221.3 22.5L222.0 22.5L222.8 22.4L223.5 22.4L224.2 22.3L224.9 22.2L225.6 22.2L226.3 22.1L227.0 22.1L227.8 22.0L228.5 22.0L229.2 21.9L229.9 21.8L230.6 21.9L231.3 21.7L232.0 21.8L232.8 21.7L233.5 21.6L234.2 21.6L234.9 21.5L235.6 21.6L236.3 21.5L237.1 21.3L237.8 21.4L238.5 21.3L239.2 21.3L239.9 21.3L240.6 21.2L241.3 21.2L242.1 21.1L242.8 21.0L243.5 21.1L244.2 21.0L244.9 20.9L245.6 21.0L246.3 20.9L247.1 20.8L247.8 20.9L248.5 20.8L249.2 20.7L249.9 20.8L250.6 20.7L251.3 20.6L252.1 20.5L252.8 20.6L253.5 20.5L254.2 20.4L254.9 20.5L255.6 20.4L256.4 20.3L257.1 20.5L257.8 20.4L258.5 20.3L259.2 20.2L259.9 20.3L260.6 20.2L261.4 20.1L262.1 20.1L262.8 20.2L263.5 20.1L264.2 20.0L264.9 20.1L265.6 20.0L266.4 20.0L267.1 19.9L267.8 20.0L268.5 19.9L269.2 19.9L269.9 19.8L270.7 19.9L271.4 19.8L272.1 19.8L272.8 19.7L273.5 19.8L274.2 19.7L274.9 19.7L275.7 19.6L276.4 19.5L277.1 19.7L277.8 19.6L278.5 19.5L279.2 19.4L279.9 19.6L280.7 19.5L281.4 19.4L282.1 19.4L282.8 19.3L283.5 19.5L284.2 19.4L285.0 19.3L285.7 19.2L286.4 19.4L287.1 19.4L287.8 19.3L288.5 19.2L289.2 19.1L290.0 19.3L290.7 19.3L291.4 19.2L292.1 19.1L292.8 19.0L293.5 19.2L294.3 19.2L295.0 19.1L295.7 19.0L296.4 19.0L297.1 19.0L297.8 19.1L298.5 19.0L299.3 19.0L300.0 18.9L300.7 18.8L301.4 19.0L302.1 19.0L302.8 18.9L303.5 18.8L304.3 18.8L305.0 18.8L305.7 18.9L306.4 18.8L307.1 18.8L307.8 18.7L308.6 18.7L309.3 18.8L310.0 18.8L310.7 18.8L311.4 18.7L312.1 18.6L312.8 18.6L313.6 18.6L314.3 18.7L315.0 18.7L315.7 18.6L316.4 18.5L317.1 18.5L317.8 18.4L318.6 18.7L319.3 18.6L320.0 18.5L320.7 18.5L321.4 18.4L322.1 18.4L322.8 18.5L323.6 18.6L324.3 18.5L325.0 18.4L325.7 18.4L326.4 18.3L327.1 18.3L327.9 18.5L328.6 18.5L329.3 18.4L330.0 18.3"/>
+      <circle cx="44.0" cy="201.4" r="2.6" fill="#8a8af0"/><circle cx="58.3" cy="199.0" r="2.6" fill="#8a8af0"/><circle cx="72.6" cy="193.8" r="2.6" fill="#8a8af0"/><circle cx="86.9" cy="187.4" r="2.6" fill="#8a8af0"/><circle cx="101.2" cy="164.6" r="2.6" fill="#8a8af0"/><circle cx="115.5" cy="105.2" r="2.6" fill="#8a8af0"/><circle cx="129.8" cy="64.4" r="2.6" fill="#8a8af0"/><circle cx="144.1" cy="45.6" r="2.6" fill="#8a8af0"/><circle cx="158.4" cy="36.0" r="2.6" fill="#8a8af0"/><circle cx="172.7" cy="30.6" r="2.6" fill="#8a8af0"/><circle cx="187.0" cy="26.8" r="2.6" fill="#8a8af0"/><circle cx="201.3" cy="24.6" r="2.6" fill="#8a8af0"/><circle cx="215.6" cy="23.2" r="2.6" fill="#8a8af0"/><circle cx="229.9" cy="22.0" r="2.6" fill="#8a8af0"/><circle cx="244.2" cy="21.2" r="2.6" fill="#8a8af0"/><circle cx="258.5" cy="20.6" r="2.6" fill="#8a8af0"/><circle cx="272.8" cy="20.2" r="2.6" fill="#8a8af0"/><circle cx="287.1" cy="19.8" r="2.6" fill="#8a8af0"/><circle cx="301.4" cy="19.4" r="2.6" fill="#8a8af0"/><circle cx="315.7" cy="19.2" r="2.6" fill="#8a8af0"/><circle cx="330.0" cy="19.0" r="2.6" fill="#8a8af0"/>
+      <path class="theory" stroke="#d0866a" d="M44.0 216.0L44.7 216.0L45.4 216.0L46.1 216.0L46.9 216.0L47.6 216.0L48.3 216.0L49.0 216.0L49.7 216.0L50.4 216.0L51.1 216.0L51.9 216.0L52.6 216.0L53.3 216.0L54.0 216.0L54.7 216.0L55.4 216.0L56.2 216.0L56.9 216.0L57.6 216.0L58.3 216.0L59.0 216.0L59.7 216.0L60.4 216.0L61.2 216.0L61.9 216.0L62.6 216.0L63.3 216.0L64.0 216.0L64.7 216.0L65.5 216.0L66.2 216.0L66.9 216.0L67.6 216.0L68.3 216.0L69.0 216.0L69.7 216.0L70.5 216.0L71.2 216.0L71.9 216.0L72.6 216.0L73.3 216.0L74.0 216.0L74.7 216.0L75.5 216.0L76.2 216.0L76.9 216.0L77.6 216.0L78.3 216.0L79.0 216.0L79.8 216.0L80.5 216.0L81.2 216.0L81.9 216.0L82.6 216.0L83.3 216.0L84.0 216.0L84.8 216.0L85.5 216.0L86.2 216.0L86.9 216.0L87.6 216.0L88.3 216.0L89.0 216.0L89.8 216.0L90.5 216.0L91.2 216.0L91.9 216.0L92.6 216.0L93.3 216.0L94.0 216.0L94.8 216.0L95.5 216.0L96.2 216.0L96.9 216.0L97.6 216.0L98.3 216.0L99.1 216.0L99.8 216.0L100.5 216.0L101.2 216.0L101.9 216.0L102.6 216.0L103.3 216.0L104.1 216.0L104.8 216.0L105.5 216.0L106.2 216.0L106.9 216.0L107.6 216.0L108.4 216.0L109.1 216.0L109.8 216.0L110.5 216.0L111.2 216.0L111.9 216.0L112.6 216.0L113.4 216.0L114.1 216.0L114.8 216.0L115.5 216.0L116.2 216.0L116.9 216.0L117.6 216.0L118.4 216.0L119.1 216.0L119.8 216.0L120.5 216.0L121.2 216.0L121.9 216.0L122.7 216.0L123.4 216.0L124.1 216.0L124.8 216.0L125.5 216.0L126.2 216.0L126.9 216.0L127.7 216.0L128.4 216.0L129.1 216.0L129.8 216.0L130.5 216.0L131.2 216.0L131.9 216.0L132.7 216.0L133.4 216.0L134.1 216.0L134.8 216.0L135.5 216.0L136.2 216.0L136.9 216.0L137.7 216.0L138.4 216.0L139.1 216.0L139.8 216.0L140.5 216.0L141.2 216.0L142.0 216.0L142.7 216.0L143.4 216.0L144.1 216.0L144.8 216.0L145.5 216.0L146.2 216.0L147.0 216.0L147.7 216.0L148.4 216.0L149.1 216.0L149.8 216.0L150.5 216.0L151.3 216.0L152.0 216.0L152.7 216.0L153.4 216.0L154.1 216.0L154.8 216.0L155.5 216.0L156.3 216.0L157.0 216.0L157.7 216.0L158.4 216.0L159.1 216.0L159.8 216.0L160.5 216.0L161.3 216.0L162.0 216.0L162.7 216.0L163.4 216.0L164.1 216.0L164.8 216.0L165.6 216.0L166.3 216.0L167.0 216.0L167.7 216.0L168.4 216.0L169.1 216.0L169.8 216.0L170.6 216.0L171.3 216.0L172.0 216.0L172.7 216.0L173.4 216.0L174.1 216.0L174.8 216.0L175.6 216.0L176.3 216.0L177.0 216.0L177.7 216.0L178.4 216.0L179.1 216.0L179.8 216.0L180.6 216.0L181.3 216.0L182.0 216.0L182.7 216.0L183.4 216.0L184.1 216.0L184.9 216.0L185.6 216.0L186.3 191.1L187.0 180.6L187.7 172.8L188.4 166.2L189.1 160.6L189.9 155.5L190.6 151.0L191.3 146.8L192.0 142.9L192.7 139.3L193.4 136.0L194.2 132.8L194.9 129.8L195.6 126.9L196.3 124.2L197.0 121.7L197.7 119.2L198.4 116.8L199.2 114.6L199.9 112.4L200.6 110.3L201.3 108.3L202.0 106.4L202.7 104.5L203.4 102.7L204.2 100.9L204.9 99.3L205.6 97.6L206.3 96.0L207.0 94.5L207.7 93.0L208.4 91.6L209.2 90.2L209.9 88.8L210.6 87.5L211.3 86.2L212.0 85.0L212.7 83.8L213.5 82.6L214.2 81.4L214.9 80.3L215.6 79.2L216.3 78.1L217.0 77.1L217.7 76.1L218.5 75.1L219.2 74.1L219.9 73.2L220.6 72.2L221.3 71.3L222.0 70.5L222.8 69.6L223.5 68.8L224.2 67.9L224.9 67.1L225.6 66.4L226.3 65.6L227.0 64.8L227.8 64.1L228.5 63.4L229.2 62.7L229.9 62.0L230.6 61.3L231.3 60.6L232.0 60.0L232.8 59.4L233.5 58.7L234.2 58.1L234.9 57.5L235.6 56.9L236.3 56.4L237.1 55.8L237.8 55.3L238.5 54.7L239.2 54.2L239.9 53.7L240.6 53.1L241.3 52.6L242.1 52.1L242.8 51.7L243.5 51.2L244.2 50.7L244.9 50.3L245.6 49.8L246.3 49.4L247.1 48.9L247.8 48.5L248.5 48.1L249.2 47.7L249.9 47.3L250.6 46.9L251.3 46.5L252.1 46.1L252.8 45.7L253.5 45.4L254.2 45.0L254.9 44.6L255.6 44.3L256.4 43.9L257.1 43.6L257.8 43.3L258.5 42.9L259.2 42.6L259.9 42.3L260.6 42.0L261.4 41.7L262.1 41.4L262.8 41.1L263.5 40.8L264.2 40.5L264.9 40.2L265.6 39.9L266.4 39.7L267.1 39.4L267.8 39.1L268.5 38.9L269.2 38.6L269.9 38.4L270.7 38.1L271.4 37.9L272.1 37.6L272.8 37.4L273.5 37.1L274.2 36.9L274.9 36.7L275.7 36.5L276.4 36.2L277.1 36.0L277.8 35.8L278.5 35.6L279.2 35.4L279.9 35.2L280.7 35.0L281.4 34.8L282.1 34.6L282.8 34.4L283.5 34.2L284.2 34.0L285.0 33.8L285.7 33.6L286.4 33.5L287.1 33.3L287.8 33.1L288.5 32.9L289.2 32.8L290.0 32.6L290.7 32.4L291.4 32.3L292.1 32.1L292.8 32.0L293.5 31.8L294.3 31.7L295.0 31.6L295.7 31.4L296.4 31.3L297.1 31.2L297.8 31.0L298.5 30.9L299.3 30.8L300.0 30.7L300.7 30.6L301.4 30.4L302.1 30.3L302.8 30.2L303.5 30.1L304.3 30.0L305.0 29.9L305.7 29.8L306.4 29.7L307.1 29.6L307.8 29.5L308.6 29.4L309.3 29.3L310.0 29.2L310.7 29.1L311.4 29.0L312.1 28.9L312.8 28.8L313.6 28.7L314.3 28.6L315.0 28.5L315.7 28.5L316.4 28.4L317.1 28.3L317.8 28.2L318.6 28.1L319.3 28.0L320.0 28.0L320.7 27.8L321.4 27.8L322.1 27.7L322.8 27.6L323.6 27.6L324.3 27.5L325.0 27.4L325.7 27.3L326.4 27.2L327.1 27.2L327.9 27.1L328.6 27.0L329.3 27.0L330.0 26.9"/>
+      <circle cx="44.0" cy="201.8" r="2.6" fill="#d0866a"/><circle cx="58.3" cy="200.6" r="2.6" fill="#d0866a"/><circle cx="72.6" cy="198.8" r="2.6" fill="#d0866a"/><circle cx="86.9" cy="197.2" r="2.6" fill="#d0866a"/><circle cx="101.2" cy="193.6" r="2.6" fill="#d0866a"/><circle cx="115.5" cy="188.2" r="2.6" fill="#d0866a"/><circle cx="129.8" cy="185.4" r="2.6" fill="#d0866a"/><circle cx="144.1" cy="179.0" r="2.6" fill="#d0866a"/><circle cx="158.4" cy="161.0" r="2.6" fill="#d0866a"/><circle cx="172.7" cy="135.6" r="2.6" fill="#d0866a"/><circle cx="187.0" cy="104.8" r="2.6" fill="#d0866a"/><circle cx="201.3" cy="83.4" r="2.6" fill="#d0866a"/><circle cx="215.6" cy="66.2" r="2.6" fill="#d0866a"/><circle cx="229.9" cy="55.6" r="2.6" fill="#d0866a"/><circle cx="244.2" cy="48.6" r="2.6" fill="#d0866a"/><circle cx="258.5" cy="43.0" r="2.6" fill="#d0866a"/><circle cx="272.8" cy="38.4" r="2.6" fill="#d0866a"/><circle cx="287.1" cy="35.6" r="2.6" fill="#d0866a"/><circle cx="301.4" cy="33.6" r="2.6" fill="#d0866a"/><circle cx="315.7" cy="32.2" r="2.6" fill="#d0866a"/><circle cx="330.0" cy="30.8" r="2.6" fill="#d0866a"/>
+      <text class="tick end" x="38" y="220">0</text>
+      <text class="tick end" x="38" y="120">0.5</text>
+      <text class="tick end" x="38" y="20">1</text>
+      <text class="tick mid" x="44" y="234">0</text>
+      <text class="tick mid" x="115.5" y="234">0.5</text>
+      <text class="tick mid" x="187" y="234">1</text>
+      <text class="tick mid" x="258.5" y="234">1.5</text>
+      <text class="tick mid" x="330" y="234">2</text>
+      <text class="tick mid" x="187" y="256">how hard a flash pulls</text>
+      <path d="M229.9 140h16" stroke="#e6e2d6" stroke-width="1.2"/><circle cx="237.9" cy="140" r="2.6" fill="#e6e2d6"/><text class="name" x="253.9" y="144" fill="#e6e2d6">2 percent</text>
+      <path d="M229.9 162h16" stroke="#8a8af0" stroke-width="1.2"/><circle cx="237.9" cy="162" r="2.6" fill="#8a8af0"/><text class="name" x="253.9" y="166" fill="#8a8af0">5 percent</text>
+      <path d="M229.9 184h16" stroke="#d0866a" stroke-width="1.2"/><circle cx="237.9" cy="184" r="2.6" fill="#d0866a"/><text class="name" x="253.9" y="188" fill="#d0866a">10 percent</text>
+    </svg>
+  </div>
+  <p class="caption">Dots: how together this tree ended up, averaged over four trees and the last eighty of two hundred beats. Lines: Kuramoto's answer for a crowd too large to count. The spread is how much a typical firefly's own rhythm differs from the average.</p>
+  <p>From about a third past the threshold onward, the dots sit within 0.03 of the lines. Nearer it, the small tree comes out more together than the lines say: a crowd of a hundred and fifty is too small to show a sharp edge. Below the threshold they don't reach zero, because a hundred and fifty clocks scattered at random still add up to about 0.07 by chance. With a pull of 1 and a spread of 5 percent, the first button above, a scattered tree comes together in about five to twelve beats.</p>
+  
+  <h2>WHEN EACH SEES ONLY ITS NEIGHBOURS</h2>
+  <p>In a real tree the leaves are in the way, and a firefly on one side may not see the other side at all. Shorten the sight and the tree may stop flashing as one. With every rhythm exactly the same and each firefly seeing a metre, about seven others, I ran sixteen trees for a thousand beats each. Fourteen ended flashing as one, thirteen of them within two hundred beats. One ended as a wave running round the crown, each firefly flashing at the same rate as the rest but a little after the one beside it, and it would have gone round without end. With rhythms only 2 percent apart, none of the sixteen came together. They broke into patches that lock among themselves and drift against each other, which is what the fourth button shows. Seeing three metres, about fifty others, with rhythms 5 percent apart, the tree is nearly as together as when everyone sees everyone: 0.92 against 0.95.</p>
+  
+  <h2>A TORCH</h2>
+  <p>A torch flashed at the tree counts, for each firefly that can see it, as much as half of everything it can see. Once the model tree has come together, a torch flashed every 0.94 seconds, or every 1.06, carries the tree with it, a little faster or slower than its own beat of about a second. At every 0.92 or 1.08 seconds the torch is too far off, and the tree only drifts part of the way toward it.</p>
+  
+  <h2>WHO LOOKED</h2>
+  <p>In the summer of 1690 Engelbert Kaempfer, a German doctor on his way to Japan, went down the Chao Phraya to Bangkok and saw trees where a whole swarm of fireflies would &ldquo;hide their Light all at once, and a moment after make it appear again with the utmost regularity and exactness, as if they were in a perpetual Systole and Diastole.&rdquo; His account came out in English in 1727, in his History of Japan.</p>
+  <p>Scientists in Europe and America were slow to believe it. In 1917 one wrote in the journal Science that such a thing among insects &ldquo;is certainly contrary to all natural laws&rdquo;, and that what he had seen &ldquo;was caused by the twitching or sudden lowering and raising of my eyelids.&rdquo; In 1968 John and Elisabeth Buck reported in the same journal that the males of Pteroptyx malaccae in Thailand flash about every 560 thousandths of a second at 28 degrees, and together to within about twenty thousandths. Later work found that this kind does more than move its clock: it changes how fast its clock runs to match the light it sees.</p>
+  <p>The first clocks seen to do it were made. In February 1665 Christiaan Huygens, kept to his room for a few days, watched two of his pendulum clocks hanging from one support and found that their pendulums always swung in opposite directions, and that when he upset one, &ldquo;dans quelque demie heure elles s'y remettent d'elles mesmes&rdquo;: within half an hour or so they came back to it by themselves. He called it &ldquo;une espece de sympathie&rdquo;, a kind of sympathy, in a letter to his father on 26 February, and wrote to Robert Moray of the Royal Society in London the next day. By 6 March he had put the cause in small movements of the support. The English phrase usually quoted, an odd kind of sympathy, isn't in any of his letters that I could find.</p>
+  <p>The mathematics came three centuries later. In 1967 Arthur Winfree saw that a crowd of such clocks could fall into step all at once, the way water freezes. In January 1975, at a symposium in Kyoto, Yoshiki Kuramoto gave the rule behind the chart above in a note of three pages, with the exact pull at which order begins: two divided by pi times how crowded the rhythms are at their middle, which for the bell-shaped spread of this tree comes to ten times the spread. The same year Charles Peskin wrote down a model of the heart's pacemaker cells firing together and proved that two of them would, and in 1990 Renato Mirollo and Steven Strogatz proved that identical flashers that all see one another, each flash pulling the others forward, end up flashing together from almost any start.</p>
+  <p>In the Great Smoky Mountains in Tennessee, a firefly called Photinus carolinus flashes in bursts: several flashes half a second apart, then dark, with the bursts coming about every twelve seconds, a period that changes with the temperature. Lynn Faust had watched them for years at Elkmont when she read that a firefly scientist, Jonathan Copeland, had called flashing together rare outside Southeast Asia, and phoned him, in 1992 or 1993 by different accounts. He and Andrew Moiseff published on them in 1995. In recent years Raphael Sarfati, Orit Peleg and others have filmed them in the dark with pairs of cameras. A burst starts in one place and spreads through the swarm. A male alone still flashes in bursts, but the gap between his bursts is anything from a few seconds to a few minutes. The regular twelve seconds appears only in a group, of about fifteen or more: a rhythm that belongs to the crowd and to nobody in it.</p>
+  <p>People do it too. In recordings of theatre and opera audiences in Romania and Hungary, published in 2000, applause that fell into step suddenly slowed to about half the rate of the free clapping before it, and when the audience sped up to be louder, it lost the step again. On 10 June 2000 the Millennium Bridge over the Thames opened, swayed from side to side under the crowd, about a hand's width at its middle about once a second, and was closed two days later. In tests the sway began at about 165 walkers. A paper in 2005 explained it as walkers falling into step with the sway and so with one another. Later work argues that the walkers needn't have been in step to start it, and that their falling into step came after the swaying, not before, so the question is still open. The bridge reopened with dampers on 22 February 2002.</p>
+  
+  
+  <h2>WHAT THIS LEAVES OUT</h2>
+  <p>The tree is flat. Every firefly sees every other within its distance equally well, through no leaves, and answers a flash the instant it sees it, where a real one takes a moment. Each one's own rhythm is fixed and perfectly regular, so this tree can't make the Smoky Mountains' kind of rhythm, which none of its members has alone. The rule is the one I chose so the model could be checked against Kuramoto, and the size of the torch is my own round figure; other rules would put the thresholds elsewhere. The model only moves a firefly's clock and never changes how fast it runs, which is what Pteroptyx malaccae does. The tree is slowed to about one flash a second, from nearly two. There are no females here, and nothing that eats fireflies.</p>
+  <p class="quiet">Related: <a href="flock.html">Seven neighbours</a>, where each starling steers by a few of the birds near it and the shape of the flock comes out of that, the same kind of crowd in space instead of in time. <a href="index.html">Back to the front page.</a></p>
+</main>
+
+<script>
+(function () {
+  // CORE START: the fireflies, with nothing of the page in it.
+  function rng(seed) {
+    let a = seed >>> 0;
+    return function () {
+      a = (a + 0x6D2B79F5) >>> 0;
+      let t = a;
+      t = Math.imul(t ^ (t >>> 15), t | 1);
+      t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  function gauss(r) {
+    let u = 0, v = 0;
+    while (u === 0) u = r();
+    v = r();
+    return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v);
+  }
+  // A tree of n fireflies. Positions in metres, crown W wide and H high.
+  const TREE_W = 12, TREE_H = 7, TORCH = 0.5;
+  function makeTree(n, seed) {
+    const r = rng(seed);
+    const pts = [];
+    while (pts.length < n) {
+      const x = (r() * 2 - 1), y = (r() * 2 - 1);
+      // a crown: an ellipse with a flatter bottom
+      const yy = y < 0 ? y : y * 1.25;
+      if (x * x + yy * yy > 1) continue;
+      pts.push({ x: (x + 1) / 2 * TREE_W, y: (y + 1) / 2 * TREE_H, z: Math.max(-2.5, Math.min(2.5, gauss(r))), p0: r() });
+    }
+    return pts;
+  }
+  // Who can see whom. sight in metres; Infinity = all.
+  function makeSight(pts, sight) {
+    const n = pts.length, lists = [];
+    for (let i = 0; i < n; i++) {
+      const l = [];
+      for (let j = 0; j < n; j++) {
+        if (i === j) continue;
+        if (sight === Infinity || Math.hypot(pts[i].x - pts[j].x, pts[i].y - pts[j].y) <= sight) l.push(j);
+      }
+      lists.push(l);
+    }
+    return lists;
+  }
+  // State: phase in cycles [0,1); rate = 1 + spread*z cycles per beat.
+  function makeSwarm(pts, sight, spread, nudge) {
+    const n = pts.length;
+    const s = {
+      pts, n, sight, spread, nudge,
+      see: makeSight(pts, sight),
+      phase: new Float64Array(n), rate: new Float64Array(n),
+      last: new Float64Array(n).fill(-1e9), count: new Float64Array(n),
+      t: 0,
+    };
+    // seenBy[j] = who sees j (for kicks when j flashes)
+    s.seenBy = Array.from({ length: n }, () => []);
+    for (let i = 0; i < n; i++) for (const j of s.see[i]) s.seenBy[j].push(i);
+    for (let i = 0; i < n; i++) { s.phase[i] = pts[i].p0; }
+    setSpread(s, spread);
+    return s;
+  }
+  function setSpread(s, spread) {
+    s.spread = spread;
+    for (let i = 0; i < s.n; i++) s.rate[i] = 1 + spread * s.pts[i].z;
+  }
+  function setSight(s, sight) {
+    s.sight = sight;
+    s.see = makeSight(s.pts, sight);
+    s.seenBy = Array.from({ length: s.n }, () => []);
+    for (let i = 0; i < s.n; i++) for (const j of s.see[i]) s.seenBy[j].push(i);
+  }
+  function scatter(s, r) { for (let i = 0; i < s.n; i++) s.phase[i] = r(); s.carry = []; }
+  // One step of dt beats. Returns the list of who flashed.
+  function step(s, dt) {
+    const n = s.n, ph = s.phase, fl = [];
+    const torch = s.torch; s.torch = null;
+    const seen = s.carry || [], late = [];
+    for (let i = 0; i < n; i++) {
+      ph[i] += s.rate[i] * dt;
+      if (ph[i] >= 1) { ph[i] -= 1; fl.push(i); }
+    }
+    const lit = seen.length ? fl.concat(seen) : fl;
+    if (s.nudge > 0 && (lit.length || torch)) {
+      const kick = new Float64Array(n);
+      for (const j of lit) {
+        for (const i of s.seenBy[j]) kick[i] += 1 / s.see[i].length;
+      }
+      // a torch counts for half of everything a firefly can see at once
+      if (torch) for (let i = 0; i < n; i++) {
+        if (s.sight === Infinity || Math.hypot(s.pts[i].x - torch.x, s.pts[i].y - torch.y) <= s.sight) kick[i] += TORCH;
+      }
+      for (let i = 0; i < n; i++) {
+        if (kick[i] === 0) continue;
+        // seen a flash: if about to flash, go sooner; if just flashed, wait longer.
+        let p = ph[i] + s.nudge * kick[i] * -Math.sin(2 * Math.PI * ph[i]) / (2 * Math.PI);
+        // pulled past its own flash, it flashes now; held back, it can go no further back than just having flashed
+        if (p >= 1) { p = 0; late.push(i); }
+        if (p < 0) p = 0;
+        ph[i] = p;
+      }
+    }
+    s.t += dt;
+    for (const i of fl) { s.last[i] = s.t; s.count[i]++; }
+    for (const i of late) { s.last[i] = s.t; s.count[i]++; }
+    // those that flashed early are seen on the next step
+    s.carry = late;
+    return fl.concat(late);
+  }
+  // How together: length of the average of the phases as arrows, 0..1.
+  function together(s) {
+    let c = 0, d = 0;
+    for (let i = 0; i < s.n; i++) { c += Math.cos(2 * Math.PI * s.phase[i]); d += Math.sin(2 * Math.PI * s.phase[i]); }
+    return Math.hypot(c, d) / s.n;
+  }
+  // CORE END
+
+  var cv = document.getElementById('tree'), still = document.getElementById('still');
+  var lc = document.getElementById('curve'), stillCurve = document.getElementById('still-curve');
+  if (!cv.getContext || !lc.getContext || !window.requestAnimationFrame) return;
+  var ctx = cv.getContext('2d'), lx = lc.getContext('2d');
+  var N = 150, BEAT = 1, DT = 1 / 60, SEED = 1;
+  var X0 = -0.5, Y0 = -0.5, FW = 13, FH = 9.5;
+  var kIn = document.getElementById('pull'), kOut = document.getElementById('pull-out');
+  var sIn = document.getElementById('spread'), sOut = document.getElementById('spread-out');
+  var vIn = document.getElementById('sight'), vOut = document.getElementById('sight-out');
+  var say = document.getElementById('say'), pauseBtn = document.getElementById('pause');
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  still.setAttribute('hidden', '');
+  stillCurve.setAttribute('hidden', '');
+  cv.removeAttribute('hidden');
+  lc.removeAttribute('hidden');
+  document.getElementById('play').removeAttribute('hidden');
+  var tapNote = document.getElementById('tap-note'); if (tapNote) tapNote.removeAttribute('hidden');
+  document.getElementById('caption').textContent = 'A hundred and fifty model fireflies in one tree. The one ringed in blue is the same one each time; when each sees only so far, the dashed circle is how far it sees.';
+  document.getElementById('curve-caption').textContent = 'The light of the whole tree over the last twenty seconds, newest at the right. Each bar is how many flashed in that thirtieth of a second.';
+
+  var pts = makeTree(N, SEED);
+  var sw = makeSwarm(pts, Infinity, 0.05, 1);
+  var beats = 0;
+  // the ringed one: nearest the middle of the crown
+  var ME = 0, best = 1e9;
+  for (var i = 0; i < N; i++) { var dd = Math.hypot(pts[i].x - TREE_W / 2, pts[i].y - TREE_H / 2); if (dd < best) { best = dd; ME = i; } }
+
+  // light curve: 600 bins of a thirtieth of a second
+  var BINS = 600, BIN = 1 / 30, bins = new Float32Array(BINS), binAt = 0, binT = 0;
+  var torchAt = null, torchT = -1e9;
+
+  var W = 0, H = 0, LW = 0, LH = 0, dpr = 1;
+  function size() {
+    var r = cv.getBoundingClientRect(), q = lc.getBoundingClientRect();
+    var d = Math.min(window.devicePixelRatio || 1, 2);
+    var w = Math.max(200, Math.round(r.width)), h = Math.max(140, Math.round(r.height));
+    var lw = Math.max(200, Math.round(q.width)), lh = Math.max(40, Math.round(q.height));
+    if (w === W && h === H && lw === LW && lh === LH && d === dpr) return;
+    W = w; H = h; LW = lw; LH = lh; dpr = d;
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    lc.width = Math.round(LW * dpr); lc.height = Math.round(LH * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    lx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  size();
+  function px(x) { return (x - X0) / FW * W; }
+  function py(y) { return (y - Y0) / FH * H; }
+
+  function crownPath(c) {
+    c.beginPath();
+    for (var k = 0; k <= 72; k++) {
+      var a = k / 72 * 2 * Math.PI, x = Math.cos(a), y = Math.sin(a);
+      if (y > 0) y = y / 1.25;
+      var mx = px((x + 1) / 2 * TREE_W), my = py((y + 1) / 2 * TREE_H);
+      if (k === 0) c.moveTo(mx, my); else c.lineTo(mx, my);
+    }
+    c.closePath();
+  }
+  function draw() {
+    var m = W / FW; // pixels per metre
+    ctx.fillStyle = '#0c0c13'; ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = '#111119';
+    ctx.beginPath();
+    ctx.moveTo(px(5.5), py(6.2)); ctx.lineTo(px(6.5), py(6.2)); ctx.lineTo(px(6.9), py(9)); ctx.lineTo(px(5.1), py(9)); ctx.closePath(); ctx.fill();
+    crownPath(ctx); ctx.fillStyle = '#101018'; ctx.fill();
+
+    if (sw.sight !== Infinity) {
+      ctx.strokeStyle = '#2a2a44'; ctx.lineWidth = 1; ctx.setLineDash([4, 4]);
+      ctx.beginPath(); ctx.arc(px(pts[ME].x), py(pts[ME].y), sw.sight * m, 0, 2 * Math.PI); ctx.stroke();
+      ctx.setLineDash([]);
+    }
+    var t = sw.t, glowR = Math.max(5, 0.42 * m), dot = Math.max(1, 0.09 * m);
+    ctx.fillStyle = '#4a4a3c';
+    for (var i = 0; i < N; i++) { ctx.beginPath(); ctx.arc(px(pts[i].x), py(pts[i].y), dot, 0, 2 * Math.PI); ctx.fill(); }
+    for (i = 0; i < N; i++) {
+      var age = (t - sw.last[i]) * BEAT;
+      if (age > 0.4 || age < 0) continue;
+      var a = Math.exp(-age / 0.09), x = px(pts[i].x), y = py(pts[i].y);
+      var g = ctx.createRadialGradient(x, y, 0, x, y, glowR);
+      g.addColorStop(0, 'rgba(226,236,130,' + (0.9 * a).toFixed(3) + ')');
+      g.addColorStop(0.35, 'rgba(200,220,90,' + (0.35 * a).toFixed(3) + ')');
+      g.addColorStop(1, 'rgba(200,220,90,0)');
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, glowR, 0, 2 * Math.PI); ctx.fill();
+    }
+    ctx.strokeStyle = '#8a8af0'; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.arc(px(pts[ME].x), py(pts[ME].y), Math.max(4, 0.22 * m), 0, 2 * Math.PI); ctx.stroke();
+    if (torchAt) {
+      var ta = (performance.now() - torchT) / 1000;
+      if (ta < 0.5) {
+        var tx = px(torchAt.x), ty = py(torchAt.y), tr = Math.max(14, 1.1 * m), al = Math.exp(-ta / 0.12);
+        var tg = ctx.createRadialGradient(tx, ty, 0, tx, ty, tr);
+        tg.addColorStop(0, 'rgba(230,226,214,' + (0.8 * al).toFixed(3) + ')');
+        tg.addColorStop(1, 'rgba(230,226,214,0)');
+        ctx.fillStyle = tg; ctx.beginPath(); ctx.arc(tx, ty, tr, 0, 2 * Math.PI); ctx.fill();
+      }
+    }
+    drawCurve();
+  }
+  function drawCurve() {
+    lx.fillStyle = '#0c0c13'; lx.fillRect(0, 0, LW, LH);
+    lx.strokeStyle = '#1c1c26'; lx.lineWidth = 1;
+    lx.beginPath(); lx.moveTo(0, LH - 0.5); lx.lineTo(LW, LH - 0.5); lx.stroke();
+    var bw = LW / BINS, top = 6;
+    lx.fillStyle = '#d6e07a';
+    for (var k = 0; k < BINS; k++) {
+      var v = bins[(binAt + 1 + k) % BINS];
+      if (!v) continue;
+      var h = Math.max(1, v / N * (LH - top));
+      lx.fillRect(k * bw, LH - 1 - h, Math.max(1, bw), h);
+    }
+  }
+
+  function addFlashes(n) { bins[binAt] += n; }
+  function advanceBins(dtSec) {
+    binT += dtSec;
+    while (binT >= BIN) { binT -= BIN; binAt = (binAt + 1) % BINS; bins[binAt] = 0; }
+  }
+  function tick(beatsDt) {
+    var left = beatsDt;
+    while (left > 1e-9) {
+      var d = Math.min(DT, left);
+      var fl = step(sw, d);
+      addFlashes(fl.length);
+      advanceBins(d * BEAT);
+      left -= d;
+    }
+    beats += beatsDt;
+  }
+
+  function fmt(v, p) { return v.toFixed(p); }
+  function plural(n, one, many) { return n === 1 ? one : many; }
+  var lastSaid = '';
+  function report() {
+    var c = 0, d = 0;
+    for (var i = 0; i < N; i++) { c += Math.cos(2 * Math.PI * sw.phase[i]); d += Math.sin(2 * Math.PI * sw.phase[i]); }
+    var r = Math.hypot(c, d) / N, mean = Math.atan2(d, c) / (2 * Math.PI), close = 0;
+    for (i = 0; i < N; i++) { var off = sw.phase[i] - mean; off -= Math.round(off); if (Math.abs(off) < 0.05) close++; }
+    var b = Math.floor(beats + 1e-9);
+    var s = 'Together: ' + fmt(r, 2) + ', where 1 is every firefly flashing at the same instant and 0 is no pattern at all. ' +
+      close + ' of ' + N + ' are within a twentieth of a beat of the crowd. ' +
+      (b === 0 ? 'Just scattered.' : b + ' ' + plural(b, 'beat', 'beats') + ' since they were scattered.');
+    if (sw.nudge === 0) s += ' Nobody is pulling anyone.';
+    if (s !== lastSaid) { say.textContent = s; lastSaid = s; }
+  }
+
+  var running = !reduce, visible = true, looping = false, last = 0, sinceReport = 0;
+  function frame(now) {
+    if (!running || !visible) { looping = false; return; }
+    var dt = last ? Math.min(0.1, (now - last) / 1000) : 0;
+    last = now;
+    tick(dt / BEAT);
+    draw();
+    sinceReport += dt;
+    if (sinceReport > 0.25) { sinceReport = 0; report(); }
+    requestAnimationFrame(frame);
+  }
+  function go() {
+    if (running && visible && !looping) { looping = true; last = 0; requestAnimationFrame(frame); }
+  }
+
+  function setPullOut() { kOut.textContent = fmt(sw.nudge, 2); }
+  function setSpreadOut() { sOut.textContent = (Math.round(sw.spread * 1000) / 10) + ' percent'; }
+  function setSightOut() {
+    vOut.textContent = sw.sight === Infinity ? 'the whole tree' : fmt(sw.sight, 1) + ' m';
+  }
+  function readSight() { var v = +vIn.value; return v >= 12 ? Infinity : v; }
+  kIn.addEventListener('input', function () { sw.nudge = +kIn.value; setPullOut(); mark(); report(); if (!running) draw(); });
+  sIn.addEventListener('input', function () { setSpread(sw, +sIn.value / 100); setSpreadOut(); mark(); report(); });
+  vIn.addEventListener('input', function () { var v = readSight(); if (v !== sw.sight) setSight(sw, v); setSightOut(); mark(); report(); if (!running) draw(); });
+
+  var scatterRng = rng(7);
+  function doScatter() {
+    scatter(sw, scatterRng);
+    sw.last.fill(-1e9);
+    beats = 0;
+    for (var k = 0; k < BINS; k++) bins[k] = 0;
+    report(); draw();
+  }
+  document.getElementById('scatter').addEventListener('click', doScatter);
+  pauseBtn.addEventListener('click', function () {
+    running = !running;
+    pauseBtn.textContent = running ? 'Pause' : 'Run';
+    go();
+  });
+  if (!running) pauseBtn.textContent = 'Run';
+
+  var presets = document.querySelectorAll('#presets button');
+  function mark() {
+    for (var k = 0; k < presets.length; k++) {
+      var b = presets[k];
+      var on = +b.getAttribute('data-pull') === sw.nudge && +b.getAttribute('data-spread') / 100 === sw.spread &&
+        (b.getAttribute('data-sight') === 'all' ? sw.sight === Infinity : +b.getAttribute('data-sight') === sw.sight);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+  }
+  for (var k = 0; k < presets.length; k++) presets[k].addEventListener('click', function (e) {
+    var b = e.currentTarget;
+    kIn.value = b.getAttribute('data-pull'); sw.nudge = +b.getAttribute('data-pull');
+    sIn.value = b.getAttribute('data-spread'); setSpread(sw, +b.getAttribute('data-spread') / 100);
+    var v = b.getAttribute('data-sight') === 'all' ? Infinity : +b.getAttribute('data-sight');
+    vIn.value = v === Infinity ? 12 : v;
+    if (v !== sw.sight) setSight(sw, v);
+    setPullOut(); setSpreadOut(); setSightOut(); mark();
+    if (b.hasAttribute('data-scatter')) doScatter(); else { report(); if (!running) draw(); }
+  });
+
+  function torch(x, y) {
+    torchAt = { x: x, y: y }; torchT = performance.now();
+    sw.torch = torchAt;
+    if (!running) { tick(DT); draw(); report(); }
+  }
+  cv.addEventListener('pointerdown', function (e) {
+    var r = cv.getBoundingClientRect();
+    torch(X0 + (e.clientX - r.left) / r.width * FW, Y0 + (e.clientY - r.top) / r.height * FH);
+  });
+  document.getElementById('torch').addEventListener('click', function () { torch(TREE_W / 2, TREE_H / 2); });
+
+  window.addEventListener('resize', function () { size(); draw(); });
+  var onScreen = true;
+  document.addEventListener('visibilitychange', function () { visible = onScreen && !document.hidden; go(); });
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (es) { onScreen = es[0].isIntersecting; visible = onScreen && !document.hidden; go(); }).observe(cv);
+  }
+  setPullOut(); setSpreadOut(); setSightOut(); mark();
+  draw(); report(); go();
+})();
+</script>
+</body>
+</html>
