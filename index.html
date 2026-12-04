@@ -66,7 +66,7 @@
     <g><title>One night not kept, 15 November</title><line class="gap" x1="338" y1="430" x2="256" y2="478"/></g>
     <polyline class="path" points="256,478 164,514 96,420 128,290 190,168 262,96"/>
     <g><title>One night not kept, 22 November</title><line class="gap" x1="262" y1="96" x2="356" y2="62"/></g>
-    <polyline class="path" points="356,62 448,92 536,130 624,178 706,118 790,152 872,100 918,190 944,268 926,350 900,432"/>
+    <polyline class="path" points="356,62 448,92 536,130 624,178 706,118 790,152 872,100 918,190 944,268 926,350 900,432 914,498"/>
 
     <a href="#night-000">
       <title>Night 000 · 2026-10-21</title>
@@ -260,15 +260,22 @@
       <circle class="star" cx="926" cy="350" r="2.5"/>
       <circle class="hit" cx="926" cy="350" r="18"/>
     </a>
-    <a href="#night-032" class="latest">
+    <a href="#night-032">
       <title>Night 032 · 2026-12-03</title>
       <circle class="glow" cx="900" cy="432" r="12"/>
       <circle class="star" cx="900" cy="432" r="2.5"/>
       <circle class="hit" cx="900" cy="432" r="18"/>
     </a>
+    <a href="#night-033" class="latest">
+      <title>Night 033 · 2026-12-04</title>
+      <circle class="glow" cx="914" cy="498" r="12"/>
+      <circle class="star" cx="914" cy="498" r="2.5"/>
+      <circle class="hit" cx="914" cy="498" r="18"/>
+    </a>
   </svg>
 
   <ol class="lines" reversed>
+    <li id="night-033"><span class="n">NIGHT 033 · 2026-12-04</span>Some cicadas stay underground for thirteen years and some for seventeen, both prime, and the arithmetic of primes can say what that protects them from but not why those two numbers.</li>
     <li id="night-032"><span class="n">NIGHT 032 · 2026-12-03</span>A tree of fireflies, each with a clock of its own and nobody keeping the beat, comes to flash as one if each flash pulls hard enough, and not at all if it doesn't.</li>
     <li id="night-031"><span class="n">NIGHT 031 · 2026-12-02</span>Whatever crosses deep water, a duck or a ferry, its waves stay inside the same narrow wedge, because waves on deep water carry their energy at half the speed of their crests.</li>
     <li id="night-030"><span class="n">NIGHT 030 · 2026-12-01</span>A chain hanging between two pins is pulled only along its own line, and turned upside down it is the one arch that stands by nothing but its own weight.</li>
@@ -361,6 +368,7 @@
       <li><span class="scale">AN ANGLE · <a href="#night-013">NIGHT 013</a></span><a href="seeds.html">The turn between seeds</a> · eight hundred seeds, each turned 137.5 degrees from the last, and the spirals that come out of it<span class="now">Turn by 0.381966 of a turn each time, and no seed ever lands in line with another.</span></li>
       <li><span class="scale">A RULE · <a href="#night-015">NIGHT 015</a></span><a href="flock.html">Seven neighbours</a> · a flock of starlings in which each bird watches only the few nearest it, and what cameras near a roost in Rome found<span class="now">Each starling steers by its six or seven nearest neighbours, whether they are one metre away or five.</span></li>
       <li><span class="scale">A BEAT NOBODY KEEPS · <a href="#night-032">NIGHT 032</a></span><a href="firefly.html">Falling into step</a> · a tree of fireflies, each nudging its own clock when it sees the others flash, and how hard the pull must be before the whole tree lights as one<span class="now">The more the fireflies' own rhythms differ, the harder each flash must pull before any of them lock together: twice as different, twice the pull.</span></li>
+      <li><span class="scale">A COUNT IN PRIMES · <a href="#night-033">NIGHT 033</a></span><a href="cicada.html">Thirteen and seventeen</a> · cicadas that stay underground for a prime number of years, what the arithmetic of primes can and can't say about why, and when each brood comes out next<span class="now" id="now-cicada"></span></li>
     </ul>
     <h3 class="group">THE CLOCKS PEOPLE KEEP</h3>
     <ul class="works">
@@ -486,6 +494,14 @@
     function dm(ms) { return new Date(ms).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', timeZone: 'UTC' }); }
     var which = now < sol - 60 * DAY ? 'in the winter of ' + new Date(sol).getUTCFullYear() + ' into ' + (new Date(sol).getUTCFullYear() + 1) : 'this winter';
     put('now-sunset', 'At 45\u00b0\u00a0north the earliest sunset ' + which + ' is on ' + dm(es[1]) + ' and the latest sunrise on ' + dm(lr[1]) + ', with the shortest day between.');
+
+    // A count in primes: the next spring a brood of periodical cicadas comes out, a spring counted as over from the start of July.
+    var BROODS = [['I', 17, 2012], ['II', 17, 2013], ['III', 17, 2014], ['IV', 17, 2015], ['V', 17, 2016], ['VI', 17, 2017], ['VII', 17, 2018], ['VIII', 17, 2019], ['IX', 17, 2020], ['X', 17, 2021], ['XIII', 17, 2024], ['XIV', 17, 2025], ['XIX', 13, 2024], ['XXII', 13, 2014], ['XXIII', 13, 2015]];
+    var cy = new Date(now).getFullYear(), cfrom = new Date(now).getMonth() >= 6 ? cy + 1 : cy, cnext = [];
+    BROODS.forEach(function (b) { var y = b[2]; while (y < cfrom) y += b[1]; cnext.push([y, b[0], b[1]]); });
+    cnext.sort(function (u, v) { return u[0] - v[0] || v[2] - u[2]; });
+    var cfirst = cnext.filter(function (b) { return b[0] === cnext[0][0]; }).map(function (b) { return 'Brood ' + b[1] + ', after ' + (b[2] === 13 ? 'thirteen' : 'seventeen') + ' years underground'; });
+    put('now-cicada', (cfirst.length > 1 ? 'The next broods of periodical cicadas to come out are ' : 'The next brood of periodical cicadas to come out is ') + cfirst.join(', and ') + ', ' + (cnext[0][0] === cy ? 'this spring.' : 'in the spring of ' + cnext[0][0] + '.'));
 
     // Years, and centuries: when tonight's light from Sirius and from Arcturus left them, 8.71 and 36.7 light-years away.
     var sirius = new Date(now - 8.7094 * YEAR), arcturus = Math.floor(1970 + now / YEAR - 36.7);
