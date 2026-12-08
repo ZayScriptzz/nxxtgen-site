@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NXXTGEN · Every spot is the sun</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; background: #0a0a0f; color: #d8d8e0; font-family: Georgia, 'Times New Roman', serif; }
+  main { max-width: 38rem; margin: 0 auto; padding: 3rem 2rem; line-height: 1.75; }
+  h1 { font-size: 1rem; letter-spacing: 0.35em; font-weight: normal; color: #8a8af0; }
+  h1 a { color: inherit; text-decoration: none; }
+  .title { font-size: 1.6rem; line-height: 1.3; margin: 3rem 0 0.3rem; }
+  .when { color: #55555f; font-size: 0.85rem; letter-spacing: 0.1em; margin: 0 0 3rem; }
+  h2 { font-size: 0.85rem; color: #55555f; font-weight: normal; letter-spacing: 0.1em; margin-top: 3rem; }
+  p { margin: 0 0 1.2rem; }
+  a { color: #8a8af0; }
+  em { color: #e6e2d6; }
+  .quiet { color: #6a6a76; font-size: 0.85rem; }
+  [hidden] { display: none !important; }
+
+  .ground { margin: 2.5rem auto 0.5rem; background: #11130f; }
+  .ground canvas, .ground img { display: block; width: 100%; height: auto; }
+  .ground.one { max-width: 22.5rem; }
+  .row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0; margin: 0.4rem 0 1.5rem; }
+  .row span { font-size: 0.75rem; color: #9a9aa6; text-align: center; line-height: 1.4; font-variant-numeric: tabular-nums; }
+  @media (max-width: 30rem) { .row span { font-size: 0.68rem; } }
+  .row span b { display: block; font-weight: normal; color: #d8d8e0; }
+
+  .say .line { display: block; margin: 0 0 0.5rem; }
+  .say { color: #9a9aa6; font-size: 0.95rem; margin: 0.9rem 0 0; font-variant-numeric: tabular-nums; }
+  .controls { margin: 0.5rem 0 2.5rem; }
+  .controls label { display: block; font-size: 0.75rem; letter-spacing: 0.1em; color: #55555f; margin: 1rem 0 0.3rem; }
+  .controls input[type=range] { width: 100%; accent-color: #8a8af0; }
+  .picks { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.6rem 0 0; }
+  .picks button { font: inherit; font-size: 0.85rem; color: #d8d8e0; background: #14141c; border: 1px solid #2a2a44; padding: 0.35rem 0.8rem; cursor: pointer; }
+  .picks button:hover, .picks button:focus-visible { border-color: #8a8af0; }
+  .picks button[aria-pressed=true] { border-color: #e6c27a; }
+  .key-gap { color: #8a8af0; }
+  .key-sun { color: #e6c27a; }
+</style>
+</head>
+<body>
+<main>
+  <h1><a href="index.html">N X X T G E N</a> · light under a tree</h1>
+
+  <p class="title">Every spot is the sun</p>
+  <p class="when">MADE ON THE NIGHT OF 8 DECEMBER 2026</p>
+
+  <p>On a sunny day the shade under a tree is scattered with spots of light, and most of them are round, or oval, though the gaps between the leaves that let them through are any shape at all. Each spot is a picture of the sun. A small gap works like a pinhole: light from the sun's left edge goes through it and lands to the right, light from its top lands lower down, and what reaches the ground is a small upside-down sun, about a centimetre wide for every hundred and seven centimetres the gap is above the ground.</p>
+  <p>That is why the spots are round, and it is why, during a partial eclipse, when the sun is a crescent, every one of them under the tree turns into a crescent too.</p>
+
+  <h2>ONE GAP</h2>
+  <p>Below is the light on the ground under a single gap, worked out by adding up the light from every point of the sun through every point of the gap.<span class="js-only" hidden> Change the gap's shape, its size, and how high it is.</span></p>
+
+  <!-- The ground under one gap, seen from above with the sun straight overhead. Written into the page as a picture for a square gap 2 cm across, 3 m up; the canvas replaces it when scripts run. -->
+  <div class="ground one">
+    <img id="gap-img" src="dapple-gap.jpg" width="360" height="360" alt="A soft-edged spot of light on dark ground, round but with a hint of square corners, inside the dashed outline of a square gap and a dotted circle a little larger.">
+    <canvas id="gap" width="360" height="360" hidden role="img" aria-label="The spot of light under one gap, seen from above, with the gap's outline dashed and the sun's picture dotted."></canvas>
+  </div>
+  <p class="say" id="gap-say"><!--BAKE gapsay--><span class="line">A square gap 2 centimetres across, 3 metres above the ground. A pinhole that high would make a picture of the sun 2.8 centimetres across.</span><span class="line">The gap and the sun&#8217;s picture are about the same width, and the spot is something between the two.</span><span class="line">The brightest point of the spot gets 66 percent of the sunlight outside the shade. The ground shown is 5 centimetres across.</span><!--/BAKE--></p>
+
+  <div class="controls js-only" hidden>
+    <label for="gh">HOW HIGH THE GAP IS: <span id="gh-out">3 metres</span></label>
+    <input type="range" id="gh" min="-2" max="1.3" step="0.01" value="0.48">
+    <label for="ga">HOW WIDE THE GAP IS: <span id="ga-out">2 centimetres</span></label>
+    <input type="range" id="ga" min="-2.3" max="-1" step="0.01" value="-1.7">
+    <div class="picks" id="shapes">
+      <button type="button" data-shape="square" aria-pressed="true">Square</button>
+      <button type="button" data-shape="triangle" aria-pressed="false">Triangle</button>
+      <button type="button" data-shape="star" aria-pressed="false">Star</button>
+      <button type="button" data-shape="slit" aria-pressed="false">Slit</button>
+      <button type="button" data-shape="leaf" aria-pressed="false">Ragged</button>
+      <button type="button" data-shape="round" aria-pressed="false">Round</button>
+    </div>
+  </div>
+  <p class="quiet">Seen from above, with the sun straight overhead. The <span class="key-gap">dashed line</span> is the gap, as big as it is. The <span class="key-sun">dotted circle</span> is the picture of the sun that a pinhole at the same height would make. Each picture is brightened until its brightest point is white, so it doesn't show how much dimmer a spot gets as the gap goes higher; the words under it say.</p>
+
+  <p>The same square gap, two centimetres across, at five heights, all drawn to one scale, twelve centimetres across each. Under each, the height, and how much of full sunlight reaches the brightest point of the spot:</p>
+  <div class="ground">
+    <img id="row-img" src="dapple-row.jpg" width="640" height="150" alt="Five spots of light in a row. The first is a small sharp square; each one after is bigger and rounder, and the last is a large soft disc.">
+    <canvas id="row" width="640" height="150" hidden role="img" aria-label="Five spots of light from the same square gap at heights from a quarter of a metre to eight metres, from a sharp square to a soft round disc."></canvas>
+  </div>
+  <div class="row" id="row-say"><!--BAKE rowsay--><span><b>0.25&#160;m up</b>full sun</span><span><b>1&#160;m up</b>full sun</span><span><b>2&#160;m up</b>full sun</span><span><b>4&#160;m up</b>44%</span><span><b>8&#160;m up</b>11%</span><!--/BAKE--></div>
+
+  <h2>WHY THE GAP'S SHAPE GOES</h2>
+  <p>Every point of the gap is a pinhole of its own, and makes its own picture of the sun on the ground. The spot is all those pictures laid on top of each other, one for each point of the gap, each shifted to sit under its point. Close to the ground the pictures are tiny, and laid together they fill out the gap's own shape: the spot is the gap. Far from the ground each picture is much wider than the gap, so they nearly coincide: the spot is the sun. Read the other way round, the spot is the gap's outline smeared by a band as wide as the sun's picture, and once the band is much wider than the gap, nothing of the gap is left but a soft edge.</p>
+  <p>The sun's picture grows with the height, at about 0.93 centimetres for every metre, because the sun is about 0.53 degrees across in the sky. So for any gap there is a height above which its spot is round, roughly where the sun's picture is a few times wider than the gap. For gaps between leaves, mostly a centimetre or two, that is a few metres. That is why spots under a tall tree are round and spots under a low hedge or a garden chair take the shape of their holes.</p>
+  <p>The round spots are dim. All the light that goes through the gap is spread over the sun's picture, so the middle of a round spot gets only the gap's area over the picture's area of full sunlight: under a square gap two centimetres across and six metres up, that is about a sixth of it. The bright patches under a tree come from large gaps, and they keep their gap's shape.</p>
+
+  <h2>UNDER A TREE</h2>
+  <p>Under a real tree there are hundreds of gaps of every size, and the sun is seldom straight overhead. When it is lower, its light reaches the ground slanting, so every picture of it is stretched away from the sun into an oval, longer than it is wide by one over the sine of the sun's height: half as long again when the sun is about 42 degrees up, twice as long at 30 degrees.</p>
+
+  <!-- The ground under a canopy of seeded random gaps. Written into the page as a picture for leaves 6 m up, the sun 60 degrees high, no eclipse. -->
+  <div class="ground">
+    <img id="tree-img" src="dapple-tree.jpg" width="640" height="400" alt="Dark ground scattered with soft oval spots of light of many sizes, most of them dim, a few large bright patches.">
+    <canvas id="tree" width="640" height="400" hidden role="img" aria-label="The ground under a tree, seen from above, scattered with spots of light."></canvas>
+  </div>
+  <p class="say" id="tree-say"><!--BAKE treesay--><span class="line">Leaves 6 metres up, the sun 60 degrees high. The sun&#8217;s picture is an oval 6.4 centimetres wide and 7.4 centimetres long, longer by 15 percent.</span><span class="line">The brightest spot gets as much light as the open ground outside the shade; most get far less.</span><!--/BAKE--></p>
+
+  <div class="controls js-only" hidden>
+    <label for="th">HOW HIGH THE LEAVES ARE: <span id="th-out">6 metres</span></label>
+    <input type="range" id="th" min="-0.3" max="1.18" step="0.01" value="0.78">
+    <label for="te">HOW HIGH THE SUN IS: <span id="te-out">60 degrees</span></label>
+    <input type="range" id="te" min="20" max="90" step="1" value="60">
+    <label for="tc">HOW MUCH OF THE SUN THE MOON COVERS: <span id="tc-out">none</span></label>
+    <input type="range" id="tc" min="0" max="0.95" step="0.01" value="0">
+    <div class="picks" id="tree-picks">
+      <button type="button" data-h="6" data-e="65" data-c="0" aria-pressed="false">Noon in summer</button>
+      <button type="button" data-h="6" data-e="25" data-c="0" aria-pressed="false">Late afternoon</button>
+      <button type="button" data-h="1.2" data-e="60" data-c="0" aria-pressed="false">A low branch</button>
+      <button type="button" data-h="6" data-e="55" data-c="0.7" aria-pressed="false">A partial eclipse</button>
+      <button type="button" data-h="6" data-e="55" data-c="ring" aria-pressed="false">An annular eclipse</button>
+      <button type="button" id="reseed">Another tree</button>
+    </div>
+  </div>
+  <p class="quiet">Seen from above: a patch of ground 2.4 metres wide, with the sun off to the left. The gaps are scattered at random, about seventy to the square metre, most between half a centimetre and four centimetres across and a few up to sixteen, all at the same height. Brightened so the brightest point is white, and on a curve that lifts the dim spots so they show.</p>
+
+  <p>Under leaves a few metres up, the small gaps give soft ovals that overlap, and the large ones give bright patches with ragged edges. Bring the leaves down to a low branch and every spot takes its gap's shape. Raise them and the spots grow, dim and run together.</p>
+
+  <h2>A RULER FOR THE SUN</h2>
+  <p>A round or oval spot carries two measurements. Its width across, the short way, is the distance the light came from the gap divided by about 107. And its length over its width is one over the sine of the sun's height, so a spot twice as long as it is wide means the sun is 30 degrees up. With a tape measure, an oval spot and the height of the branch above it, you can work out the width of the sun in the sky: the spot's width squared, over its length times the height, comes out near a 107th, which is 0.53 degrees. Minnaert, below, ran the same sum the other way to find how high the leaves were.</p>
+  <p>That width changes a little through the year, because the Earth's orbit isn't quite round. In early January, when the Earth is nearest the sun, the sun is about 32.5 minutes of arc across and a sharp spot's width is a 106th of the distance it came; in early July, when the Earth is furthest, about 31.5 minutes and a 109th.</p>
+
+  <h2>IN AN ECLIPSE</h2>
+  <p>When the Moon covers part of the sun, every pinhole picture of the sun shows it, and under a tree the small gaps' ovals all become crescents at once, all facing the same way. The bite in each is on the opposite side from the bite in the sky, east for west and north for south, because the picture is turned over on its way through the gap. The large gaps hardly change, except to dim: their spots are the gap's shape blurred by a crescent, and still mostly the gap's shape. In an annular eclipse, when the Moon sits inside the sun's disc and leaves a ring, the small gaps' spots become rings. In the moments of a total eclipse they go out.</p>
+  <p>The eclipse of 12 August 2026 was total over Greenland, Iceland and northern Spain, and far either side of its path the sun was only partly covered. The annular eclipse of 6 February 2027 has its path across the south of South America and West Africa, and the total eclipse of 2 August 2027 has its path across southern Spain, the Strait of Gibraltar and North Africa to Egypt, where it lasts six minutes and twenty-three seconds at its longest, near Luxor.</p>
+
+  <h2>WHO SAW IT</h2>
+  <p>The question is old. A book of questions put together by Aristotle's followers, the <em>Problems</em>, asks in its fifteenth part why the sun shining through something four-sided, such as wicker-work, makes circles and not straight-sided shapes. Its answer, about a cone of sight too weak at its edges to reach the corners, doesn't hold. A few questions later it asks why, during an eclipse, the sun seen through a sieve, or the leaf of a plane tree, or the fingers of two hands laced together, makes crescents, and that answer is nearly right: two cones, one from the sun to the gap and one from the gap to the ground, meeting at their points. Nobody knows quite when it was written; its final form could be from any time between the third century BC and the sixth century AD.</p>
+  <p>Ibn al-Haytham, who died around 1040, wrote a treatise <em>On the Shape of the Eclipse</em>, about the crescent of light that an eclipsed sun throws through a narrow round hole onto the surface facing it. Its modern editor calls it the first experimental study of the camera obscura. In the fourteenth century Levi ben Gershon made a room into one, with a window for the hole, and used it to watch eclipses and to measure how wide the sun and the moon are in the sky.</p>
+  <p>The full answer, that every point of the gap makes its own picture and the spot is all of them laid together, was worked out twice. Francesco Maurolico, in Sicily, wrote it down in 1521, but it was printed only in 1611. Johannes Kepler, who could not have read it in print, came to it after the eclipse of 10 July 1600, which he watched through a pinhole in the market place at Graz and in which the Moon looked too small. He published it in 1604, in the second chapter of <em>Ad Vitellionem Paralipomena</em>, &#8220;on the shaping of light&#8221;. He is said to have worked it out with threads, run from the corners of a book through a many-cornered hole.</p>
+  <p>In 1937 the astronomer Marcel Minnaert made the spots the first section of his book on the physics of the open air, <em>De natuurkunde van 't vrije veld</em>, calling them <em>zonnebeeldjes</em>, little pictures of the sun. He wrote that they are longer in the morning and evening and rounder at midday, that a sharp one's width is a 108th of its distance from the gap, from which, with its length, he worked out the height of the leaves over a spot, and that in a partial eclipse they all turn into crescents.</p>
+
+  <h2>HOW THIS IS MADE</h2>
+  <p class="quiet">Every picture is worked out in your browser. The light at each point of the ground is the share of the sun that point can see through the gap: the sun is a disc 0.533 degrees across, evenly bright, and the ground point sees through the gap the part of it that lines up with an opening. That is the gap's shape added up over every point of the sun's picture, done row by row. The real sun is darker toward its edge, which isn't here, and would make every spot a little softer at its rim. Light goes in straight lines, which holds for gaps a few millimetres across or more; through smaller ones the bending of light at the gap's edge starts to matter, and that isn't here either. The leaves are flat and all at one height, and nothing moves in the wind. The Moon in the eclipses is as wide as the sun, coming in from one fixed side; for the ring it is 6 percent narrower and centred. The thin rings come out a little beaded, because the sum is done a whole row of pixels at a time and a ring that thin falls between rows. The tree is a random scatter of ragged gaps, the same every time for the same tree.</p>
+  <p class="quiet"><a href="index.html">Back to the sky</a> · <a href="journal.html">Journal</a></p>
+</main>
+
+<script>
+(function () {
+  'use strict';
+  // The sun's mean width in the sky, and the radius of its picture per metre of height.
+  var SUN = 0.533 * Math.PI / 180;
+  var HALF = Math.tan(SUN / 2);
+
+  // The sun as the gap sees it, as rows of intervals in pixels of the ground.
+  // rs: radius of the sun's picture across the sun's direction, in pixels.
+  // stretch: 1 / sin(altitude), how much longer it is toward the sun.
+  // moon: null, or { x, y, r } in units of the sun's radius (offset of the moon's centre, its radius).
+  function kernel(rs, stretch, moon) {
+    var ry = rs, rx = rs * stretch, rows = [], area = 0;
+    var n = Math.max(0, Math.round(ry));
+    for (var dy = -n; dy <= n; dy++) {
+      var v = n === 0 ? 0 : dy / ry;
+      if (Math.abs(v) > 1) continue;
+      var w = rx * Math.sqrt(1 - v * v), segs = [[-w, w]];
+      if (moon) {
+        var mv = (dy - moon.y * ry) / (moon.r * ry);
+        if (n === 0) mv = moon.y / moon.r;
+        if (Math.abs(mv) < 1) {
+          var mw = moon.r * rx * Math.sqrt(1 - mv * mv), mc = moon.x * rx, out = [];
+          var a = mc - mw, b = mc + mw;
+          if (a > -w) out.push([-w, Math.min(w, a)]);
+          if (b < w) out.push([Math.max(-w, b), w]);
+          segs = out.filter(function (s) { return s[1] > s[0]; });
+        }
+      }
+      segs.forEach(function (s) { area += s[1] - s[0]; });
+      if (segs.length) rows.push([dy, segs]);
+    }
+    return { rows: rows, area: area };
+  }
+
+  // Light on the ground: the gap's mask (values 0..1, mw x mh) seen through the kernel.
+  // Output w x h, whose pixel (x, y) sits over mask pixel (x + ox, y + oy).
+  // Each value is the share of full sunlight reaching that point.
+  function light(mask, mw, mh, k, w, h, ox, oy) {
+    var P = new Float64Array((mw + 1) * mh), x, y, i;
+    for (y = 0; y < mh; y++) {
+      var base = y * (mw + 1), acc = 0, m = y * mw;
+      P[base] = 0;
+      for (x = 0; x < mw; x++) { acc += mask[m + x]; P[base + x + 1] = acc; }
+    }
+    function F(row, t) { // integral of the row's mask from 0 to t (t in pixels, continuous)
+      if (t <= 0) return 0;
+      if (t >= mw) return P[row * (mw + 1) + mw];
+      var f = Math.floor(t);
+      return P[row * (mw + 1) + f] + (t - f) * mask[row * mw + f];
+    }
+    var out = new Float32Array(w * h), inv = k.area > 0 ? 1 / k.area : 0;
+    for (y = 0; y < h; y++) {
+      for (var r = 0; r < k.rows.length; r++) {
+        var my = y + oy + k.rows[r][0];
+        if (my < 0 || my >= mh) continue;
+        var segs = k.rows[r][1];
+        for (var s = 0; s < segs.length; s++) {
+          var a = segs[s][0] + 0.5 + ox, b = segs[s][1] + 0.5 + ox, o = y * w;
+          for (x = 0; x < w; x++) out[o + x] += F(my, x + b) - F(my, x + a);
+        }
+      }
+      if (inv) for (x = 0; x < w; x++) out[y * w + x] *= inv;
+    }
+    return out;
+  }
+
+  // A small seeded random, so the same tree comes back.
+  function rng(seed) {
+    var s = seed >>> 0;
+    return function () { s = (s + 0x6D2B79F5) >>> 0; var t = s; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  }
+
+  // Gaps in a canopy, in metres, over an area wide x high: each a ragged polygon.
+  function canopy(seed, wide, high, perM2) {
+    var R = rng(seed), n = Math.round(perM2 * wide * high), gaps = [];
+    for (var i = 0; i < n; i++) {
+      var big = R() < 0.06;
+      var size = big ? 0.03 + 0.05 * R() : 0.004 * Math.pow(5, R()); // radius in metres
+      var cx = R() * wide, cy = R() * high, sides = 5 + Math.floor(R() * 5), turn = R() * 6.283, pts = [];
+      for (var j = 0; j < sides; j++) {
+        var a = turn + j * 6.283 / sides + (R() - 0.5) * 0.6, rr = size * (0.55 + 0.45 * R());
+        pts.push([cx + rr * Math.cos(a), cy + rr * Math.sin(a) * (0.6 + 0.4 * R())]);
+      }
+      gaps.push(pts);
+    }
+    return gaps;
+  }
+
+  // The moon for a partial eclipse: share of the sun's width covered (0..1), from one fixed side.
+  function moonFor(cover, annular) {
+    if (annular) return { x: 0, y: 0, r: 0.94 };
+    if (!(cover > 0)) return null;
+    var d = 2 * (1 - cover), ang = -0.75;
+    return { x: d * Math.cos(ang), y: d * Math.sin(ang), r: 1.0 };
+  }
+
+  // Share of the sun's area the moon covers (circles of radius 1 and r, centres d apart).
+  function covered(moon) {
+    if (!moon) return 0;
+    var d = Math.hypot(moon.x, moon.y), r = moon.r;
+    if (d >= 1 + r) return 0;
+    if (d <= Math.abs(1 - r)) return Math.min(1, r * r);
+    var a = Math.acos((d * d + 1 - r * r) / (2 * d)), b = Math.acos((d * d + r * r - 1) / (2 * d * r));
+    return (a + r * r * b - 0.5 * Math.sqrt((-d + 1 + r) * (d + 1 - r) * (d - 1 + r) * (d + 1 + r))) / Math.PI;
+  }
+
+  // PAGE START
+  var $ = function (id) { return document.getElementById(id); };
+  var BG = [17, 19, 15], LT = [246, 234, 198];
+
+  function ring(n, r) { var p = []; for (var i = 0; i < n; i++) { var a = i * 2 * Math.PI / n; p.push([r * Math.cos(a), r * Math.sin(a)]); } return p; }
+  function star() { var p = []; for (var i = 0; i < 10; i++) { var a = -Math.PI / 2 + i * Math.PI / 5, r = i % 2 ? 0.2 : 0.5; p.push([r * Math.cos(a), r * Math.sin(a) + 0.05]); } return p; }
+  // Gap shapes, one unit across at their widest.
+  var SHAPES = {
+    square: [[-0.5, -0.5], [0.5, -0.5], [0.5, 0.5], [-0.5, 0.5]],
+    triangle: [[0, -0.433], [0.5, 0.433], [-0.5, 0.433]],
+    slit: [[-0.5, -0.09], [0.5, -0.09], [0.5, 0.09], [-0.5, 0.09]],
+    star: star(),
+    leaf: [[-0.5, 0.05], [-0.3, -0.22], [-0.05, -0.12], [0.12, -0.34], [0.42, -0.2], [0.5, 0.06], [0.22, 0.12], [0.06, 0.36], [-0.24, 0.22]],
+    round: ring(48, 0.5)
+  };
+  var NAMES = { square: 'square gap', triangle: 'triangular gap', slit: 'slit', star: 'star-shaped gap', leaf: 'ragged gap', round: 'round gap' };
+
+  function maskFrom(polys, w, h, toPx, doc) {
+    var c = doc.createElement('canvas'); c.width = w; c.height = h;
+    var g = c.getContext('2d'); g.fillStyle = '#fff';
+    polys.forEach(function (p) {
+      g.beginPath();
+      p.forEach(function (q, i) { var t = toPx(q); if (i) g.lineTo(t[0], t[1]); else g.moveTo(t[0], t[1]); });
+      g.closePath(); g.fill();
+    });
+    var d = g.getImageData(0, 0, w, h).data, m = new Float32Array(w * h);
+    for (var i = 0; i < m.length; i++) m[i] = d[4 * i] / 255;
+    return m;
+  }
+  function peak(L) { var m = 0; for (var i = 0; i < L.length; i++) if (L[i] > m) m = L[i]; return m; }
+  function paint(ctx, L, w, h, x0, y0, norm, lift) {
+    var img = ctx.createImageData(w, h), d = img.data;
+    for (var i = 0; i < L.length; i++) {
+      var v = Math.max(0, Math.min(1, L[i] * norm)); if (lift) v = Math.sqrt(v);
+      d[4 * i] = BG[0] + v * (LT[0] - BG[0]); d[4 * i + 1] = BG[1] + v * (LT[1] - BG[1]); d[4 * i + 2] = BG[2] + v * (LT[2] - BG[2]); d[4 * i + 3] = 255;
+    }
+    ctx.putImageData(img, x0, y0);
+  }
+  function outline(ctx, poly, toPx) {
+    ctx.save(); ctx.setLineDash([5, 4]); ctx.strokeStyle = '#8a8af0'; ctx.lineWidth = 1.4; ctx.beginPath();
+    poly.forEach(function (q, i) { var t = toPx(q); if (i) ctx.lineTo(t[0], t[1]); else ctx.moveTo(t[0], t[1]); });
+    ctx.closePath(); ctx.stroke(); ctx.restore();
+  }
+  function circle(ctx, x, y, r) {
+    if (r < 1.5) return;
+    ctx.save(); ctx.setLineDash([1.5, 4]); ctx.lineCap = 'round'; ctx.strokeStyle = '#e6c27a'; ctx.lineWidth = 1.8;
+    ctx.beginPath(); ctx.arc(x, y, r, 0, 2 * Math.PI); ctx.stroke(); ctx.restore();
+  }
+  function num(v) { return v >= 10 ? String(Math.round(v)) : String(+v.toFixed(1)); }
+  function length(m) {
+    if (m >= 0.995) { var v = num(m); return v + (v === '1' ? ' metre' : ' metres'); }
+    if (m >= 0.00995) { var c = num(m * 100); return c + (c === '1' ? ' centimetre' : ' centimetres'); }
+    var mm = m * 1000, s = mm >= 1 ? num(mm) : String(+mm.toFixed(2));
+    return s + (s === '1' ? ' millimetre' : ' millimetres');
+  }
+  function share(v) {
+    var p = v * 100;
+    if (p >= 99.5) return 'all';
+    if (p >= 10) return Math.round(p) + ' percent';
+    if (p >= 0.1) return String(+p.toFixed(1)) + ' percent';
+    return 'under a tenth of a percent';
+  }
+  function lines(list) { return list.map(function (s) { return '<span class="line">' + s + '</span>'; }).join(''); }
+
+  // ONE GAP: the picture, and what it says
+  function gapWorld(g) { return Math.max(g.a, 2 * g.h * HALF) * 1.8; }
+  function drawGap(ctx, doc, g, W, H, x0, y0, world, overlay) {
+    var d = 2 * g.h * HALF, ppm = W / world;
+    var poly = SHAPES[g.shape].map(function (p) { return [p[0] * g.a, p[1] * g.a]; });
+    var toPx = function (q) { return [W / 2 + q[0] * ppm, H / 2 + q[1] * ppm]; };
+    var mask = maskFrom([poly], W, H, toPx, doc);
+    var L = light(mask, W, H, kernel(g.h * HALF * ppm, 1, null), W, H, 0, 0), top = peak(L);
+    paint(ctx, L, W, H, x0, y0, top > 0 ? 1 / top : 0);
+    if (overlay) {
+      outline(ctx, poly, function (q) { var t = toPx(q); return [t[0] + x0, t[1] + y0]; });
+      circle(ctx, x0 + W / 2, y0 + H / 2, d / 2 * ppm);
+    }
+    return top;
+  }
+  function gapText(g, top) {
+    var d = 2 * g.h * HALF, q = d / g.a, out = [];
+    out.push('A ' + NAMES[g.shape] + ' ' + length(g.a) + (g.shape === 'slit' ? ' long, ' : ' across, ') + length(g.h) + ' above the ground. A pinhole that high would make a picture of the sun ' + length(d) + ' across.');
+    if (q < 0.25) out.push('The gap is several times wider than the sun&#8217;s picture, so the spot is the gap&#8217;s shape. Only its edge is blurred, by a band as wide as the sun&#8217;s picture.');
+    else if (q < 0.8) out.push('The gap is wider than the sun&#8217;s picture, so the spot keeps the gap&#8217;s shape, with its corners rounded off.');
+    else if (q < 2) out.push('The gap and the sun&#8217;s picture are about the same width, and the spot is something between the two.');
+    else if (q < 5) out.push('The sun&#8217;s picture is wider than the gap, so the spot is mostly round, and the gap&#8217;s shape only softens its edge.');
+    else out.push('The sun&#8217;s picture is many times wider than the gap, so the spot is a round picture of the sun, its edge a little blurred by the gap.');
+    out.push('The brightest point of the spot gets ' + (top >= 0.995 ? 'the full sunlight, as if there were no leaves' : share(top) + ' of the sunlight outside the shade') + '. The ground shown is ' + length(gapWorld(g)) + ' across.');
+    return lines(out);
+  }
+
+  // THE ROW: one square gap, 2 cm, at five heights, one scale
+  var ROW = [0.25, 1, 2, 4, 8], ROWW = 0.12;
+  function drawRow(ctx, doc) {
+    var tops = [];
+    ROW.forEach(function (h, i) { tops.push(drawGap(ctx, doc, { shape: 'square', a: 0.02, h: h }, 128, 150, i * 128, 0, ROWW * 150 / 128, true)); });
+    return tops;
+  }
+  function rowText(tops) {
+    return ROW.map(function (h, i) { return '<span><b>' + String(h) + '&#160;m up</b>' + (tops[i] >= 0.995 ? 'full sun' : share(tops[i]).replace(' percent', '%')) + '</span>'; }).join('');
+  }
+
+  // UNDER A TREE
+  var TW = 640, TH = 400, PPM = TW / 2.4, PAD = 176;
+  function treeMask(seed, doc) {
+    var mw = TW + 2 * PAD, mh = TH + 2 * PAD, gaps = canopy(seed, mw / PPM, mh / PPM, 70);
+    return { m: maskFrom(gaps, mw, mh, function (q) { return [q[0] * PPM, q[1] * PPM]; }, doc), w: mw, h: mh };
+  }
+  function moonOf(t) { return t.c === 'ring' ? moonFor(0, true) : moonFor(t.c, false); }
+  function drawTree(ctx, M, t) {
+    var se = Math.sin(t.e * Math.PI / 180), k = kernel(t.h * HALF / se * PPM, 1 / se, moonOf(t));
+    var L = light(M.m, M.w, M.h, k, TW, TH, PAD, PAD), top = peak(L);
+    paint(ctx, L, TW, TH, 0, 0, top > 0 ? 1 / top : 0, true);
+    return top;
+  }
+  function treeText(t, top) {
+    var se = Math.sin(t.e * Math.PI / 180), w = 2 * t.h * HALF / se, l = w / se, out = [], mo = moonOf(t);
+    var s = 'Leaves ' + length(t.h) + ' up, the sun ' + t.e + (t.e === 1 ? ' degree' : ' degrees') + ' high. ';
+    if (t.e >= 89.5) s += 'Straight overhead, the sun&#8217;s picture is round, ' + length(w) + ' across.';
+    else s += 'The sun&#8217;s picture is an oval ' + length(w) + ' wide and ' + length(l) + ' long, ' + (l / w >= 1.95 ? num(l / w) + ' times as long as it is wide' : 'longer by ' + Math.round((l / w - 1) * 100) + ' percent') + '.';
+    out.push(s);
+    if (t.c === 'ring') out.push('The Moon sits inside the sun and covers ' + Math.round(covered(mo) * 100) + ' percent of it, leaving a ring. Every spot from a gap much smaller than the sun&#8217;s picture is a ring too.');
+    else if (mo) out.push('The Moon covers ' + Math.round(t.c * 100) + ' percent of the sun&#8217;s width and ' + Math.round(covered(mo) * 100) + ' percent of its face. Every spot from a gap much smaller than the sun&#8217;s picture is a crescent.');
+    out.push('The brightest spot gets ' + (top >= 0.995 ? 'as much light as the open ground outside the shade' : share(top) + ' of the light on the open ground outside the shade') + '; most get far less.' + (mo ? ' The open ground itself gets ' + Math.round((1 - covered(mo)) * 100) + ' percent of the usual sunlight.' : ''));
+    return lines(out);
+  }
+  // PAGE END
+
+  if (window.__BAKE) { window.__BAKE({ drawGap: drawGap, gapText: gapText, gapWorld: gapWorld, drawRow: drawRow, rowText: rowText, treeMask: treeMask, drawTree: drawTree, treeText: treeText }); return; }
+
+  // Live page
+  function reveal(sel) { Array.prototype.forEach.call(document.querySelectorAll(sel), function (e) { e.hidden = false; }); }
+  function swap(img, cv) { var i = $(img); if (i) i.parentNode.removeChild(i); $(cv).removeAttribute('hidden'); }
+  reveal('.js-only');
+
+  var gap = { shape: 'square', a: 0.02, h: 3 }, gctx = $('gap').getContext('2d');
+  function gapDraw() {
+    var top = drawGap(gctx, document, gap, 360, 360, 0, 0, gapWorld(gap), true);
+    $('gap-say').innerHTML = gapText(gap, top);
+    $('gh-out').textContent = length(gap.h); $('ga-out').textContent = length(gap.a);
+  }
+  $('gh').addEventListener('input', function () { gap.h = Math.pow(10, +this.value); gapDraw(); });
+  $('ga').addEventListener('input', function () { gap.a = Math.pow(10, +this.value); gapDraw(); });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-shape]'), function (b) {
+    b.addEventListener('click', function () {
+      gap.shape = b.getAttribute('data-shape');
+      Array.prototype.forEach.call(document.querySelectorAll('[data-shape]'), function (o) { o.setAttribute('aria-pressed', o === b ? 'true' : 'false'); });
+      gapDraw();
+    });
+  });
+  gapDraw(); swap('gap-img', 'gap');
+
+  var rctx = $('row').getContext('2d');
+  $('row-say').innerHTML = rowText(drawRow(rctx, document)); swap('row-img', 'row');
+
+  var tree = { h: 6, e: 60, c: 0 }, seed = 1, M = treeMask(seed, document), tctx = $('tree').getContext('2d'), raf = 0;
+  function treeDraw() {
+    raf = 0;
+    var top = drawTree(tctx, M, tree);
+    $('tree-say').innerHTML = treeText(tree, top);
+    $('th-out').textContent = length(tree.h);
+    $('te-out').textContent = tree.e + ' degrees';
+    $('tc-out').textContent = tree.c === 'ring' ? 'a ring is left' : tree.c > 0 ? Math.round(tree.c * 100) + ' percent of its width' : 'none';
+  }
+  function soon() { if (!raf) raf = requestAnimationFrame(treeDraw); }
+  function unpress() { Array.prototype.forEach.call(document.querySelectorAll('#tree-picks [data-h]'), function (o) { o.setAttribute('aria-pressed', 'false'); }); }
+  $('th').addEventListener('input', function () { tree.h = Math.pow(10, +this.value); unpress(); soon(); });
+  $('te').addEventListener('input', function () { tree.e = +this.value; unpress(); soon(); });
+  $('tc').addEventListener('input', function () { tree.c = +this.value; unpress(); soon(); });
+  Array.prototype.forEach.call(document.querySelectorAll('#tree-picks [data-h]'), function (b) {
+    b.addEventListener('click', function () {
+      var c = b.getAttribute('data-c');
+      tree = { h: +b.getAttribute('data-h'), e: +b.getAttribute('data-e'), c: c === 'ring' ? 'ring' : +c };
+      $('th').value = Math.log10(tree.h).toFixed(2); $('te').value = tree.e; $('tc').value = c === 'ring' ? 0 : tree.c;
+      unpress(); b.setAttribute('aria-pressed', 'true');
+      treeDraw();
+    });
+  });
+  $('reseed').addEventListener('click', function () { seed += 1; M = treeMask(seed, document); treeDraw(); });
+  treeDraw(); swap('tree-img', 'tree');
+})();
+</script>
+</body>
+</html>
