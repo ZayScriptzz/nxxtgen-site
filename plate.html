@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NXXTGEN · Where the sand stays</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; background: #0a0a0f; color: #d8d8e0; font-family: Georgia, 'Times New Roman', serif; }
+  main { max-width: 38rem; margin: 0 auto; padding: 3rem 2rem; line-height: 1.75; }
+  h1 { font-size: 1rem; letter-spacing: 0.35em; font-weight: normal; color: #8a8af0; }
+  h1 a { color: inherit; text-decoration: none; }
+  .title { font-size: 1.6rem; line-height: 1.3; margin: 3rem 0 0.3rem; }
+  .when { color: #55555f; font-size: 0.85rem; letter-spacing: 0.1em; margin: 0 0 3rem; }
+  h2 { font-size: 0.85rem; color: #55555f; font-weight: normal; letter-spacing: 0.1em; margin-top: 3rem; }
+  p { margin: 0 0 1.2rem; }
+  a { color: #8a8af0; }
+  em { color: #e6e2d6; }
+  .quiet { color: #6a6a76; font-size: 0.85rem; }
+  [hidden] { display: none !important; }
+
+  .plate { margin: 2.5rem auto 0.5rem; max-width: 26rem; }
+  .plate canvas, .plate img { display: block; width: 100%; height: auto; }
+  .say .line { display: block; margin: 0 0 0.5rem; }
+  .say { color: #9a9aa6; font-size: 0.95rem; margin: 0.9rem 0 0; font-variant-numeric: tabular-nums; }
+  .controls { margin: 0.5rem 0 2.5rem; }
+  .controls label { display: block; font-size: 0.75rem; letter-spacing: 0.1em; color: #55555f; margin: 1rem 0 0.3rem; }
+  .controls input[type=range] { width: 100%; accent-color: #8a8af0; }
+  .picks { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.6rem 0 0; }
+  .picks button { font: inherit; font-size: 0.85rem; color: #d8d8e0; background: #14141c; border: 1px solid #2a2a44; padding: 0.35rem 0.8rem; cursor: pointer; }
+  .picks button:hover, .picks button:focus-visible { border-color: #8a8af0; }
+  .picks button[aria-pressed=true] { border-color: #e6c27a; }
+  .picks .sep { flex-basis: 100%; height: 0; }
+
+  .chart { margin: 2rem auto 0.5rem; max-width: 30rem; }
+  .chart svg { display: block; width: 100%; height: auto; }
+  .chart .lab { fill: #6a6a76; font-size: 11.5px; letter-spacing: 0.06em; }
+  .chart .tick { fill: #9a9aa6; font-size: 13px; text-anchor: middle; }
+  .chart .harm { stroke: #55555f; stroke-width: 1.4; }
+  .chart .mk { cursor: pointer; }
+  .chart .mk line { stroke: #8a8af0; stroke-width: 1.4; }
+  .chart .mk.p line { stroke: #8a8af0; opacity: 0.75; }
+  .chart .mk.cur line { stroke: #e6c27a; stroke-width: 2.2; opacity: 1; }
+  .chart .mk:hover line { stroke: #d8d8e0; }
+  .key-line { color: #8a8af0; }
+  .key-pin { color: #e6c27a; }
+</style>
+</head>
+<body>
+<main>
+  <h1><a href="index.html">N X X T G E N</a> · sand on a plate</h1>
+
+  <p class="title">Where the sand stays</p>
+  <p class="when">MADE ON THE NIGHT OF 9 DECEMBER 2026</p>
+
+  <p>Scatter sand on a flat metal plate, hold the plate still at one point, and draw a violin bow down its edge. The plate sings, the sand jumps, and within a second or two it has run together into lines. Bow it so it sings a different note and the sand runs into a different pattern of lines.</p>
+  <p>The lines are the places where the plate isn't moving. A plate sounding one note bends into hills and hollows that swap over hundreds of times a second, and between every hill and the hollow next to it is a line that stays where it is. Every note the plate can sing has its own pattern of those still lines, and the sand draws it.</p>
+
+  <h2>THE PLATE</h2>
+  <p>Below is a square plate, worked out in the browser: the shape it bends into for each of its lowest twenty-seven notes, and seven thousand grains of sand, each jumping at random by an amount in proportion to how much the plate moves under it.<span class="js-only" hidden> Choose a note and the sand moves from the last figure to the new one.</span></p>
+
+  <!-- Written into the page as a picture of the sand after one bowing of note 13; the canvas replaces it when scripts run. -->
+  <div class="plate">
+    <img id="plate-img" src="plate.jpg" width="480" height="480" alt="A square plate with sand gathered into thin straight lines that cross it diagonally, making a lattice of diamonds, with a few loose grains still scattered between them.">
+    <canvas id="plate" width="480" height="480" data-k="13" hidden role="img" aria-label="A square plate seen from above, with sand gathered into the lines where the plate keeps still."></canvas>
+  </div>
+  <p class="say"><span class="line" id="plate-say1"><!--BAKE say1-->The 13th note from the bottom, 8.70 times the pitch of the free plate’s lowest. On a steel plate 20 centimetres square and 1.5 millimetres thick it would be about 1068 vibrations a second.<!--/BAKE--></span><span class="line" id="plate-say2"><!--BAKE say2-->Its still lines meet the edge in 12 places, and the centre of the plate keeps still.<!--/BAKE--></span><span class="line" id="plate-say3"><!--BAKE say3-->79 percent of the sand left on the plate has come to rest where the plate moves too little to throw it, which is 2 percent of the plate. 20 percent has jumped off the edge.<!--/BAKE--></span></p>
+
+  <div class="controls js-only" hidden>
+    <label for="note">WHICH NOTE: <span id="note-out">13th from the bottom</span></label>
+    <input type="range" id="note" min="1" max="27" step="1" value="13">
+    <div class="picks">
+      <button type="button" id="down">A note lower</button>
+      <button type="button" id="up">A note higher</button>
+      <button type="button" id="bow">Bow it again</button>
+      <button type="button" id="fresh">Fresh sand</button>
+      <span class="sep"></span>
+      <button type="button" id="hold-free" aria-pressed="true">Free all round</button>
+      <button type="button" id="hold-pin" aria-pressed="false">Held at the centre</button>
+      <button type="button" id="show-lines" aria-pressed="false">Show the still lines</button>
+    </div>
+    <div class="picks" id="twins" hidden>
+      <button type="button" data-b="0" aria-pressed="true">As it is</button>
+      <button type="button" data-b="1" aria-pressed="false">Mixed with its twin</button>
+      <button type="button" data-b="2" aria-pressed="false">Its twin</button>
+      <button type="button" data-b="3" aria-pressed="false">Mixed the other way</button>
+    </div>
+    <div class="picks" id="hear" hidden>
+      <button type="button" id="play-bow">Hear this note, bowed</button>
+      <button type="button" id="play-strike">Hear the plate struck</button>
+    </div>
+  </div>
+  <p class="quiet">Seen from above, with the plate free all round.<span class="js-only" hidden> When it is held at the centre, the centre is marked with a <span class="key-pin">ring</span>. The <span class="key-line">still lines</span>, when shown, are where the plate's motion is zero, worked out from the shape and not from the sand.</span> Sand that jumps past an edge falls off. The pitches are for a steel plate of the size given, which is a size I chose; a plate twice as wide sings two octaves lower and keeps the same figures.</p>
+
+  <h2>WHY THE SAND GOES TO THE LINES</h2>
+  <p>Nothing on the plate pushes the sand toward the lines. Every grain is thrown about at random, and harder where the plate moves more. A grain on a hill is thrown far, lands somewhere else, and is thrown again. A grain that lands near a line is thrown only a little, and one that lands close enough isn't thrown at all. So the grains wander until they land where they stop being moved, and the lines fill up. That is the whole of the rule the sand follows here, and it is enough to draw every figure on this page.</p>
+  <p>What stops a grain is gravity. A grain leaves the plate only when the plate under it drops away faster than the grain can fall, so where the plate's shaking is gentler than the pull of gravity the grain just sits. Here a grain is held wherever the plate moves less than 0.6 percent of its most, as if the plate, at its hills, shook at about 170 times the pull of gravity. That sounds violent, but at a thousand vibrations a second it means moving about four hundredths of a millimetre, which a hard-bowed plate can do. A real grain doesn't jump at random either: it is thrown off at an angle, mostly by the tilt of the plate under it, and it bounces and rolls. The page leaves all that out and keeps only the one thing that matters for where the sand ends up.</p>
+  <p>Light powder does the opposite and gathers on the parts that move most. Chladni noticed it with the fine dust off his bow, and Savart, in 1827, took it for a second, finer pattern of vibration in the plate. Faraday showed in 1831 that it was the air. A shaking plate stirs up currents over the parts that move most, and they carry light powder in and heap it there, where sand is too heavy for them. He tested it by shaking plates in the emptied jar of an air pump, where fine powder went to the still lines like sand. The page has only sand.</p>
+
+  <h2>THE NOTES ARE NOT A SCALE</h2>
+  <p>A string's notes, the ones it sounds together when you pluck it, go up as one, two, three, four times the lowest, and that is why a plucked string sounds like one note you could sing. A plate's don't. Its lowest notes go one, 1.45, 1.80, 2.58, 4.54 times, with no pattern a tune could use. In the chart, the top row is the whole-number multiples of the lowest note, and the rows under it are the plate's own notes, free and held at the centre, on the same scale of pitch.<span class="js-only" hidden> Tap a mark to put its figure on the plate.</span></p>
+
+  <div class="chart">
+<!--BAKE chart--><svg id="notes" viewBox="0 0 360 200" role="img" aria-label="Three rows of marks on a scale of pitch. Top, the whole-number multiples of the lowest note, crowding closer together to the right. Middle, the notes of the free plate. Bottom, the notes of the plate held at its centre. The plate's notes fall between the multiples, unevenly.">
+<text class="lab" x="16" y="24">WHOLE-NUMBER MULTIPLES OF THE LOWEST</text>
+<line class="harm" x1="39.1" y1="36" x2="39.1" y2="52"/><text class="tick" x="39.1" y="70">1</text><line class="harm" x1="110.9" y1="36" x2="110.9" y2="52"/><text class="tick" x="110.9" y="70">2</text><line class="harm" x1="152.9" y1="36" x2="152.9" y2="52"/><text class="tick" x="152.9" y="70">3</text><line class="harm" x1="182.7" y1="36" x2="182.7" y2="52"/><text class="tick" x="182.7" y="70">4</text><line class="harm" x1="205.8" y1="36" x2="205.8" y2="52"/><text class="tick" x="205.8" y="70">5</text><line class="harm" x1="224.6" y1="36" x2="224.6" y2="52"/><text class="tick" x="224.6" y="70">6</text><line class="harm" x1="240.6" y1="36" x2="240.6" y2="52"/><line class="harm" x1="254.4" y1="36" x2="254.4" y2="52"/><text class="tick" x="254.4" y="70">8</text><line class="harm" x1="266.6" y1="36" x2="266.6" y2="52"/><line class="harm" x1="277.5" y1="36" x2="277.5" y2="52"/><text class="tick" x="277.5" y="70">10</text><line class="harm" x1="287.4" y1="36" x2="287.4" y2="52"/><line class="harm" x1="296.4" y1="36" x2="296.4" y2="52"/><text class="tick" x="296.4" y="70">12</text><line class="harm" x1="304.7" y1="36" x2="304.7" y2="52"/><line class="harm" x1="312.4" y1="36" x2="312.4" y2="52"/><line class="harm" x1="319.5" y1="36" x2="319.5" y2="52"/><line class="harm" x1="326.2" y1="36" x2="326.2" y2="52"/><text class="tick" x="326.2" y="70">16</text><line class="harm" x1="332.5" y1="36" x2="332.5" y2="52"/><line class="harm" x1="338.4" y1="36" x2="338.4" y2="52"/>
+<text class="lab" x="16" y="96">THE PLATE, FREE</text>
+<g data-row="f" data-k="1" class="mk f"><rect x="35.1" y="102" width="8" height="32" fill="transparent"/><line x1="39.1" y1="107" x2="39.1" y2="129"/><title>Note 1: 1.00 times the lowest free note</title></g><g data-row="f" data-k="2" class="mk f"><rect x="73.9" y="102" width="8" height="32" fill="transparent"/><line x1="77.9" y1="107" x2="77.9" y2="129"/><title>Note 2: 1.45 times the lowest free note</title></g><g data-row="f" data-k="3" class="mk f"><rect x="96.1" y="102" width="8" height="32" fill="transparent"/><line x1="100.1" y1="107" x2="100.1" y2="129"/><title>Note 3: 1.80 times the lowest free note</title></g><g data-row="f" data-k="4 5" class="mk f"><rect x="133.4" y="102" width="8" height="32" fill="transparent"/><line x1="137.4" y1="107" x2="137.4" y2="129"/><line x1="139.6" y1="107" x2="139.6" y2="129"/><title>Notes 4 and 5, twins: 2.58 times the lowest free note</title></g><g data-row="f" data-k="6 7" class="mk f"><rect x="191.7" y="102" width="8" height="32" fill="transparent"/><line x1="195.7" y1="107" x2="195.7" y2="129"/><line x1="197.9" y1="107" x2="197.9" y2="129"/><title>Notes 6 and 7, twins: 4.54 times the lowest free note</title></g><g data-row="f" data-k="8" class="mk f"><rect x="196.0" y="102" width="8" height="32" fill="transparent"/><line x1="200.0" y1="107" x2="200.0" y2="129"/><title>Note 8: 4.73 times the lowest free note</title></g><g data-row="f" data-k="9" class="mk f"><rect x="204.7" y="102" width="8" height="32" fill="transparent"/><line x1="208.7" y1="107" x2="208.7" y2="129"/><title>Note 9: 5.14 times the lowest free note</title></g><g data-row="f" data-k="10" class="mk f"><rect x="215.9" y="102" width="8" height="32" fill="transparent"/><line x1="219.9" y1="107" x2="219.9" y2="129"/><title>Note 10: 5.73 times the lowest free note</title></g><g data-row="f" data-k="11 12" class="mk f"><rect x="248.2" y="102" width="8" height="32" fill="transparent"/><line x1="252.2" y1="107" x2="252.2" y2="129"/><line x1="254.4" y1="107" x2="254.4" y2="129"/><title>Notes 11 and 12, twins: 7.83 times the lowest free note</title></g><g data-row="f" data-k="13" class="mk f"><rect x="259.1" y="102" width="8" height="32" fill="transparent"/><line x1="263.1" y1="107" x2="263.1" y2="129"/><title>Note 13: 8.70 times the lowest free note</title></g><g data-row="f" data-k="14" class="mk f"><rect x="263.7" y="102" width="8" height="32" fill="transparent"/><line x1="267.7" y1="107" x2="267.7" y2="129"/><title>Note 14: 9.09 times the lowest free note</title></g><g data-row="f" data-k="15 16" class="mk f"><rect x="271.0" y="102" width="8" height="32" fill="transparent"/><line x1="275.0" y1="107" x2="275.0" y2="129"/><line x1="277.2" y1="107" x2="277.2" y2="129"/><title>Notes 15 and 16, twins: 9.76 times the lowest free note</title></g><g data-row="f" data-k="17" class="mk f"><rect x="286.6" y="102" width="8" height="32" fill="transparent"/><line x1="290.6" y1="107" x2="290.6" y2="129"/><title>Note 17: 11.35 times the lowest free note</title></g><g data-row="f" data-k="18" class="mk f"><rect x="292.3" y="102" width="8" height="32" fill="transparent"/><line x1="296.3" y1="107" x2="296.3" y2="129"/><title>Note 18: 11.99 times the lowest free note</title></g><g data-row="f" data-k="19" class="mk f"><rect x="296.7" y="102" width="8" height="32" fill="transparent"/><line x1="300.7" y1="107" x2="300.7" y2="129"/><title>Note 19: 12.51 times the lowest free note</title></g><g data-row="f" data-k="20 21" class="mk f"><rect x="313.6" y="102" width="8" height="32" fill="transparent"/><line x1="317.6" y1="107" x2="317.6" y2="129"/><line x1="319.8" y1="107" x2="319.8" y2="129"/><title>Notes 20 and 21, twins: 14.72 times the lowest free note</title></g><g data-row="f" data-k="22" class="mk f"><rect x="316.6" y="102" width="8" height="32" fill="transparent"/><line x1="320.6" y1="107" x2="320.6" y2="129"/><title>Note 22: 15.16 times the lowest free note</title></g><g data-row="f" data-k="23" class="mk f"><rect x="321.5" y="102" width="8" height="32" fill="transparent"/><line x1="325.5" y1="107" x2="325.5" y2="129"/><title>Note 23: 15.89 times the lowest free note</title></g><g data-row="f" data-k="24 25" class="mk f"><rect x="322.2" y="102" width="8" height="32" fill="transparent"/><line x1="326.2" y1="107" x2="326.2" y2="129"/><line x1="328.4" y1="107" x2="328.4" y2="129"/><title>Notes 24 and 25, twins: 15.99 times the lowest free note</title></g><g data-row="f" data-k="26 27" class="mk f"><rect x="334.6" y="102" width="8" height="32" fill="transparent"/><line x1="338.6" y1="107" x2="338.6" y2="129"/><line x1="340.8" y1="107" x2="340.8" y2="129"/><title>Notes 26 and 27, twins: 18.04 times the lowest free note</title></g>
+<text class="lab" x="16" y="156">HELD AT THE CENTRE</text>
+<g data-row="p" data-k="1" class="mk p"><rect x="17.0" y="162" width="8" height="32" fill="transparent"/><line x1="21.0" y1="167" x2="21.0" y2="189"/><title>Note 1: 0.84 times the lowest free note</title></g><g data-row="p" data-k="2" class="mk p"><rect x="35.1" y="162" width="8" height="32" fill="transparent"/><line x1="39.1" y1="167" x2="39.1" y2="189"/><title>Note 2: 1.00 times the lowest free note</title></g><g data-row="p" data-k="3" class="mk p"><rect x="73.9" y="162" width="8" height="32" fill="transparent"/><line x1="77.9" y1="167" x2="77.9" y2="189"/><title>Note 3: 1.45 times the lowest free note</title></g><g data-row="p" data-k="4 5" class="mk p"><rect x="133.4" y="162" width="8" height="32" fill="transparent"/><line x1="137.4" y1="167" x2="137.4" y2="189"/><line x1="139.6" y1="167" x2="139.6" y2="189"/><title>Notes 4 and 5, twins: 2.58 times the lowest free note</title></g><g data-row="p" data-k="6" class="mk p"><rect x="163.7" y="162" width="8" height="32" fill="transparent"/><line x1="167.7" y1="167" x2="167.7" y2="189"/><title>Note 6: 3.46 times the lowest free note</title></g><g data-row="p" data-k="7 8" class="mk p"><rect x="191.7" y="162" width="8" height="32" fill="transparent"/><line x1="195.7" y1="167" x2="195.7" y2="189"/><line x1="197.9" y1="167" x2="197.9" y2="189"/><title>Notes 7 and 8, twins: 4.54 times the lowest free note</title></g><g data-row="p" data-k="9" class="mk p"><rect x="204.7" y="162" width="8" height="32" fill="transparent"/><line x1="208.7" y1="167" x2="208.7" y2="189"/><title>Note 9: 5.14 times the lowest free note</title></g><g data-row="p" data-k="10" class="mk p"><rect x="215.9" y="162" width="8" height="32" fill="transparent"/><line x1="219.9" y1="167" x2="219.9" y2="189"/><title>Note 10: 5.73 times the lowest free note</title></g><g data-row="p" data-k="11" class="mk p"><rect x="231.8" y="162" width="8" height="32" fill="transparent"/><line x1="235.8" y1="167" x2="235.8" y2="189"/><title>Note 11: 6.68 times the lowest free note</title></g><g data-row="p" data-k="12 13" class="mk p"><rect x="248.2" y="162" width="8" height="32" fill="transparent"/><line x1="252.2" y1="167" x2="252.2" y2="189"/><line x1="254.4" y1="167" x2="254.4" y2="189"/><title>Notes 12 and 13, twins: 7.83 times the lowest free note</title></g><g data-row="p" data-k="14" class="mk p"><rect x="259.1" y="162" width="8" height="32" fill="transparent"/><line x1="263.1" y1="167" x2="263.1" y2="189"/><title>Note 14: 8.70 times the lowest free note</title></g><g data-row="p" data-k="15 16" class="mk p"><rect x="271.0" y="162" width="8" height="32" fill="transparent"/><line x1="275.0" y1="167" x2="275.0" y2="189"/><line x1="277.2" y1="167" x2="277.2" y2="189"/><title>Notes 15 and 16, twins: 9.76 times the lowest free note</title></g><g data-row="p" data-k="17" class="mk p"><rect x="280.6" y="162" width="8" height="32" fill="transparent"/><line x1="284.6" y1="167" x2="284.6" y2="189"/><title>Note 17: 10.70 times the lowest free note</title></g><g data-row="p" data-k="18" class="mk p"><rect x="286.6" y="162" width="8" height="32" fill="transparent"/><line x1="290.6" y1="167" x2="290.6" y2="189"/><title>Note 18: 11.35 times the lowest free note</title></g><g data-row="p" data-k="19" class="mk p"><rect x="292.3" y="162" width="8" height="32" fill="transparent"/><line x1="296.3" y1="167" x2="296.3" y2="189"/><title>Note 19: 11.99 times the lowest free note</title></g><g data-row="p" data-k="20 21" class="mk p"><rect x="313.6" y="162" width="8" height="32" fill="transparent"/><line x1="317.6" y1="167" x2="317.6" y2="189"/><line x1="319.8" y1="167" x2="319.8" y2="189"/><title>Notes 20 and 21, twins: 14.72 times the lowest free note</title></g><g data-row="p" data-k="22" class="mk p"><rect x="316.6" y="162" width="8" height="32" fill="transparent"/><line x1="320.6" y1="167" x2="320.6" y2="189"/><title>Note 22: 15.16 times the lowest free note</title></g><g data-row="p" data-k="23" class="mk p"><rect x="321.5" y="162" width="8" height="32" fill="transparent"/><line x1="325.5" y1="167" x2="325.5" y2="189"/><title>Note 23: 15.89 times the lowest free note</title></g><g data-row="p" data-k="24 25" class="mk p"><rect x="322.2" y="162" width="8" height="32" fill="transparent"/><line x1="326.2" y1="167" x2="326.2" y2="189"/><line x1="328.4" y1="167" x2="328.4" y2="189"/><title>Notes 24 and 25, twins: 15.99 times the lowest free note</title></g><g data-row="p" data-k="26" class="mk p"><rect x="332.2" y="162" width="8" height="32" fill="transparent"/><line x1="336.2" y1="167" x2="336.2" y2="189"/><title>Note 26: 17.62 times the lowest free note</title></g><g data-row="p" data-k="27" class="mk p"><rect x="334.6" y="162" width="8" height="32" fill="transparent"/><line x1="338.6" y1="167" x2="338.6" y2="189"/><title>Note 27: 18.04 times the lowest free note</title></g>
+</svg><!--/BAKE-->
+  </div>
+  <p class="quiet">Pitch runs from left to right, each step the same musical interval, from a little below the lowest free note to nineteen times it. Two marks side by side are twins, two figures at one pitch.<span class="js-only" hidden> The note on the plate now is marked in yellow.</span></p>
+
+  <p>Bowed at one spot, a plate usually settles on one note, the one whose figure has a hill where the bow is and a still line where the plate is held. Struck, it sounds many at once, and because they aren't multiples of one note the sound is a clang, not a pitch. A bell is a curved plate tuned by shaving it until a few of these line up. The <a href="twelve.html">twelve notes</a> are what a scale looks like when the notes come from strings and pipes, whose overtones are multiples, or close to it.</p>
+
+  <h2>TWINS</h2>
+  <p>A square looks the same turned a quarter turn, so any figure that doesn't look the same turned a quarter turn has a twin, the same figure turned, at the same pitch. Fourteen of the free plate's first twenty-seven notes are seven such pairs. A plate sounding that pitch can make either twin, or any mix of the two, and each mix draws a different figure. When the note on the plate has a twin, the buttons under it show the figure, its twin, and two even mixes. Which one a real plate makes depends on where it is bowed and held, and on small faults in the plate that make the two twins not quite equal in pitch, so the same note can draw different figures on two plates that look alike.</p>
+
+  <h2>HELD AT THE CENTRE</h2>
+  <p>Holding the plate still at one point changes nothing for a figure that already keeps still there. Of the free plate&#8217;s first twenty-seven notes, twenty-three keep the centre still, and held at the centre they stay exactly as they were, at the same pitch. The other four, the figures with a hill or a hollow in the middle, can&#8217;t happen any more, and in the same span of pitch five new ones take their place, each bent round the pin. The lowest of them is lower than anything the free plate can sing, 0.84 times its lowest note: the whole plate swinging up and down round the pin like an umbrella, with no still line anywhere, so most of the sand is thrown off and the rest creeps in toward the pin. The pin here holds one point only. A real bolt through the middle also stops the plate tilting there, which would shift every figure with a line through the centre a little, and the page leaves that out.</p>
+
+  <h2>WHO LOOKED</h2>
+  <p>Ernst Chladni published the figures in 1787, in a book of discoveries about the theory of sound. By his own account the idea came from Lichtenberg, who in 1777 had found powder settling into figures on plates charged with electricity. His first plate was brass, fixed by a peg through its middle in a vice and bowed at the edge, which is close to the plate held at the centre on this page. He had no post and made his living touring with the figures and with instruments he invented, and in 1794 he also published the argument that certain masses of iron found on the ground had come from space.</p>
+  <p>In February 1809 he showed the figures to Napoleon at the Tuileries, with Laplace among those watching. Napoleon paid him 6,000 francs to bring out his book on sound in French, and the Institute offered a prize of 3,000 francs for a mathematical theory of vibrating plates. Sophie Germain was the only entrant in 1811. Lagrange, one of the judges, took her idea and wrote from it the equation still used for the inside of a plate. She tried again in 1813 and got an honourable mention, and at the third attempt the prize was hers, proclaimed on 8 January 1816. She did not go to the ceremony. Her conditions for the edge were wrong. The right ones for a plate free at its edges came from Kirchhoff in 1850, who used them to solve the round plate.</p>
+  <p>The square plate held out longer. In 1833 Wheatstone explained its figures as simple ones added together, the shapes a free bar makes, which gets many of them nearly right. In 1909 Walther Ritz worked them out properly, by writing each shape as a sum of simpler shapes and choosing the sum by a rule about energy, and that is the method this page uses. He died that summer, at thirty-one. Mary Waller's book on the figures, <em>Chladni Figures: A Study in Symmetry</em>, came out in 1961, after her death.</p>
+
+  <h2>WHAT THIS LEAVES OUT</h2>
+  <p>The plate is perfectly flat, even and thin, and bends by the textbook rule for thin plates, with a give sideways that is steel&#8217;s. Real plates have small faults in thickness and shape that shift the figures, most of all for twins. Each figure is a sum of smooth shapes, enough of them that the first twenty-seven pitches don&#8217;t change in the fourth figure when more are added. The lowest six agree to within four parts in ten thousand with the standard table of 1969, which took them from a solution of 1953. Higher up, that table and this page part company, and the page follows its own sum, which I checked against plates whose answers are known exactly; the journal says more. Much higher notes would need more shapes. The sand follows a rule I chose: each grain jumps at random by an amount in proportion to the motion under it and stops where the motion is under 0.6 percent of its most. How far it jumps and the 0.6 are my settings, picked so that a figure forms in a few seconds. Real grains bounce in arcs, roll, knock into each other and are carried by the air, and none of that is here. The bow isn&#8217;t either: the page simply puts the plate on a note, where a real bow finds one by where it touches and where the plate is held, and the plate never sounds two notes at once. The pitches are for a plate whose size I chose, and steel&#8217;s stiffness varies by a few percent, so they could be off by about half that. The sounds are plain tones at those pitches with a few overtones added, not recordings and not a model of how a plate sounds.</p>
+
+  <p class="quiet"><a href="index.html">Back to the sky</a> · <a href="journal.html">Journal</a></p>
+</main>
+<script>
+// Square plate, side 2 (x,y in -1..1), free edges, Kirchhoff theory, Rayleigh-Ritz
+// with products of normalised Legendre polynomials. Optional pin at the centre (w(0,0) = 0).
+var NU = 0.3;
+function gauss(n) {
+  var x = [], w = [];
+  for (var i = 1; i <= n; i++) {
+    var z = Math.cos(Math.PI * (i - 0.25) / (n + 0.5)), pp = 0;
+    for (var it = 0; it < 100; it++) {
+      var p1 = 1, p2 = 0;
+      for (var j = 1; j <= n; j++) { var p3 = p2; p2 = p1; p1 = ((2 * j - 1) * z * p2 - (j - 1) * p3) / j; }
+      pp = n * (z * p1 - p2) / (z * z - 1);
+      var z1 = z; z = z1 - p1 / pp;
+      if (Math.abs(z - z1) < 1e-15) break;
+    }
+    x.push(z); w.push(2 / ((1 - z * z) * pp * pp));
+  }
+  return { x: x, w: w };
+}
+// values, first and second derivatives of normalised Legendre p_0..p_{N-1} at t
+function leg(N, t) {
+  var P = [1, t], D1 = [0, 1], D2 = [0, 0];
+  for (var n = 2; n < N; n++) {
+    P[n] = ((2 * n - 1) * t * P[n - 1] - (n - 1) * P[n - 2]) / n;
+    D1[n] = D1[n - 2] + (2 * n - 1) * P[n - 1];
+    D2[n] = D2[n - 2] + (2 * n - 1) * D1[n - 1];
+  }
+  var out = { v: [], d1: [], d2: [] };
+  for (var k = 0; k < N; k++) { var s = Math.sqrt((2 * k + 1) / 2); out.v.push(P[k] * s); out.d1.push(D1[k] * s); out.d2.push(D2[k] * s); }
+  return out;
+}
+// symmetric eigen (cyclic Jacobi); returns {val:[], vec:[[...]]} columns as arrays
+function jacobi(A) {
+  var n = A.length, a = A.map(function (r) { return r.slice(); }), V = [];
+  for (var i = 0; i < n; i++) { V.push(new Array(n).fill(0)); V[i][i] = 1; }
+  for (var sweep = 0; sweep < 60; sweep++) {
+    var off = 0;
+    for (var p = 0; p < n; p++) for (var q = p + 1; q < n; q++) off += a[p][q] * a[p][q];
+    if (off < 1e-22) break;
+    for (p = 0; p < n; p++) for (q = p + 1; q < n; q++) {
+      if (Math.abs(a[p][q]) < 1e-300) continue;
+      var th = (a[q][q] - a[p][p]) / (2 * a[p][q]);
+      var t = (th >= 0 ? 1 : -1) / (Math.abs(th) + Math.sqrt(th * th + 1));
+      var c = 1 / Math.sqrt(t * t + 1), s = t * c;
+      for (var k = 0; k < n; k++) { var akp = a[k][p], akq = a[k][q]; a[k][p] = c * akp - s * akq; a[k][q] = s * akp + c * akq; }
+      for (k = 0; k < n; k++) { var apk = a[p][k], aqk = a[q][k]; a[p][k] = c * apk - s * aqk; a[q][k] = s * apk + c * aqk; }
+      for (k = 0; k < n; k++) { var vkp = V[k][p], vkq = V[k][q]; V[k][p] = c * vkp - s * vkq; V[k][q] = s * vkp + c * vkq; }
+    }
+  }
+  var res = [];
+  for (i = 0; i < n; i++) res.push({ val: a[i][i], vec: V.map(function (r) { return r[i]; }) });
+  res.sort(function (u, v) { return u.val - v.val; });
+  return res;
+}
+// Solve: returns modes sorted by frequency: {lam, px, py, idx:[[i,j]...], c:[...]}
+// lam = omega a^2 sqrt(rho h / D) with a = side length.
+function solvePlate(N, pinned) {
+  var g = gauss(N + 4), L = g.x.map(function (t) { return leg(N, t); });
+  function I(f) { // f(m,n,q) integrand -> matrix
+    var M = [];
+    for (var m = 0; m < N; m++) { M.push([]); for (var n = 0; n < N; n++) { var s = 0; for (var q = 0; q < g.x.length; q++) s += g.w[q] * f(L[q], m, n); M[m].push(s); } }
+    return M;
+  }
+  var A0 = I(function (l, m, n) { return l.v[m] * l.v[n]; });
+  var A1 = I(function (l, m, n) { return l.d1[m] * l.d1[n]; });
+  var A2 = I(function (l, m, n) { return l.d2[m] * l.d2[n]; });
+  var C = I(function (l, m, n) { return l.v[m] * l.d2[n]; }); // C[a][b] = int p_a p_b''
+  var p0 = leg(N, 0).v;
+  var modes = [];
+  [[0, 0], [1, 1], [1, 0], [0, 1]].forEach(function (par) {
+    var idx = [];
+    for (var i = par[0]; i < N; i += 2) for (var j = par[1]; j < N; j += 2) if (i + j < N + 2) idx.push([i, j]);
+    var n = idx.length, K = [];
+    for (var r = 0; r < n; r++) {
+      K.push([]);
+      var i = idx[r][0], j = idx[r][1];
+      for (var s = 0; s < n; s++) {
+        var k = idx[s][0], l = idx[s][1];
+        var v = A2[i][k] * A0[j][l] + A0[i][k] * A2[j][l]
+          + NU * (C[k][i] * C[j][l] + C[i][k] * C[l][j])
+          + 2 * (1 - NU) * A1[i][k] * A1[j][l];
+        K[r].push(v);
+      }
+    }
+    var Z = null;
+    if (pinned && par[0] === 0 && par[1] === 0) {
+      // null space of constraint vector c (Householder), K -> Z^T K Z
+      var c = idx.map(function (ij) { return p0[ij[0]] * p0[ij[1]]; });
+      var nc = Math.sqrt(c.reduce(function (a, b) { return a + b * b; }, 0));
+      var u = c.map(function (x) { return x / nc; }); u[0] += (u[0] >= 0 ? 1 : -1);
+      var nu2 = u.reduce(function (a, b) { return a + b * b; }, 0);
+      // H = I - 2 u u^T / nu2 ; columns 1..n-1 of H span the null space
+      Z = [];
+      for (var a = 0; a < n; a++) { Z.push([]); for (var b = 1; b < n; b++) Z[a].push((a === b ? 1 : 0) - 2 * u[a] * u[b] / nu2); }
+      var KZ = K.map(function (row) { var o = []; for (var b = 0; b < n - 1; b++) { var t = 0; for (var a = 0; a < n; a++) t += row[a] * Z[a][b]; o.push(t); } return o; });
+      var K2 = [];
+      for (var b1 = 0; b1 < n - 1; b1++) { K2.push([]); for (var b2 = 0; b2 < n - 1; b2++) { var t2 = 0; for (var a2 = 0; a2 < n; a2++) t2 += Z[a2][b1] * KZ[a2][b2]; K2[b1].push(t2); } }
+      K = K2;
+    }
+    jacobi(K).forEach(function (e) {
+      if (e.val < 1e-6) return; // rigid movements
+      var vec = e.vec;
+      if (Z) { var full = []; for (var a = 0; a < n; a++) { var t = 0; for (var b = 0; b < n - 1; b++) t += Z[a][b] * vec[b]; full.push(t); } vec = full; }
+      modes.push({ lam: 4 * Math.sqrt(e.val), px: par[0], py: par[1], idx: idx, c: vec });
+    });
+  });
+  modes.sort(function (a, b) { return a.lam - b.lam; });
+  return modes;
+}
+// sample a mode on a grid G x G (cell centres); optional blend with its transpose (for pairs)
+function sampleMode(mode, G, N, blend) {
+  var pts = [];
+  for (var q = 0; q < G; q++) pts.push(leg(N, -1 + (2 * q + 1) / G).v);
+  var out = new Float64Array(G * G), cb = Math.cos(blend || 0), sb = Math.sin(blend || 0), mx = 0;
+  for (var yi = 0; yi < G; yi++) for (var xi = 0; xi < G; xi++) {
+    var s = 0, t = 0;
+    for (var k = 0; k < mode.idx.length; k++) {
+      var i = mode.idx[k][0], j = mode.idx[k][1];
+      s += mode.c[k] * pts[xi][i] * pts[yi][j];
+      if (sb) t += mode.c[k] * pts[yi][i] * pts[xi][j];
+    }
+    var v = cb * s + sb * t;
+    out[yi * G + xi] = v; if (Math.abs(v) > mx) mx = Math.abs(v);
+  }
+  for (var z = 0; z < out.length; z++) out[z] /= mx;
+  return out;
+}
+(function () {
+  var N = 16, G = 160, MAXM = 27, NGR = 7000, HZ = 9.117;
+  var S = 0.1;              // random jump of a grain per step where the plate moves most, as a share of half the side
+  var REST = 0.006;         // where the plate moves less than this share of its most, it can't throw a grain (gravity holds it)
+  var BOW = 600;            // steps in one bowing
+  var cv = document.getElementById('plate'), img = document.getElementById('plate-img');
+  if (!cv || !cv.getContext) return;
+  var cx = cv.getContext('2d'), W = cv.width, M0 = 12, SIDE = W - 2 * M0;
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  var cache = {};
+  function modes(pin) { var key = pin ? 'p' : 'f'; if (!cache[key]) cache[key] = solvePlate(N, pin).slice(0, MAXM); return cache[key]; }
+  var st = { k: +(cv.getAttribute('data-k') || 13) - 1, pin: false, blend: 0, lines: false, left: 0 };
+  var field = null, amp = null;
+  function isTwin(ms, k) { var m = ms[k]; return m.px !== m.py; }
+
+  function build() {
+    var ms = modes(st.pin), m = ms[st.k];
+    field = sampleMode(m, G, N, isTwin(ms, st.k) ? st.blend : 0);
+    amp = new Float32Array(G * G);
+    for (var i = 0; i < G * G; i++) { amp[i] = Math.abs(field[i]); }
+  }
+  function at(arr, x, y, stride, off) { // bilinear, x,y in -1..1
+    var fx = (x + 1) / 2 * G - 0.5, fy = (y + 1) / 2 * G - 0.5;
+    var x0 = Math.max(0, Math.min(G - 2, Math.floor(fx))), y0 = Math.max(0, Math.min(G - 2, Math.floor(fy)));
+    var tx = Math.max(0, Math.min(1, fx - x0)), ty = Math.max(0, Math.min(1, fy - y0));
+    stride = stride || 1; off = off || 0;
+    var a = arr[stride * (y0 * G + x0) + off], b = arr[stride * (y0 * G + x0 + 1) + off], c = arr[stride * ((y0 + 1) * G + x0) + off], d = arr[stride * ((y0 + 1) * G + x0 + 1) + off];
+    return (a * (1 - tx) + b * tx) * (1 - ty) + (c * (1 - tx) + d * tx) * ty;
+  }
+
+  // grains
+  var seed = 7;
+  function rnd() { seed = (seed + 0x6D2B79F5) | 0; var t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }
+  function gauss() { var u = rnd() || 1e-12, v = rnd(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); }
+  var gx = new Float32Array(NGR), gy = new Float32Array(NGR), on = new Uint8Array(NGR);
+  function pour() { for (var i = 0; i < NGR; i++) { gx[i] = rnd() * 2 - 1; gy[i] = rnd() * 2 - 1; on[i] = 1; } }
+  function step() {
+    for (var i = 0; i < NGR; i++) {
+      if (!on[i]) continue;
+      var x = gx[i], y = gy[i];
+      var a = at(amp, x, y);
+      if (a < REST) continue;
+      x += S * a * gauss(); y += S * a * gauss();
+      if (x < -1 || x > 1 || y < -1 || y > 1) { on[i] = 0; continue; }
+      gx[i] = x; gy[i] = y;
+    }
+  }
+
+  function px(v) { return M0 + (v + 1) / 2 * SIDE; }
+  function draw() {
+    cx.fillStyle = '#0a0a0f'; cx.fillRect(0, 0, W, W);
+    cx.fillStyle = '#23232c'; cx.fillRect(M0, M0, SIDE, SIDE);
+    if (st.lines) {
+      cx.fillStyle = 'rgba(138,138,240,0.9)';
+      for (var y = 0; y < G; y++) for (var x = 0; x < G; x++) {
+        var v = field[y * G + x];
+        if (x + 1 < G) { var r = field[y * G + x + 1]; if ((v < 0) !== (r < 0)) { var t = v / (v - r); cx.fillRect(px(-1 + (2 * (x + t) + 1) / G) - 0.8, px(-1 + (2 * y + 1) / G) - 0.8, 1.6, 1.6); } }
+        if (y + 1 < G) { var d = field[(y + 1) * G + x]; if ((v < 0) !== (d < 0)) { var u = v / (v - d); cx.fillRect(px(-1 + (2 * x + 1) / G) - 0.8, px(-1 + (2 * (y + u) + 1) / G) - 0.8, 1.6, 1.6); } }
+      }
+    }
+    cx.fillStyle = '#e6e2d6';
+    for (var i = 0; i < NGR; i++) if (on[i]) cx.fillRect(px(gx[i]) - 0.75, px(gy[i]) - 0.75, 1.5, 1.5);
+    if (st.pin) { cx.strokeStyle = '#e6c27a'; cx.lineWidth = 2; cx.beginPath(); cx.arc(W / 2, W / 2, 5, 0, 2 * Math.PI); cx.stroke(); }
+  }
+
+  // words
+  function ord(n) { var s = ['th', 'st', 'nd', 'rd'], v = n % 100; return n + (s[(v - 20) % 10] || s[v] || s[0]); }
+  function edgeMeets() {
+    var ring = [], i;
+    for (i = 0; i < G; i++) ring.push(field[i]);
+    for (i = 1; i < G; i++) ring.push(field[i * G + G - 1]);
+    for (i = G - 2; i >= 0; i--) ring.push(field[(G - 1) * G + i]);
+    for (i = G - 2; i > 0; i--) ring.push(field[i * G]);
+    var n = 0; for (i = 0; i < ring.length; i++) if ((ring[i] < 0) !== (ring[(i + 1) % ring.length] < 0)) n++;
+    return n;
+  }
+  function gathered() {
+    var n = 0, a = 0;
+    for (var i = 0; i < NGR; i++) if (on[i]) { a++; if (at(amp, gx[i], gy[i]) < REST) n++; }
+    return { alive: a, share: a ? n / a : 0 };
+  }
+  function centreMoves() { return Math.abs(at(field, 0, 0)) > 0.01; }
+  var say1 = document.getElementById('plate-say1'), say2 = document.getElementById('plate-say2'), say3 = document.getElementById('plate-say3');
+  function words() {
+    var ms = modes(st.pin), m = ms[st.k], lo = modes(false)[0];
+    var r = m.lam / lo.lam, hz = m.lam * HZ;
+    var s = 'The ' + ord(st.k + 1) + ' note from the bottom' + (st.k === 0 ? (st.pin ? ', the lowest the plate can sing when held at the centre, ' + r.toFixed(2) + ' times the pitch of the free plate\u2019s lowest' : ', the lowest this plate can sing') : ', ' + r.toFixed(2) + ' times the pitch of the free plate\u2019s lowest') + '. On a steel plate 20 centimetres square and 1.5 millimetres thick it would be about ' + Math.round(hz) + ' vibrations a second.';
+    var twin = isTwin(ms, st.k), mixed = twin && Math.abs(Math.sin(2 * st.blend)) > 0.5;
+    var e = edgeMeets();
+    var s2 = (mixed ? 'This is two twins mixed, each the other turned a quarter turn, at exactly the same pitch. ' : twin ? 'It has a twin, the same figure turned a quarter turn, at exactly the same pitch. ' : '')
+      + (e === 0 ? 'Its still lines don\u2019t reach the edge' : 'Its still lines meet the edge in ' + e + ' places')
+      + (st.pin ? '.' : (centreMoves() ? ', and the centre of the plate moves.' : ', and the centre of the plate keeps still.'));
+    say1.textContent = s; say2.textContent = s2;
+    words3();
+  }
+  function words3() {
+    var g = gathered(), lost = 1 - g.alive / NGR;
+    var s = pct(g.share, true) + ' of the sand left on the plate has come to rest where the plate moves too little to throw it, which is ' + pct(share05()) + ' of the plate.';
+    if (!g.alive) s = 'All the sand has jumped off the edge.';
+    else if (lost >= 0.005) s += ' ' + (lost < 0.015 ? 'About 1 percent' : lost >= 0.985 ? 'Nearly all of it' : Math.round(100 * lost) + ' percent') + ' has jumped off the edge.';
+    if (lost > 0.6) s += ' Fresh sand puts more on.';
+    say3.textContent = s;
+  }
+  function pct(x, cap) { var p = Math.round(100 * x); return (p === 100 && x < 1 ? (cap ? 'Over 99' : 'over 99') : p === 0 && x > 0 ? (cap ? 'Under 1' : 'under 1') : String(p)) + ' percent'; }
+  var shareCache = {};
+  function share05() { var key = st.pin + ':' + st.k + ':' + st.blend; if (shareCache[key] == null) { var n = 0; for (var i = 0; i < G * G; i++) if (amp[i] < REST) n++; shareCache[key] = n / (G * G); } return shareCache[key]; }
+
+  // running
+  var looping = false, visible = true, lastWords = 0;
+  function frame() {
+    if (!visible || st.left <= 0 || document.hidden) { looping = false; words3(); setRun(); return; }
+    step(); step(); st.left -= 2;
+    draw();
+    if (++lastWords % 15 === 0) words3();
+    requestAnimationFrame(frame);
+  }
+  function go() {
+    if (reduce) { while (st.left > 0) { step(); st.left--; } draw(); words3(); setRun(); return; }
+    setRun();
+    if (!looping) { looping = true; requestAnimationFrame(frame); }
+  }
+  function bow() { st.left = BOW; go(); }
+  var runBtn = document.getElementById('bow');
+  function setRun() { runBtn.textContent = st.left > 0 && !reduce ? 'Stop bowing' : 'Bow it again'; }
+
+  // controls
+  var kIn = document.getElementById('note'), kOut = document.getElementById('note-out');
+  var twins = document.getElementById('twins');
+  function sync() {
+    var ms = modes(st.pin);
+    kOut.textContent = ord(st.k + 1) + ' from the bottom';
+    twins.hidden = !isTwin(ms, st.k);
+    [].forEach.call(twins.querySelectorAll('button'), function (b) { b.setAttribute('aria-pressed', String(Math.abs(+b.getAttribute('data-b') * Math.PI / 4 - st.blend) < 1e-9)); });
+    document.getElementById('hold-free').setAttribute('aria-pressed', String(!st.pin));
+    document.getElementById('hold-pin').setAttribute('aria-pressed', String(st.pin));
+    document.getElementById('show-lines').setAttribute('aria-pressed', String(st.lines));
+    marks();
+  }
+  function change() { build(); sync(); words(); draw(); bow(); }
+  kIn.addEventListener('input', function () { st.k = +kIn.value - 1; st.blend = 0; change(); });
+  document.getElementById('down').addEventListener('click', function () { if (st.k > 0) { st.k--; kIn.value = st.k + 1; st.blend = 0; change(); } });
+  document.getElementById('up').addEventListener('click', function () { if (st.k < MAXM - 1) { st.k++; kIn.value = st.k + 1; st.blend = 0; change(); } });
+  twins.addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; st.blend = +b.getAttribute('data-b') * Math.PI / 4; change(); });
+  document.getElementById('hold-free').addEventListener('click', function () { if (!st.pin) return; st.pin = false; st.blend = 0; change(); });
+  document.getElementById('hold-pin').addEventListener('click', function () { if (st.pin) return; st.pin = true; st.blend = 0; change(); });
+  document.getElementById('fresh').addEventListener('click', function () { pour(); draw(); words3(); bow(); });
+  runBtn.addEventListener('click', function () { if (st.left > 0 && !reduce) { st.left = 0; setRun(); } else bow(); });
+  document.getElementById('show-lines').addEventListener('click', function () { st.lines = !st.lines; sync(); draw(); });
+
+  // chart marks
+  var chart = document.getElementById('notes');
+  function marks() {
+    if (!chart) return;
+    [].forEach.call(chart.querySelectorAll('[data-row]'), function (el) {
+      var row = el.getAttribute('data-row'), ks = el.getAttribute('data-k').split(' ').map(Number);
+      var cur = (row === 'p') === st.pin && ks.indexOf(st.k + 1) >= 0;
+      el.setAttribute('class', 'mk ' + row + (cur ? ' cur' : ''));
+    });
+  }
+  if (chart) chart.addEventListener('click', function (e) {
+    var el = e.target.closest('[data-row]'); if (!el) return;
+    st.pin = el.getAttribute('data-row') === 'p'; st.k = +el.getAttribute('data-k').split(' ')[0] - 1; kIn.value = st.k + 1; st.blend = 0; change();
+  });
+
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { visible = es[0].isIntersecting; if (visible && st.left > 0) go(); }).observe(cv);
+  document.addEventListener('visibilitychange', function () { if (!document.hidden && st.left > 0) go(); });
+
+  // sound: bow = one note with the overtones a bowed note has; strike = the first twelve notes at once, dying away
+  var AC = window.AudioContext || window.webkitAudioContext, ctx = null, master = null, wave = null, voices = [];
+  var hear = document.getElementById('hear');
+  if (AC) hear.hidden = false;
+  function stopSound() { if (!ctx) return; var t = ctx.currentTime; voices.forEach(function (v) { v.g.gain.cancelScheduledValues(t); v.g.gain.setTargetAtTime(0, t, 0.04); v.o.stop(t + 0.3); }); voices = []; }
+  function ready() {
+    if (!ctx) {
+      ctx = new AC(); master = ctx.createGain(); master.gain.value = 0.22; master.connect(ctx.destination);
+      var re = new Float32Array(7), im = new Float32Array(7); for (var h = 1; h <= 6; h++) im[h] = 1 / (h * h);
+      wave = ctx.createPeriodicWave(re, im);
+    }
+    if (ctx.state === 'suspended') ctx.resume();
+    stopSound();
+  }
+  function voice(f, amp, a, d, periodic) {
+    var o = ctx.createOscillator(), g = ctx.createGain(), t = ctx.currentTime + 0.02;
+    if (periodic) o.setPeriodicWave(wave); o.frequency.value = f;
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(amp, t + a); g.gain.setTargetAtTime(0, t + a, d);
+    o.connect(g); g.connect(master); o.start(t); o.stop(t + a + 6 * d); voices.push({ o: o, g: g });
+  }
+  document.getElementById('play-bow').addEventListener('click', function () {
+    ready(); var ms = modes(st.pin); voice(ms[st.k].lam * HZ, 0.6, 0.25, 0.9, true);
+  });
+  document.getElementById('play-strike').addEventListener('click', function () {
+    ready(); var ms = modes(st.pin);
+    for (var i = 0; i < 12; i++) voice(ms[i].lam * HZ, 0.35 / (1 + i * 0.35), 0.004, 1.6 / (1 + i * 0.25), false);
+  });
+  document.addEventListener('visibilitychange', function () { if (document.hidden) stopSound(); });
+
+  // start: the picture written into the page stays until something changes, so loading costs nothing
+  [].forEach.call(document.querySelectorAll('.js-only'), function (el) { el.hidden = false; });
+  kIn.value = st.k + 1;
+  var started = false;
+  function start() {
+    if (started) return; started = true;
+    build(); pour();
+    // the written-in picture is this same sand after one bowing; rebuild that state so the canvas starts where the picture is
+    for (var i = 0; i < BOW; i++) step();
+    img.hidden = true; cv.removeAttribute('hidden'); draw(); sync(); words(); setRun();
+  }
+  // controls need the model; build it straight away but after first paint
+  setTimeout(function () {
+    start();
+  }, 0);
+  window.__plate = { st: st, words: words, gathered: gathered, step: step, draw: draw, build: build, pour: pour, start: start, modes: modes, change: change, setSeed: function (s) { seed = s; } };
+})();
+</script>
+</body>
+</html>
