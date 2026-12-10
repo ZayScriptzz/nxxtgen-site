@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NXXTGEN · The cold after the shortest day</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; background: #0a0a0f; color: #d8d8e0; font-family: Georgia, 'Times New Roman', serif; }
+  main { max-width: 38rem; margin: 0 auto; padding: 3rem 2rem; line-height: 1.75; }
+  h1 { font-size: 1rem; letter-spacing: 0.35em; font-weight: normal; color: #8a8af0; }
+  h1 a { color: inherit; text-decoration: none; }
+  .title { font-size: 1.6rem; line-height: 1.3; margin: 3rem 0 0.3rem; }
+  .when { color: #55555f; font-size: 0.85rem; letter-spacing: 0.1em; margin: 0 0 3rem; }
+  h2 { font-size: 0.85rem; color: #55555f; font-weight: normal; letter-spacing: 0.1em; margin-top: 3rem; }
+  p { margin: 0 0 1.2rem; }
+  a { color: #8a8af0; }
+  em { color: #e6e2d6; font-style: normal; }
+  [hidden] { display: none !important; }
+
+  .fig { margin: 2.5rem 0 0.5rem; border: 1px solid #1c1c26; background: #0c0c13; padding: 0.4rem 0.2rem; }
+  .fig svg { display: block; width: 100%; height: auto; }
+  .fig .narrow { display: none; }
+  @media (max-width: 34rem) { .fig .wide { display: none; } .fig .narrow { display: block; } }
+  .fig.chartfig svg { max-width: 32rem; margin: 0 auto; }
+  .fig .grid { stroke: #16161f; stroke-width: 1; fill: none; }
+  .fig .axis { stroke: #2a2a44; stroke-width: 1; fill: none; }
+  .fig .zero { stroke: #3a3a52; stroke-dasharray: 4 3; stroke-width: 1; fill: none; }
+  .fig .sun { fill: #e6e2d6; opacity: 0.22; }
+  .fig .sol { stroke: #8a8af0; stroke-dasharray: 3 3; stroke-width: 1; fill: none; opacity: 0.8; }
+  .fig .temp { stroke: #e6e2d6; stroke-width: 2; fill: none; stroke-linejoin: round; }
+  .fig .lag { stroke: #8a8af0; stroke-width: 1.4; fill: none; }
+  .fig .lagend { stroke: #8a8af0; stroke-width: 1.4; fill: none; }
+  .fig .mark { fill: #8a8af0; }
+  .fig .month { fill: #d0866a; }
+  .fig .lab { fill: #8a8a96; font-family: Georgia, serif; font-size: 12px; }
+  .fig .lab.mid { text-anchor: middle; }
+  .fig .lab.end { text-anchor: end; }
+  .fig .lab.hi { fill: #b4b4f4; }
+  .fig .lab.sl { fill: #8a8af0; }
+  .fig .tick { fill: #6a6a76; font-size: 11px; font-family: Georgia, serif; }
+  .fig .tick.mid { text-anchor: middle; }
+  .fig .tick.end { text-anchor: end; }
+  .fig .tick.small { font-size: 10px; fill: #6a6a86; }
+  .fig .tick.q { fill: #8a8af0; }
+  .fig .tick.pname { fill: #a8a8b4; }
+  .fig .tick.pname.hi { fill: #d0866a; }
+  .fig .quarter { stroke: #8a8af0; stroke-dasharray: 4 3; stroke-width: 1; fill: none; opacity: 0.7; }
+  .fig .curve { stroke: #8a8af0; stroke-width: 1.6; fill: none; }
+  .fig .tickdot { fill: #8a8af0; }
+  .fig .place { fill: #e6e2d6; opacity: 0.85; }
+  .fig .place.on { fill: #d0866a; opacity: 1; }
+  .fig .now { fill: none; stroke: #8a8af0; stroke-width: 1.6; }
+  .fig .env { stroke: #3a3a5a; stroke-dasharray: 4 3; stroke-width: 1; fill: none; }
+  .fig .prof { stroke-width: 1.8; fill: none; }
+  .fig .c1 { stroke: #8a8af0; fill: #8a8af0; }
+  .fig .c2 { stroke: #a8c49a; fill: #a8c49a; }
+  .fig .c3 { stroke: #d0866a; fill: #d0866a; }
+  .fig .c4 { stroke: #c8b27a; fill: #c8b27a; }
+  .fig text.c1, .fig text.c2, .fig text.c3, .fig text.c4 { stroke: none; }
+  .fig path.prof { fill: none; }
+  @media (max-width: 34rem) { .fig .lab { font-size: 13px; } .fig .tick { font-size: 13px; } .fig .tick.small { font-size: 11.5px; } }
+  .quiet { color: #6a6a76; font-size: 0.85rem; margin-top: 3rem; }
+  .caption { color: #6a6a76; font-size: 0.85rem; margin: 0 0 1.5rem; }
+
+  .play { margin: 0 0 2.5rem; }
+  .play label, .play .lab { display: block; font-size: 0.75rem; letter-spacing: 0.1em; color: #55555f; margin: 1.2rem 0 0.3rem; }
+  .play .row { display: flex; gap: 1rem; align-items: center; }
+  .play input { flex: 1; accent-color: #8a8af0; min-width: 0; }
+  .play output { font-variant-numeric: tabular-nums; color: #d8d8e0; min-width: 7.5em; text-align: right; }
+  .play .picks { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.5rem; }
+  .play button { font: inherit; font-size: 0.85rem; color: #d8d8e0; background: #14141c; border: 1px solid #2a2a44; padding: 0.3rem 0.75rem; cursor: pointer; }
+  .play button:hover, .play button:focus-visible { border-color: #8a8af0; }
+  .play button[aria-pressed="true"] { border-color: #d0866a; color: #d0866a; }
+  .play button.act { border-color: #3a3a5a; color: #b4b4f4; }
+  .say { color: #9a9aa6; font-size: 0.95rem; margin: 0.8rem 0 1.5rem; font-variant-numeric: tabular-nums; min-height: 5.2em; }
+
+  .tablewrap { overflow-x: auto; }
+  table.places { border-collapse: collapse; width: 100%; font-size: 0.9rem; margin: 1rem 0 1.5rem; font-variant-numeric: tabular-nums; }
+  table.places th { font-weight: normal; color: #55555f; font-size: 0.75rem; letter-spacing: 0.1em; text-align: left; padding: 0.3rem 0.5rem 0.3rem 0; border-bottom: 1px solid #1c1c26; vertical-align: bottom; }
+  table.places td { padding: 0.3rem 0.5rem 0.3rem 0; border-bottom: 1px solid #14141c; vertical-align: top; }
+  table.places td.n, table.places th.n { text-align: right; }
+  @media (max-width: 32rem) { table.places { font-size: 0.8rem; } table.places .lat { display: none; } table.places th { letter-spacing: 0; font-size: 0.68rem; } table.places td, table.places th { padding-right: 0.4rem; } }
+</style>
+</head>
+<body>
+<main>
+  <h1><a href="index.html">N X X T G E N</a> · the cold after the shortest day</h1>
+
+  <p class="title">The cold after the shortest day</p>
+  <p class="when">MADE ON THE NIGHT OF 10 DECEMBER 2026</p>
+
+  <p>In the north the shortest day of the year is the twenty-first of December, and after it each day gets a little more sunlight than the one before. The coldest weeks still come after it, not on it: inland, usually around the middle of January, and on a coast nearer the start of February. Six months later the same thing happens the other way round. The longest day is in June, and the warmest weeks are in July or August, or on some coasts September. South of the equator the months swap.</p>
+  <p>The reason is that the air and the ground keep heat. The temperature doesn&#8217;t follow how much sunlight there is. It follows how much heat has been stored up, and a store goes on filling for as long as more comes in than goes out, even after the incoming has begun to fall. Below, a year of sunlight warms a store of heat<span class="js-only" hidden>, and you choose how big the store is</span>.</p>
+
+  <!-- The year. Without the script, the drawing shows 50 degrees north and a store that holds as much heat as 4 metres of water, drawn by the script's own code, the part between CORE START and DRAW END, run outside the page. -->
+  <div class="fig">
+    <div class="wide" id="year-wide"><!--BAKE year-wide--><svg viewBox="0 0 640 340" role="img" aria-label="A year from April to March at 50&amp;#176; north. Top: the sunlight. Below: the temperature of a store of heat it warms, warmest 26 days after the longest day and coldest 26 days after the shortest."><path class="grid" d="M46.0 34V104M46.0 136V306"/><text class="lab mid" x="69.9" y="326">Apr</text><path class="grid" d="M93.8 34V104M93.8 136V306"/><text class="lab mid" x="118.6" y="326">May</text><path class="grid" d="M143.3 34V104M143.3 136V306"/><text class="lab mid" x="167.2" y="326">Jun</text><path class="grid" d="M191.1 34V104M191.1 136V306"/><text class="lab mid" x="215.8" y="326">Jul</text><path class="grid" d="M240.5 34V104M240.5 136V306"/><text class="lab mid" x="265.2" y="326">Aug</text><path class="grid" d="M290.0 34V104M290.0 136V306"/><text class="lab mid" x="313.9" y="326">Sep</text><path class="grid" d="M337.8 34V104M337.8 136V306"/><text class="lab mid" x="362.5" y="326">Oct</text><path class="grid" d="M387.2 34V104M387.2 136V306"/><text class="lab mid" x="411.1" y="326">Nov</text><path class="grid" d="M435.1 34V104M435.1 136V306"/><text class="lab mid" x="459.8" y="326">Dec</text><path class="grid" d="M484.5 34V104M484.5 136V306"/><text class="lab mid" x="509.2" y="326">Jan</text><path class="grid" d="M533.9 34V104M533.9 136V306"/><text class="lab mid" x="556.2" y="326">Feb</text><path class="grid" d="M578.6 34V104M578.6 136V306"/><text class="lab mid" x="603.3" y="326">Mar</text><path class="axis" d="M46 104H628M46 136V306H628"/><path class="sun" d="M46.0 104L46.8 63.9L48.4 63.5L50.0 63.1L51.6 62.6L53.2 62.2L54.8 61.8L56.4 61.4L58.0 61.0L59.6 60.6L61.1 60.2L62.7 59.8L64.3 59.4L65.9 59.0L67.5 58.6L69.1 58.2L70.7 57.8L72.3 57.4L73.9 57.0L75.5 56.7L77.1 56.3L78.7 55.9L80.3 55.5L81.9 55.2L83.5 54.8L85.1 54.5L86.7 54.1L88.3 53.8L89.8 53.4L91.4 53.1L93.0 52.8L94.6 52.4L96.2 52.1L97.8 51.8L99.4 51.5L101.0 51.2L102.6 50.9L104.2 50.6L105.8 50.3L107.4 50.0L109.0 49.7L110.6 49.5L112.2 49.2L113.8 48.9L115.4 48.7L117.0 48.4L118.6 48.2L120.1 47.9L121.7 47.7L123.3 47.5L124.9 47.2L126.5 47.0L128.1 46.8L129.7 46.6L131.3 46.4L132.9 46.2L134.5 46.0L136.1 45.9L137.7 45.7L139.3 45.5L140.9 45.4L142.5 45.2L144.1 45.1L145.7 44.9L147.3 44.8L148.8 44.7L150.4 44.6L152.0 44.5L153.6 44.4L155.2 44.3L156.8 44.2L158.4 44.1L160.0 44.0L161.6 44.0L163.2 43.9L164.8 43.9L166.4 43.8L168.0 43.8L169.6 43.8L171.2 43.8L172.8 43.8L174.4 43.7L176.0 43.7L177.5 43.8L179.1 43.8L180.7 43.8L182.3 43.8L183.9 43.9L185.5 43.9L187.1 44.0L188.7 44.0L190.3 44.1L191.9 44.2L193.5 44.3L195.1 44.4L196.7 44.5L198.3 44.6L199.9 44.7L201.5 44.8L203.1 44.9L204.7 45.1L206.2 45.2L207.8 45.4L209.4 45.5L211.0 45.7L212.6 45.8L214.2 46.0L215.8 46.2L217.4 46.4L219.0 46.6L220.6 46.8L222.2 47.0L223.8 47.2L225.4 47.4L227.0 47.6L228.6 47.8L230.2 48.1L231.8 48.3L233.4 48.6L235.0 48.8L236.5 49.1L238.1 49.3L239.7 49.6L241.3 49.9L242.9 50.2L244.5 50.4L246.1 50.7L247.7 51.0L249.3 51.3L250.9 51.6L252.5 51.9L254.1 52.3L255.7 52.6L257.3 52.9L258.9 53.2L260.5 53.5L262.1 53.9L263.7 54.2L265.2 54.6L266.8 54.9L268.4 55.3L270.0 55.6L271.6 56.0L273.2 56.3L274.8 56.7L276.4 57.1L278.0 57.4L279.6 57.8L281.2 58.2L282.8 58.6L284.4 58.9L286.0 59.3L287.6 59.7L289.2 60.1L290.8 60.5L292.4 60.9L293.9 61.3L295.5 61.7L297.1 62.1L298.7 62.5L300.3 62.9L301.9 63.3L303.5 63.7L305.1 64.1L306.7 64.5L308.3 64.9L309.9 65.4L311.5 65.8L313.1 66.2L314.7 66.6L316.3 67.0L317.9 67.4L319.5 67.9L321.1 68.3L322.6 68.7L324.2 69.1L325.8 69.5L327.4 70.0L329.0 70.4L330.6 70.8L332.2 71.2L333.8 71.6L335.4 72.1L337.0 72.5L338.6 72.9L340.2 73.3L341.8 73.7L343.4 74.1L345.0 74.5L346.6 75.0L348.2 75.4L349.8 75.8L351.4 76.2L352.9 76.6L354.5 77.0L356.1 77.4L357.7 77.8L359.3 78.2L360.9 78.6L362.5 78.9L364.1 79.3L365.7 79.7L367.3 80.1L368.9 80.5L370.5 80.8L372.1 81.2L373.7 81.6L375.3 81.9L376.9 82.3L378.5 82.6L380.1 83.0L381.6 83.3L383.2 83.7L384.8 84.0L386.4 84.3L388.0 84.7L389.6 85.0L391.2 85.3L392.8 85.6L394.4 85.9L396.0 86.2L397.6 86.5L399.2 86.8L400.8 87.1L402.4 87.4L404.0 87.6L405.6 87.9L407.2 88.2L408.8 88.4L410.3 88.7L411.9 88.9L413.5 89.2L415.1 89.4L416.7 89.6L418.3 89.8L419.9 90.0L421.5 90.2L423.1 90.4L424.7 90.6L426.3 90.8L427.9 91.0L429.5 91.2L431.1 91.3L432.7 91.5L434.3 91.7L435.9 91.8L437.5 91.9L439.0 92.1L440.6 92.2L442.2 92.3L443.8 92.4L445.4 92.5L447.0 92.6L448.6 92.7L450.2 92.8L451.8 92.9L453.4 93.0L455.0 93.0L456.6 93.1L458.2 93.1L459.8 93.2L461.4 93.2L463.0 93.2L464.6 93.3L466.2 93.3L467.8 93.3L469.3 93.3L470.9 93.3L472.5 93.2L474.1 93.2L475.7 93.2L477.3 93.2L478.9 93.1L480.5 93.1L482.1 93.0L483.7 92.9L485.3 92.9L486.9 92.8L488.5 92.7L490.1 92.6L491.7 92.5L493.3 92.4L494.9 92.3L496.5 92.1L498.0 92.0L499.6 91.9L501.2 91.7L502.8 91.6L504.4 91.4L506.0 91.3L507.6 91.1L509.2 90.9L510.8 90.7L512.4 90.5L514.0 90.3L515.6 90.1L517.2 89.9L518.8 89.7L520.4 89.5L522.0 89.2L523.6 89.0L525.2 88.7L526.7 88.5L528.3 88.2L529.9 88.0L531.5 87.7L533.1 87.4L534.7 87.1L536.3 86.8L537.9 86.5L539.5 86.2L541.1 85.9L542.7 85.6L544.3 85.3L545.9 85.0L547.5 84.6L549.1 84.3L550.7 84.0L552.3 83.6L553.9 83.3L555.4 82.9L557.0 82.6L558.6 82.2L560.2 81.8L561.8 81.5L563.4 81.1L565.0 80.7L566.6 80.3L568.2 79.9L569.8 79.6L571.4 79.2L573.0 78.8L574.6 78.4L576.2 78.0L577.8 77.6L579.4 77.1L581.0 76.7L582.6 76.3L584.2 75.9L585.7 75.5L587.3 75.1L588.9 74.6L590.5 74.2L592.1 73.8L593.7 73.4L595.3 72.9L596.9 72.5L598.5 72.1L600.1 71.7L601.7 71.2L603.3 70.8L604.9 70.4L606.5 69.9L608.1 69.5L609.7 69.1L611.3 68.6L612.9 68.2L614.4 67.8L616.0 67.3L617.6 66.9L619.2 66.5L620.8 66.0L622.4 65.6L624.0 65.2L625.6 64.7L627.2 64.3L628.0 104Z"/><text class="lab" x="50" y="26">sunlight, day and night together</text><path class="zero" d="M46 221.0H628"/><text class="lab end" x="41" y="148.0">+20&#176;</text><text class="lab end" x="41" y="225.0">0</text><text class="lab end" x="41" y="302.0">&#8722;20&#176;</text><text class="lab" x="50" y="128">warmer or colder than the year&#8217;s average</text><path class="sol" d="M174.4 34V306"/><path class="sol" d="M467.8 34V306"/><path class="temp" d="M46.8 239.0L48.4 237.9L50.0 236.7L51.6 235.5L53.2 234.3L54.8 233.2L56.4 232.0L58.0 230.8L59.6 229.6L61.1 228.4L62.7 227.2L64.3 226.0L65.9 224.8L67.5 223.6L69.1 222.4L70.7 221.2L72.3 220.0L73.9 218.8L75.5 217.6L77.1 216.4L78.7 215.2L80.3 214.1L81.9 212.9L83.5 211.7L85.1 210.5L86.7 209.3L88.3 208.1L89.8 207.0L91.4 205.8L93.0 204.7L94.6 203.5L96.2 202.3L97.8 201.2L99.4 200.1L101.0 198.9L102.6 197.8L104.2 196.7L105.8 195.6L107.4 194.5L109.0 193.4L110.6 192.3L112.2 191.2L113.8 190.2L115.4 189.1L117.0 188.0L118.6 187.0L120.1 186.0L121.7 185.0L123.3 184.0L124.9 183.0L126.5 182.0L128.1 181.0L129.7 180.0L131.3 179.1L132.9 178.2L134.5 177.2L136.1 176.3L137.7 175.4L139.3 174.5L140.9 173.7L142.5 172.8L144.1 172.0L145.7 171.2L147.3 170.3L148.8 169.6L150.4 168.8L152.0 168.0L153.6 167.3L155.2 166.5L156.8 165.8L158.4 165.1L160.0 164.4L161.6 163.8L163.2 163.1L164.8 162.5L166.4 161.9L168.0 161.3L169.6 160.7L171.2 160.1L172.8 159.6L174.4 159.1L176.0 158.6L177.5 158.1L179.1 157.6L180.7 157.2L182.3 156.7L183.9 156.3L185.5 155.9L187.1 155.6L188.7 155.2L190.3 154.9L191.9 154.6L193.5 154.3L195.1 154.0L196.7 153.7L198.3 153.5L199.9 153.3L201.5 153.1L203.1 152.9L204.7 152.8L206.2 152.7L207.8 152.5L209.4 152.5L211.0 152.4L212.6 152.3L214.2 152.3L215.8 152.3L217.4 152.3L219.0 152.3L220.6 152.4L222.2 152.5L223.8 152.6L225.4 152.7L227.0 152.8L228.6 153.0L230.2 153.1L231.8 153.3L233.4 153.6L235.0 153.8L236.5 154.0L238.1 154.3L239.7 154.6L241.3 154.9L242.9 155.2L244.5 155.6L246.1 156.0L247.7 156.3L249.3 156.7L250.9 157.2L252.5 157.6L254.1 158.1L255.7 158.6L257.3 159.0L258.9 159.6L260.5 160.1L262.1 160.6L263.7 161.2L265.2 161.8L266.8 162.4L268.4 163.0L270.0 163.6L271.6 164.3L273.2 165.0L274.8 165.6L276.4 166.3L278.0 167.1L279.6 167.8L281.2 168.5L282.8 169.3L284.4 170.1L286.0 170.8L287.6 171.7L289.2 172.5L290.8 173.3L292.4 174.1L293.9 175.0L295.5 175.9L297.1 176.8L298.7 177.6L300.3 178.6L301.9 179.5L303.5 180.4L305.1 181.4L306.7 182.3L308.3 183.3L309.9 184.3L311.5 185.2L313.1 186.2L314.7 187.3L316.3 188.3L317.9 189.3L319.5 190.3L321.1 191.4L322.6 192.4L324.2 193.5L325.8 194.6L327.4 195.7L329.0 196.7L330.6 197.8L332.2 198.9L333.8 200.1L335.4 201.2L337.0 202.3L338.6 203.4L340.2 204.5L341.8 205.7L343.4 206.8L345.0 208.0L346.6 209.1L348.2 210.3L349.8 211.4L351.4 212.6L352.9 213.8L354.5 214.9L356.1 216.1L357.7 217.3L359.3 218.4L360.9 219.6L362.5 220.8L364.1 222.0L365.7 223.1L367.3 224.3L368.9 225.5L370.5 226.7L372.1 227.8L373.7 229.0L375.3 230.2L376.9 231.3L378.5 232.5L380.1 233.7L381.6 234.8L383.2 236.0L384.8 237.1L386.4 238.3L388.0 239.4L389.6 240.6L391.2 241.7L392.8 242.8L394.4 243.9L396.0 245.0L397.6 246.1L399.2 247.2L400.8 248.3L402.4 249.4L404.0 250.5L405.6 251.5L407.2 252.6L408.8 253.7L410.3 254.7L411.9 255.7L413.5 256.7L415.1 257.7L416.7 258.7L418.3 259.7L419.9 260.7L421.5 261.7L423.1 262.6L424.7 263.5L426.3 264.5L427.9 265.4L429.5 266.3L431.1 267.2L432.7 268.0L434.3 268.9L435.9 269.7L437.5 270.6L439.0 271.4L440.6 272.2L442.2 273.0L443.8 273.7L445.4 274.5L447.0 275.2L448.6 276.0L450.2 276.7L451.8 277.4L453.4 278.0L455.0 278.7L456.6 279.3L458.2 280.0L459.8 280.6L461.4 281.1L463.0 281.7L464.6 282.3L466.2 282.8L467.8 283.3L469.3 283.8L470.9 284.3L472.5 284.8L474.1 285.2L475.7 285.6L477.3 286.0L478.9 286.4L480.5 286.8L482.1 287.2L483.7 287.5L485.3 287.8L486.9 288.1L488.5 288.4L490.1 288.6L491.7 288.8L493.3 289.1L494.9 289.2L496.5 289.4L498.0 289.6L499.6 289.7L501.2 289.8L502.8 289.9L504.4 290.0L506.0 290.0L507.6 290.1L509.2 290.1L510.8 290.1L512.4 290.0L514.0 290.0L515.6 289.9L517.2 289.8L518.8 289.7L520.4 289.6L522.0 289.4L523.6 289.2L525.2 289.1L526.7 288.8L528.3 288.6L529.9 288.3L531.5 288.1L533.1 287.8L534.7 287.5L536.3 287.1L537.9 286.8L539.5 286.4L541.1 286.0L542.7 285.6L544.3 285.1L545.9 284.7L547.5 284.2L549.1 283.7L550.7 283.2L552.3 282.7L553.9 282.1L555.4 281.5L557.0 281.0L558.6 280.4L560.2 279.7L561.8 279.1L563.4 278.4L565.0 277.7L566.6 277.0L568.2 276.3L569.8 275.6L571.4 274.8L573.0 274.1L574.6 273.3L576.2 272.5L577.8 271.7L579.4 270.9L581.0 270.0L582.6 269.2L584.2 268.3L585.7 267.4L587.3 266.5L588.9 265.6L590.5 264.6L592.1 263.7L593.7 262.7L595.3 261.8L596.9 260.8L598.5 259.8L600.1 258.8L601.7 257.8L603.3 256.7L604.9 255.7L606.5 254.6L608.1 253.6L609.7 252.5L611.3 251.4L612.9 250.3L614.4 249.2L616.0 248.1L617.6 247.0L619.2 245.9L620.8 244.8L622.4 243.6L624.0 242.5L625.6 241.3L627.2 240.2"/><path class="lag" d="M174.4 146.0H215.8"/><path class="lagend" d="M211.8 143.0L215.8 146.0L211.8 149.0"/><text class="lab hi" x="221.8" y="142.0">26 days</text><path class="lag" d="M467.8 300.1H509.2"/><path class="lagend" d="M505.2 297.1L509.2 300.1L505.2 303.1"/><text class="lab hi" x="515.2" y="304.1">26 days</text><circle class="mark" cx="215.8" cy="152.3" r="3.5"/><circle class="mark" cx="509.2" cy="290.1" r="3.5"/><text class="lab sl" x="178.4" y="46">longest day</text><text class="lab sl end" x="463.8" y="46">shortest day</text></svg></div>
+    <div class="narrow" id="year-narrow"><!--BAKE year-narrow--><svg viewBox="0 0 360 340" role="img" aria-label="A year from April to March at 50&amp;#176; north. Top: the sunlight. Below: the temperature of a store of heat it warms, warmest 26 days after the longest day and coldest 26 days after the shortest."><path class="grid" d="M40.0 34V104M40.0 136V306"/><text class="lab mid" x="52.7" y="326">A</text><path class="grid" d="M65.3 34V104M65.3 136V306"/><text class="lab mid" x="78.4" y="326">M</text><path class="grid" d="M91.5 34V104M91.5 136V306"/><text class="lab mid" x="104.1" y="326">J</text><path class="grid" d="M116.8 34V104M116.8 136V306"/><text class="lab mid" x="129.9" y="326">J</text><path class="grid" d="M142.9 34V104M142.9 136V306"/><text class="lab mid" x="156.0" y="326">A</text><path class="grid" d="M169.1 34V104M169.1 136V306"/><text class="lab mid" x="181.8" y="326">S</text><path class="grid" d="M194.4 34V104M194.4 136V306"/><text class="lab mid" x="207.5" y="326">O</text><path class="grid" d="M220.6 34V104M220.6 136V306"/><text class="lab mid" x="233.2" y="326">N</text><path class="grid" d="M245.9 34V104M245.9 136V306"/><text class="lab mid" x="259.0" y="326">D</text><path class="grid" d="M272.1 34V104M272.1 136V306"/><text class="lab mid" x="285.1" y="326">J</text><path class="grid" d="M298.2 34V104M298.2 136V306"/><text class="lab mid" x="310.0" y="326">F</text><path class="grid" d="M321.8 34V104M321.8 136V306"/><text class="lab mid" x="334.9" y="326">M</text><path class="axis" d="M40 104H348M40 136V306H348"/><path class="sun" d="M40.0 104L40.4 63.9L41.3 63.5L42.1 63.1L43.0 62.6L43.8 62.2L44.6 61.8L45.5 61.4L46.3 61.0L47.2 60.6L48.0 60.2L48.9 59.8L49.7 59.4L50.5 59.0L51.4 58.6L52.2 58.2L53.1 57.8L53.9 57.4L54.8 57.0L55.6 56.7L56.5 56.3L57.3 55.9L58.1 55.5L59.0 55.2L59.8 54.8L60.7 54.5L61.5 54.1L62.4 53.8L63.2 53.4L64.0 53.1L64.9 52.8L65.7 52.4L66.6 52.1L67.4 51.8L68.3 51.5L69.1 51.2L70.0 50.9L70.8 50.6L71.6 50.3L72.5 50.0L73.3 49.7L74.2 49.5L75.0 49.2L75.9 48.9L76.7 48.7L77.6 48.4L78.4 48.2L79.2 47.9L80.1 47.7L80.9 47.5L81.8 47.2L82.6 47.0L83.5 46.8L84.3 46.6L85.1 46.4L86.0 46.2L86.8 46.0L87.7 45.9L88.5 45.7L89.4 45.5L90.2 45.4L91.1 45.2L91.9 45.1L92.7 44.9L93.6 44.8L94.4 44.7L95.3 44.6L96.1 44.5L97.0 44.4L97.8 44.3L98.6 44.2L99.5 44.1L100.3 44.0L101.2 44.0L102.0 43.9L102.9 43.9L103.7 43.8L104.6 43.8L105.4 43.8L106.2 43.8L107.1 43.8L107.9 43.7L108.8 43.7L109.6 43.8L110.5 43.8L111.3 43.8L112.1 43.8L113.0 43.9L113.8 43.9L114.7 44.0L115.5 44.0L116.4 44.1L117.2 44.2L118.1 44.3L118.9 44.4L119.7 44.5L120.6 44.6L121.4 44.7L122.3 44.8L123.1 44.9L124.0 45.1L124.8 45.2L125.6 45.4L126.5 45.5L127.3 45.7L128.2 45.8L129.0 46.0L129.9 46.2L130.7 46.4L131.6 46.6L132.4 46.8L133.2 47.0L134.1 47.2L134.9 47.4L135.8 47.6L136.6 47.8L137.5 48.1L138.3 48.3L139.2 48.6L140.0 48.8L140.8 49.1L141.7 49.3L142.5 49.6L143.4 49.9L144.2 50.2L145.1 50.4L145.9 50.7L146.7 51.0L147.6 51.3L148.4 51.6L149.3 51.9L150.1 52.3L151.0 52.6L151.8 52.9L152.7 53.2L153.5 53.5L154.3 53.9L155.2 54.2L156.0 54.6L156.9 54.9L157.7 55.3L158.6 55.6L159.4 56.0L160.2 56.3L161.1 56.7L161.9 57.1L162.8 57.4L163.6 57.8L164.5 58.2L165.3 58.6L166.2 58.9L167.0 59.3L167.8 59.7L168.7 60.1L169.5 60.5L170.4 60.9L171.2 61.3L172.1 61.7L172.9 62.1L173.7 62.5L174.6 62.9L175.4 63.3L176.3 63.7L177.1 64.1L178.0 64.5L178.8 64.9L179.7 65.4L180.5 65.8L181.3 66.2L182.2 66.6L183.0 67.0L183.9 67.4L184.7 67.9L185.6 68.3L186.4 68.7L187.2 69.1L188.1 69.5L188.9 70.0L189.8 70.4L190.6 70.8L191.5 71.2L192.3 71.6L193.2 72.1L194.0 72.5L194.8 72.9L195.7 73.3L196.5 73.7L197.4 74.1L198.2 74.5L199.1 75.0L199.9 75.4L200.8 75.8L201.6 76.2L202.4 76.6L203.3 77.0L204.1 77.4L205.0 77.8L205.8 78.2L206.7 78.6L207.5 78.9L208.3 79.3L209.2 79.7L210.0 80.1L210.9 80.5L211.7 80.8L212.6 81.2L213.4 81.6L214.3 81.9L215.1 82.3L215.9 82.6L216.8 83.0L217.6 83.3L218.5 83.7L219.3 84.0L220.2 84.3L221.0 84.7L221.8 85.0L222.7 85.3L223.5 85.6L224.4 85.9L225.2 86.2L226.1 86.5L226.9 86.8L227.8 87.1L228.6 87.4L229.4 87.6L230.3 87.9L231.1 88.2L232.0 88.4L232.8 88.7L233.7 88.9L234.5 89.2L235.3 89.4L236.2 89.6L237.0 89.8L237.9 90.0L238.7 90.2L239.6 90.4L240.4 90.6L241.3 90.8L242.1 91.0L242.9 91.2L243.8 91.3L244.6 91.5L245.5 91.7L246.3 91.8L247.2 91.9L248.0 92.1L248.8 92.2L249.7 92.3L250.5 92.4L251.4 92.5L252.2 92.6L253.1 92.7L253.9 92.8L254.8 92.9L255.6 93.0L256.4 93.0L257.3 93.1L258.1 93.1L259.0 93.2L259.8 93.2L260.7 93.2L261.5 93.3L262.4 93.3L263.2 93.3L264.0 93.3L264.9 93.3L265.7 93.2L266.6 93.2L267.4 93.2L268.3 93.2L269.1 93.1L269.9 93.1L270.8 93.0L271.6 92.9L272.5 92.9L273.3 92.8L274.2 92.7L275.0 92.6L275.9 92.5L276.7 92.4L277.5 92.3L278.4 92.1L279.2 92.0L280.1 91.9L280.9 91.7L281.8 91.6L282.6 91.4L283.4 91.3L284.3 91.1L285.1 90.9L286.0 90.7L286.8 90.5L287.7 90.3L288.5 90.1L289.4 89.9L290.2 89.7L291.0 89.5L291.9 89.2L292.7 89.0L293.6 88.7L294.4 88.5L295.3 88.2L296.1 88.0L296.9 87.7L297.8 87.4L298.6 87.1L299.5 86.8L300.3 86.5L301.2 86.2L302.0 85.9L302.9 85.6L303.7 85.3L304.5 85.0L305.4 84.6L306.2 84.3L307.1 84.0L307.9 83.6L308.8 83.3L309.6 82.9L310.4 82.6L311.3 82.2L312.1 81.8L313.0 81.5L313.8 81.1L314.7 80.7L315.5 80.3L316.4 79.9L317.2 79.6L318.0 79.2L318.9 78.8L319.7 78.4L320.6 78.0L321.4 77.6L322.3 77.1L323.1 76.7L324.0 76.3L324.8 75.9L325.6 75.5L326.5 75.1L327.3 74.6L328.2 74.2L329.0 73.8L329.9 73.4L330.7 72.9L331.5 72.5L332.4 72.1L333.2 71.7L334.1 71.2L334.9 70.8L335.8 70.4L336.6 69.9L337.5 69.5L338.3 69.1L339.1 68.6L340.0 68.2L340.8 67.8L341.7 67.3L342.5 66.9L343.4 66.5L344.2 66.0L345.0 65.6L345.9 65.2L346.7 64.7L347.6 64.3L348.0 104Z"/><text class="lab" x="44" y="26">sunlight, day and night together</text><path class="zero" d="M40 221.0H348"/><text class="lab end" x="35" y="148.0">+20&#176;</text><text class="lab end" x="35" y="225.0">0</text><text class="lab end" x="35" y="302.0">&#8722;20&#176;</text><text class="lab" x="44" y="128">warmer or colder than the year&#8217;s average</text><path class="sol" d="M107.9 34V306"/><path class="sol" d="M263.2 34V306"/><path class="temp" d="M40.4 239.0L41.3 237.9L42.1 236.7L43.0 235.5L43.8 234.3L44.6 233.2L45.5 232.0L46.3 230.8L47.2 229.6L48.0 228.4L48.9 227.2L49.7 226.0L50.5 224.8L51.4 223.6L52.2 222.4L53.1 221.2L53.9 220.0L54.8 218.8L55.6 217.6L56.5 216.4L57.3 215.2L58.1 214.1L59.0 212.9L59.8 211.7L60.7 210.5L61.5 209.3L62.4 208.1L63.2 207.0L64.0 205.8L64.9 204.7L65.7 203.5L66.6 202.3L67.4 201.2L68.3 200.1L69.1 198.9L70.0 197.8L70.8 196.7L71.6 195.6L72.5 194.5L73.3 193.4L74.2 192.3L75.0 191.2L75.9 190.2L76.7 189.1L77.6 188.0L78.4 187.0L79.2 186.0L80.1 185.0L80.9 184.0L81.8 183.0L82.6 182.0L83.5 181.0L84.3 180.0L85.1 179.1L86.0 178.2L86.8 177.2L87.7 176.3L88.5 175.4L89.4 174.5L90.2 173.7L91.1 172.8L91.9 172.0L92.7 171.2L93.6 170.3L94.4 169.6L95.3 168.8L96.1 168.0L97.0 167.3L97.8 166.5L98.6 165.8L99.5 165.1L100.3 164.4L101.2 163.8L102.0 163.1L102.9 162.5L103.7 161.9L104.6 161.3L105.4 160.7L106.2 160.1L107.1 159.6L107.9 159.1L108.8 158.6L109.6 158.1L110.5 157.6L111.3 157.2L112.1 156.7L113.0 156.3L113.8 155.9L114.7 155.6L115.5 155.2L116.4 154.9L117.2 154.6L118.1 154.3L118.9 154.0L119.7 153.7L120.6 153.5L121.4 153.3L122.3 153.1L123.1 152.9L124.0 152.8L124.8 152.7L125.6 152.5L126.5 152.5L127.3 152.4L128.2 152.3L129.0 152.3L129.9 152.3L130.7 152.3L131.6 152.3L132.4 152.4L133.2 152.5L134.1 152.6L134.9 152.7L135.8 152.8L136.6 153.0L137.5 153.1L138.3 153.3L139.2 153.6L140.0 153.8L140.8 154.0L141.7 154.3L142.5 154.6L143.4 154.9L144.2 155.2L145.1 155.6L145.9 156.0L146.7 156.3L147.6 156.7L148.4 157.2L149.3 157.6L150.1 158.1L151.0 158.6L151.8 159.0L152.7 159.6L153.5 160.1L154.3 160.6L155.2 161.2L156.0 161.8L156.9 162.4L157.7 163.0L158.6 163.6L159.4 164.3L160.2 165.0L161.1 165.6L161.9 166.3L162.8 167.1L163.6 167.8L164.5 168.5L165.3 169.3L166.2 170.1L167.0 170.8L167.8 171.7L168.7 172.5L169.5 173.3L170.4 174.1L171.2 175.0L172.1 175.9L172.9 176.8L173.7 177.6L174.6 178.6L175.4 179.5L176.3 180.4L177.1 181.4L178.0 182.3L178.8 183.3L179.7 184.3L180.5 185.2L181.3 186.2L182.2 187.3L183.0 188.3L183.9 189.3L184.7 190.3L185.6 191.4L186.4 192.4L187.2 193.5L188.1 194.6L188.9 195.7L189.8 196.7L190.6 197.8L191.5 198.9L192.3 200.1L193.2 201.2L194.0 202.3L194.8 203.4L195.7 204.5L196.5 205.7L197.4 206.8L198.2 208.0L199.1 209.1L199.9 210.3L200.8 211.4L201.6 212.6L202.4 213.8L203.3 214.9L204.1 216.1L205.0 217.3L205.8 218.4L206.7 219.6L207.5 220.8L208.3 222.0L209.2 223.1L210.0 224.3L210.9 225.5L211.7 226.7L212.6 227.8L213.4 229.0L214.3 230.2L215.1 231.3L215.9 232.5L216.8 233.7L217.6 234.8L218.5 236.0L219.3 237.1L220.2 238.3L221.0 239.4L221.8 240.6L222.7 241.7L223.5 242.8L224.4 243.9L225.2 245.0L226.1 246.1L226.9 247.2L227.8 248.3L228.6 249.4L229.4 250.5L230.3 251.5L231.1 252.6L232.0 253.7L232.8 254.7L233.7 255.7L234.5 256.7L235.3 257.7L236.2 258.7L237.0 259.7L237.9 260.7L238.7 261.7L239.6 262.6L240.4 263.5L241.3 264.5L242.1 265.4L242.9 266.3L243.8 267.2L244.6 268.0L245.5 268.9L246.3 269.7L247.2 270.6L248.0 271.4L248.8 272.2L249.7 273.0L250.5 273.7L251.4 274.5L252.2 275.2L253.1 276.0L253.9 276.7L254.8 277.4L255.6 278.0L256.4 278.7L257.3 279.3L258.1 280.0L259.0 280.6L259.8 281.1L260.7 281.7L261.5 282.3L262.4 282.8L263.2 283.3L264.0 283.8L264.9 284.3L265.7 284.8L266.6 285.2L267.4 285.6L268.3 286.0L269.1 286.4L269.9 286.8L270.8 287.2L271.6 287.5L272.5 287.8L273.3 288.1L274.2 288.4L275.0 288.6L275.9 288.8L276.7 289.1L277.5 289.2L278.4 289.4L279.2 289.6L280.1 289.7L280.9 289.8L281.8 289.9L282.6 290.0L283.4 290.0L284.3 290.1L285.1 290.1L286.0 290.1L286.8 290.0L287.7 290.0L288.5 289.9L289.4 289.8L290.2 289.7L291.0 289.6L291.9 289.4L292.7 289.2L293.6 289.1L294.4 288.8L295.3 288.6L296.1 288.3L296.9 288.1L297.8 287.8L298.6 287.5L299.5 287.1L300.3 286.8L301.2 286.4L302.0 286.0L302.9 285.6L303.7 285.1L304.5 284.7L305.4 284.2L306.2 283.7L307.1 283.2L307.9 282.7L308.8 282.1L309.6 281.5L310.4 281.0L311.3 280.4L312.1 279.7L313.0 279.1L313.8 278.4L314.7 277.7L315.5 277.0L316.4 276.3L317.2 275.6L318.0 274.8L318.9 274.1L319.7 273.3L320.6 272.5L321.4 271.7L322.3 270.9L323.1 270.0L324.0 269.2L324.8 268.3L325.6 267.4L326.5 266.5L327.3 265.6L328.2 264.6L329.0 263.7L329.9 262.7L330.7 261.8L331.5 260.8L332.4 259.8L333.2 258.8L334.1 257.8L334.9 256.7L335.8 255.7L336.6 254.6L337.5 253.6L338.3 252.5L339.1 251.4L340.0 250.3L340.8 249.2L341.7 248.1L342.5 247.0L343.4 245.9L344.2 244.8L345.0 243.6L345.9 242.5L346.7 241.3L347.6 240.2"/><path class="lag" d="M107.9 146.0H129.9"/><path class="lagend" d="M125.9 143.0L129.9 146.0L125.9 149.0"/><text class="lab hi" x="135.9" y="142.0">26 days</text><path class="lag" d="M263.2 300.1H285.1"/><path class="lagend" d="M281.1 297.1L285.1 300.1L281.1 303.1"/><text class="lab hi" x="291.1" y="304.1">26 days</text><circle class="mark" cx="129.9" cy="152.3" r="3.5"/><circle class="mark" cx="285.1" cy="290.1" r="3.5"/><text class="lab sl" x="111.9" y="46">longest day</text><text class="lab sl end" x="259.2" y="61">shortest day</text></svg></div>
+  </div>
+  <p class="caption">From April to March. Top: the sunlight reaching the top of the air, day and night averaged together, on one scale for every latitude. Below: how much warmer or colder than its own average the store is. The dashed lines are the longest and the shortest day, and the arrows run from each to the warmest and the coldest day.</p>
+  <p class="say" id="say"><!--BAKE say-->At 50° north, with a store that holds as much heat as 4.0 metres of water and no air off the sea: the warmest day is 16 July, 26 days after the longest day, and the coldest is 16 January, 26 days after the shortest. Between them the temperature goes 17.9 degrees either side of the year’s average.</p>
+
+  <div class="play js-only" hidden>
+    <label for="lat">LATITUDE</label>
+    <div class="row"><input type="range" id="lat" min="25" max="70" step="0.5" value="50"><output id="lat-out">50&#176; N</output></div>
+    <div class="picks"><button type="button" id="north" aria-pressed="true">north</button><button type="button" id="south" aria-pressed="false">south</button></div>
+    <label for="store">HOW MUCH HEAT THE STORE HOLDS, AS A DEPTH OF WATER</label>
+    <div class="row"><input type="range" id="store" min="0" max="80" step="1" value="32"><output id="store-out">4.0 metres</output></div>
+    <label for="sea">HOW MUCH OF THE AIR COMES OFF THE SEA</label>
+    <div class="row"><input type="range" id="sea" min="0" max="100" step="5" value="0"><output id="sea-out">0%</output></div>
+    <div class="picks" id="presets">
+      <button type="button" class="act" data-store="2.5" data-sea="0">the air alone</button>
+      <button type="button" class="act" data-store="4" data-sea="0">inland</button>
+      <button type="button" class="act" data-store="1" data-sea="85">a coast</button>
+      <button type="button" class="act" data-store="4" data-sea="100">the open sea</button>
+    </div>
+    <span class="lab">A REAL PLACE&#8217;S MONTHS</span>
+    <div class="picks" id="places">
+      <button type="button" data-place="Yakutsk" aria-pressed="false">Yakutsk</button>
+      <button type="button" data-place="Ulaanbaatar" aria-pressed="false">Ulaanbaatar</button>
+      <button type="button" data-place="Beijing" aria-pressed="false">Beijing</button>
+      <button type="button" data-place="Moscow" aria-pressed="false">Moscow</button>
+      <button type="button" data-place="Winnipeg" aria-pressed="false">Winnipeg</button>
+      <button type="button" data-place="Vancouver" aria-pressed="false">Vancouver</button>
+      <button type="button" data-place="St. John&#39;s" aria-pressed="false">St. John&#8217;s</button>
+      <button type="button" data-place="Brest" aria-pressed="false">Brest</button>
+      <button type="button" data-place="Valentia" aria-pressed="false">Valentia</button>
+      <button type="button" data-place="Lerwick" aria-pressed="false">Lerwick</button>
+      <button type="button" data-place="San Francisco" aria-pressed="false">San Francisco</button>
+      <button type="button" data-place="Hobart" aria-pressed="false">Hobart</button>
+      <button type="button" data-place="Wellington" aria-pressed="false">Wellington</button>
+      <button type="button" data-place="Ushuaia" aria-pressed="false">Ushuaia</button>
+      <button type="button" class="act" id="fit" hidden>fit the model to it</button>
+      <button type="button" class="act" id="clear" hidden>no place</button>
+    </div>
+  </div>
+
+  <h2>WHY THE WARMEST COMES AFTER THE LONGEST DAY</h2>
+  <p>Think of the store as a bath with the plug out. Sunlight runs in, and heat drains out, faster the warmer the store is. On the longest day the most comes in, but the store is not yet as warm as that much sunlight could keep it, so it goes on warming. Each day after, a little less comes in, and the store goes on warming until what comes in has fallen to meet what goes out. That moment is the warmest of the year, and it comes later the bigger the store, because a big store warms slowly and is still well short of the sunlight when the sunlight starts to fall. The coldest day comes after the shortest the same way.</p>
+  <p>There is a limit<span class="js-only" hidden>, and it is the first thing the drawing shows if you push the store to the end of its slider</span>. A very big store hardly changes temperature at all, so what goes out is nearly the same every day, and the warmest moment is when the sunlight falls to its own average for the year. That happens near the equinox, about a quarter of a year after the longest day. However big the store, the yearly rise and fall can come no later than that, 91 days, and it only gets close by making the swing so small there is hardly a warmest day to find. In the drawing, with the store at its largest, the warmest and coldest days land anywhere from about 80 to 100 days after the solstices, and further off near the poles, because real sunlight isn&#8217;t a smooth wave: the Earth is nearest the Sun in early January, and near the poles the sun is gone for weeks. By then the whole swing is a few tenths of a degree.</p>
+
+  <h2>ONE NUMBER DOES BOTH</h2>
+  <p>The size of the store decides two things at once: how late the seasons are, and how far the temperature swings. A small store follows the sunlight closely and swings far. A big one lags and barely moves. In the chart below, the curve is one store at the drawing&#8217;s latitude, from very small at the left to very big at the right, with its size marked in metres of water along it. The ring is where the drawing&#8217;s setting is. The dots are fourteen real places, worked out from their averages for each month from 1991 to 2020, and the table under the chart gives the same numbers.</p>
+  <div class="fig chartfig">
+    <div class="wide" id="chart-wide"><!--BAKE chart-wide--><svg viewBox="0 0 520 310" role="img" aria-label="A chart of how late the warmest comes against how far the temperature swings. A curve for one store of heat at 50&amp;#176; north, later and smaller as the store grows, never later than a quarter of a year. Dots: fourteen real places."><path class="grid" d="M42.0 18V270"/><text class="tick mid" x="42.0" y="286">0</text><path class="grid" d="M181.2 18V270"/><text class="tick mid" x="181.2" y="286">30</text><path class="grid" d="M320.4 18V270"/><text class="tick mid" x="320.4" y="286">60</text><path class="grid" d="M459.6 18V270"/><text class="tick mid" x="459.6" y="286">90</text><path class="grid" d="M42 270.0H506"/><text class="tick end" x="37" y="274.0">0&#176;</text><path class="grid" d="M42 191.3H506"/><text class="tick end" x="37" y="195.3">10&#176;</text><path class="grid" d="M42 112.5H506"/><text class="tick end" x="37" y="116.5">20&#176;</text><path class="grid" d="M42 33.8H506"/><text class="tick end" x="37" y="37.8">30&#176;</text><path class="axis" d="M42 18V270H506"/><text class="tick mid" x="274.0" y="303">days after the longest day that the warmest comes</text><path class="quarter" d="M465.7 18V270"/><text class="tick q end" x="461.7" y="28">a quarter</text><text class="tick q end" x="461.7" y="42">of a year</text><path class="curve" d="M47.2 114.0L47.3 114.0L47.4 114.0L47.5 114.0L47.6 114.0L47.7 114.0L47.9 114.0L48.0 114.0L48.2 114.0L48.4 114.0L48.6 114.0L48.8 114.0L49.0 114.0L49.3 114.0L49.6 114.0L49.9 114.0L50.2 114.0L50.6 114.0L51.0 114.0L51.4 114.0L51.9 114.0L52.4 114.0L52.9 114.0L53.5 114.0L54.2 114.0L54.9 114.0L55.7 114.1L56.6 114.1L57.5 114.1L58.5 114.1L59.7 114.2L60.9 114.2L62.2 114.2L63.6 114.3L65.2 114.4L66.9 114.4L68.8 114.5L70.8 114.6L73.0 114.7L75.4 114.9L78.1 115.1L80.9 115.3L84.0 115.5L87.4 115.8L91.0 116.1L95.0 116.5L99.3 117.0L103.9 117.5L108.9 118.2L114.4 118.9L120.2 119.8L126.5 120.8L133.3 122.0L140.6 123.4L148.3 125.0L156.6 126.9L165.3 129.0L174.6 131.3L184.3 134.0L194.4 137.0L205.0 140.3L215.9 143.9L227.1 147.8L238.6 152.1L250.2 156.6L261.8 161.3L273.4 166.2L284.9 171.3L296.2 176.4L307.2 181.6L317.9 186.8L328.2 191.9L338.0 196.9L347.4 201.7L356.4 206.4L364.8 210.9L372.7 215.1L380.1 219.2L387.0 223.0L393.5 226.5L399.5 229.9L405.1 233.0L410.2 235.9L415.0 238.6L419.4 241.1L423.5 243.4L427.2 245.6L430.7 247.6L433.8 249.4L436.8 251.1L439.5 252.6L441.9 254.0L444.2 255.3L446.3 256.5L448.2 257.6L450.0 258.7L451.6 259.6L453.1 260.5L454.4 261.2L455.7 262.0L456.8 262.6L457.9 263.2L458.8 263.8L459.7 264.3L460.5 264.8L461.3 265.2L462.0 265.6L462.6 266.0L463.2 266.3L463.7 266.6L464.2 266.9L464.6 267.1L465.0 267.4L465.4 267.6L465.8 267.8L466.1 268.0L466.4 268.1L466.6 268.3L466.9 268.4L467.1 268.6L467.3 268.7L467.5 268.8L467.6 268.9L467.8 269.0L468.0 269.1L468.1 269.1L468.2 269.2L468.3 269.3L468.4 269.3L468.5 269.4L468.6 269.4L468.7 269.5L468.8 269.5L468.8 269.6L468.9 269.6L468.9 269.6L469.0 269.7L469.0 269.7L469.1 269.7L469.1 269.7L469.2 269.8L469.2 269.8L469.2 269.8L469.2 269.8L469.3 269.8L469.3 269.8L469.3 269.9L469.3 269.9L469.4 269.9L469.4 269.9L469.4 269.9L469.4 269.9L469.4 269.9L469.4 269.9L469.4 269.9L469.4 269.9L469.5 269.9L469.5 269.9L469.5 270.0L469.5 270.0L469.5 270.0"/><circle class="tickdot" cx="78.1" cy="115.1" r="2.2"/><text class="tick small" x="83.1" y="110.1">1 m</text><circle class="tickdot" cx="124.0" cy="120.4" r="2.2"/><text class="tick small" x="121.0" y="135.4">2.5 m</text><circle class="tickdot" cx="190.7" cy="135.9" r="2.2"/><text class="tick small" x="195.7" y="130.9">5 m</text><circle class="tickdot" cx="281.1" cy="169.6" r="2.2"/><text class="tick small" x="286.1" y="164.6">10 m</text><circle class="tickdot" cx="362.3" cy="209.5" r="2.2"/><text class="tick small" x="367.3" y="204.5">20 m</text><circle class="tickdot" cx="424.6" cy="244.1" r="2.2"/><text class="tick small" x="429.6" y="239.1">50 m</text><circle class="place" cx="140.3" cy="36.9" r="3.4"><title>Yakutsk</title></circle><circle class="place" cx="144.7" cy="112.8" r="3.4"><title>Ulaanbaatar</title></circle><circle class="place" cx="149.4" cy="151.0" r="3.4"><title>Beijing</title></circle><circle class="place" cx="155.4" cy="166.0" r="3.4"><title>Moscow</title></circle><circle class="place" cx="176.2" cy="127.2" r="3.4"><title>Winnipeg</title></circle><circle class="place" cx="181.2" cy="211.9" r="3.4"><title>Vancouver</title></circle><circle class="place" cx="255.3" cy="188.2" r="3.4"><title>St. John&#39;s</title></circle><circle class="place" cx="223.9" cy="228.9" r="3.4"><title>Brest</title></circle><circle class="place" cx="236.3" cy="237.0" r="3.4"><title>Valentia</title></circle><circle class="place" cx="243.0" cy="235.2" r="3.4"><title>Lerwick</title></circle><circle class="place" cx="279.7" cy="249.7" r="3.4"><title>San Francisco</title></circle><circle class="place" cx="185.2" cy="235.3" r="3.4"><title>Hobart</title></circle><circle class="place" cx="225.3" cy="239.1" r="3.4"><title>Wellington</title></circle><circle class="place" cx="171.9" cy="241.1" r="3.4"><title>Ushuaia</title></circle><text class="tick pname" x="147.3" y="40.9">Yakutsk</text><text class="tick pname" x="162.4" y="170.0">Moscow</text><text class="tick pname" x="183.2" y="131.2">Winnipeg</text><text class="tick pname" x="188.2" y="215.9">Vancouver</text><text class="tick pname" x="262.3" y="192.2">St. John&#39;s</text><text class="tick pname" x="286.7" y="253.7">San Francisco</text><circle class="now" cx="165.8" cy="129.1" r="6"/></svg></div>
+    <div class="narrow" id="chart-narrow"><!--BAKE chart-narrow--><svg viewBox="0 0 360 330" role="img" aria-label="A chart of how late the warmest comes against how far the temperature swings. A curve for one store of heat at 50&amp;#176; north, later and smaller as the store grows, never later than a quarter of a year. Dots: fourteen real places."><path class="grid" d="M42.0 18V290"/><text class="tick mid" x="42.0" y="306">0</text><path class="grid" d="M133.2 18V290"/><text class="tick mid" x="133.2" y="306">30</text><path class="grid" d="M224.4 18V290"/><text class="tick mid" x="224.4" y="306">60</text><path class="grid" d="M315.6 18V290"/><text class="tick mid" x="315.6" y="306">90</text><path class="grid" d="M42 290.0H346"/><text class="tick end" x="37" y="294.0">0&#176;</text><path class="grid" d="M42 205.0H346"/><text class="tick end" x="37" y="209.0">10&#176;</text><path class="grid" d="M42 120.0H346"/><text class="tick end" x="37" y="124.0">20&#176;</text><path class="grid" d="M42 35.0H346"/><text class="tick end" x="37" y="39.0">30&#176;</text><path class="axis" d="M42 18V290H346"/><text class="tick mid" x="194.0" y="323">days after the longest day that the warmest comes</text><path class="quarter" d="M319.6 18V290"/><text class="tick q end" x="315.6" y="28">a quarter</text><text class="tick q end" x="315.6" y="42">of a year</text><path class="curve" d="M45.4 121.6L45.4 121.6L45.5 121.6L45.6 121.6L45.7 121.6L45.7 121.6L45.8 121.6L45.9 121.6L46.0 121.6L46.2 121.6L46.3 121.6L46.4 121.6L46.6 121.6L46.8 121.6L46.9 121.6L47.1 121.6L47.4 121.6L47.6 121.6L47.9 121.6L48.1 121.6L48.5 121.6L48.8 121.6L49.2 121.6L49.6 121.6L50.0 121.7L50.5 121.7L51.0 121.7L51.6 121.7L52.2 121.7L52.8 121.8L53.6 121.8L54.4 121.8L55.2 121.9L56.2 121.9L57.2 122.0L58.3 122.1L59.6 122.2L60.9 122.3L62.3 122.4L63.9 122.6L65.6 122.8L67.5 123.0L69.5 123.2L71.7 123.5L74.1 123.9L76.7 124.3L79.5 124.8L82.6 125.4L85.9 126.1L89.4 126.9L93.3 127.9L97.4 129.0L101.8 130.3L106.6 131.8L111.7 133.5L117.1 135.5L122.8 137.8L128.9 140.3L135.2 143.2L141.9 146.4L148.8 150.0L156.0 153.9L163.3 158.1L170.8 162.7L178.4 167.6L186.0 172.7L193.6 178.0L201.1 183.4L208.5 189.0L215.7 194.6L222.8 200.2L229.5 205.7L236.0 211.0L242.1 216.3L248.0 221.3L253.5 226.2L258.7 230.8L263.5 235.1L268.1 239.2L272.3 243.1L276.2 246.7L279.9 250.1L283.2 253.2L286.4 256.1L289.3 258.8L291.9 261.3L294.4 263.6L296.6 265.8L298.7 267.7L300.6 269.6L302.4 271.2L304.0 272.8L305.5 274.2L306.9 275.5L308.1 276.7L309.3 277.8L310.3 278.8L311.3 279.7L312.2 280.5L313.0 281.3L313.8 282.0L314.5 282.7L315.1 283.3L315.7 283.9L316.2 284.4L316.7 284.8L317.1 285.3L317.6 285.6L317.9 286.0L318.3 286.3L318.6 286.6L318.9 286.9L319.2 287.2L319.4 287.4L319.6 287.6L319.8 287.8L320.0 288.0L320.2 288.2L320.4 288.3L320.5 288.5L320.6 288.6L320.8 288.7L320.9 288.8L321.0 288.9L321.1 289.0L321.2 289.1L321.2 289.2L321.3 289.2L321.4 289.3L321.4 289.3L321.5 289.4L321.5 289.5L321.6 289.5L321.6 289.5L321.7 289.6L321.7 289.6L321.8 289.6L321.8 289.7L321.8 289.7L321.8 289.7L321.9 289.7L321.9 289.8L321.9 289.8L321.9 289.8L321.9 289.8L322.0 289.8L322.0 289.8L322.0 289.9L322.0 289.9L322.0 289.9L322.0 289.9L322.0 289.9L322.0 289.9L322.0 289.9L322.0 289.9L322.1 289.9L322.1 289.9L322.1 289.9L322.1 289.9L322.1 290.0L322.1 290.0"/><circle class="tickdot" cx="65.6" cy="122.8" r="2.2"/><text class="tick small" x="70.6" y="117.8">1 m</text><circle class="tickdot" cx="95.7" cy="128.6" r="2.2"/><text class="tick small" x="92.7" y="143.6">2.5 m</text><circle class="tickdot" cx="139.4" cy="145.2" r="2.2"/><text class="tick small" x="144.4" y="140.2">5 m</text><circle class="tickdot" cx="198.6" cy="181.6" r="2.2"/><text class="tick small" x="203.6" y="176.6">10 m</text><circle class="tickdot" cx="251.8" cy="224.7" r="2.2"/><text class="tick small" x="256.8" y="219.7">20 m</text><circle class="tickdot" cx="292.7" cy="262.1" r="2.2"/><text class="tick small" x="297.7" y="257.1">50 m</text><circle class="place" cx="106.4" cy="38.4" r="3.4"><title>Yakutsk</title></circle><circle class="place" cx="109.3" cy="120.4" r="3.4"><title>Ulaanbaatar</title></circle><circle class="place" cx="112.4" cy="161.5" r="3.4"><title>Beijing</title></circle><circle class="place" cx="116.3" cy="177.7" r="3.4"><title>Moscow</title></circle><circle class="place" cx="129.9" cy="135.8" r="3.4"><title>Winnipeg</title></circle><circle class="place" cx="133.2" cy="227.2" r="3.4"><title>Vancouver</title></circle><circle class="place" cx="181.8" cy="201.8" r="3.4"><title>St. John&#39;s</title></circle><circle class="place" cx="161.2" cy="245.7" r="3.4"><title>Brest</title></circle><circle class="place" cx="169.3" cy="254.4" r="3.4"><title>Valentia</title></circle><circle class="place" cx="173.7" cy="252.5" r="3.4"><title>Lerwick</title></circle><circle class="place" cx="197.8" cy="268.1" r="3.4"><title>San Francisco</title></circle><circle class="place" cx="135.9" cy="252.6" r="3.4"><title>Hobart</title></circle><circle class="place" cx="162.1" cy="256.6" r="3.4"><title>Wellington</title></circle><circle class="place" cx="127.1" cy="258.9" r="3.4"><title>Ushuaia</title></circle><text class="tick pname" x="113.4" y="42.4">Yakutsk</text><text class="tick pname" x="123.3" y="181.7">Moscow</text><text class="tick pname" x="136.9" y="139.8">Winnipeg</text><text class="tick pname" x="140.2" y="231.2">Vancouver</text><text class="tick pname" x="188.8" y="205.8">St. John&#39;s</text><text class="tick pname" x="204.8" y="272.1">San Francisco</text><circle class="now" cx="123.1" cy="137.9" r="6"/></svg></div>
+  </div>
+  <p class="caption">Across: how many days after the longest day the warmest comes. Up: how many degrees the temperature goes either side of its yearly average. Both come from the part of each year that rises and falls once, fitted to the twelve months. The curve moves a little with latitude, because the sunlight swings more nearer the poles; the places are at their own latitudes.</p>
+  <div class="tablewrap"><table class="places">
+    <thead><tr><th>PLACE</th><th class="lat">LATITUDE</th><th>WARMEST</th><th>COLDEST</th><th class="n">DAYS LATE</th><th class="n">SWING</th></tr></thead>
+    <tbody>
+      <tr><td>Yakutsk</td><td class="lat">62.0&#176;&#160;N</td><td>Jul</td><td>Dec</td><td class="n">21</td><td class="n">29.6&#176;</td></tr>
+      <tr><td>Ulaanbaatar</td><td class="lat">47.9&#176;&#160;N</td><td>Jul</td><td>Jan</td><td class="n">22</td><td class="n">20.0&#176;</td></tr>
+      <tr><td>Beijing</td><td class="lat">39.9&#176;&#160;N</td><td>Jul</td><td>Jan</td><td class="n">23</td><td class="n">15.1&#176;</td></tr>
+      <tr><td>Moscow</td><td class="lat">55.8&#176;&#160;N</td><td>Jul</td><td>Jan</td><td class="n">24</td><td class="n">13.2&#176;</td></tr>
+      <tr><td>Winnipeg</td><td class="lat">49.9&#176;&#160;N</td><td>Jul</td><td>Jan</td><td class="n">29</td><td class="n">18.1&#176;</td></tr>
+      <tr><td>Vancouver</td><td class="lat">49.2&#176;&#160;N</td><td>Jul</td><td>Dec</td><td class="n">30</td><td class="n">7.4&#176;</td></tr>
+      <tr><td>St. John&#8217;s</td><td class="lat">47.6&#176;&#160;N</td><td>Aug</td><td>Feb</td><td class="n">46</td><td class="n">10.4&#176;</td></tr>
+      <tr><td>Brest</td><td class="lat">48.4&#176;&#160;N</td><td>Aug</td><td>Jan</td><td class="n">39</td><td class="n">5.2&#176;</td></tr>
+      <tr><td>Valentia</td><td class="lat">51.9&#176;&#160;N</td><td>Aug</td><td>Jan</td><td class="n">42</td><td class="n">4.2&#176;</td></tr>
+      <tr><td>Lerwick</td><td class="lat">60.1&#176;&#160;N</td><td>Aug</td><td>Feb</td><td class="n">43</td><td class="n">4.4&#176;</td></tr>
+      <tr><td>San Francisco</td><td class="lat">37.8&#176;&#160;N</td><td>Sep</td><td>Jan</td><td class="n">51</td><td class="n">2.6&#176;</td></tr>
+      <tr><td>Hobart</td><td class="lat">42.9&#176;&#160;S</td><td>Jan</td><td>Jul</td><td class="n">31</td><td class="n">4.4&#176;</td></tr>
+      <tr><td>Wellington</td><td class="lat">41.3&#176;&#160;S</td><td>Feb</td><td>Jul</td><td class="n">40</td><td class="n">3.9&#176;</td></tr>
+      <tr><td>Ushuaia</td><td class="lat">54.8&#176;&#160;S</td><td>Jan</td><td>Jul</td><td class="n">28</td><td class="n">3.7&#176;</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>WHAT THE PLACES SAY</h2>
+  <p>The places fall into two kinds<span class="js-only" hidden>, and you can see them by choosing one under the drawing: its twelve months appear as dots, and a button fits the model to them</span>. The inland ones, Yakutsk, Ulaanbaatar, Beijing, Moscow and Winnipeg, come 21 to 29 days late and swing 13 to 30 degrees either side of their average. One store with no air off the sea fits Ulaanbaatar, Beijing and Winnipeg to within two degrees on average, and the store it needs is 3.2 to 4.5 metres of water. Moscow fits better with some of the slow sea store mixed in. Yakutsk swings nearly thirty degrees, more than this model can make at its latitude with the leak I gave it, so its best fit is still six degrees off. The leak must be slower there, and the page doesn&#8217;t try to say why.</p>
+  <p>The coasts, Brest, Valentia in the far south-west of Ireland, Lerwick in Shetland, San Francisco, Hobart, Wellington and Ushuaia, swing only 2.6 to 5.2 degrees, and most of them are 39 to 51 days late. In the chart they lie well below the curve: at their lateness, one store would swing three or four times as far. No single store can be both that late and that steady, so one store fits them badly, 1.2 to 2.4 degrees off on average. What fits is a mix. If 80 to 90 percent of their air comes off a sea whose store is fifty metres deep and the rest is warmed where they are, they come within 0.4 to 1.3 degrees. Adding a large early swing to a small late one gives something in between in lateness and smaller than either store alone would make at that lateness. Vancouver and St. John&#8217;s land between the two kinds. The one coast that fits worst is Ushuaia, only 28 days late for its small swing.</p>
+  <p>I should say what is mine here. The leak, seven watts on each square metre for every degree the store is above its average, is my setting. I chose it because it is about what the inland places need if each is one store, so their nearness to the curve is partly by construction. So is the fifty metres for the sea, which is roughly how deep the weather stirs the top of the ocean, though that depth changes through the year. What is not by construction is the size of the inland stores, which comes next.</p>
+
+  <h2>WHAT THE AIR HOLDS</h2>
+  <p>The air above one square metre of ground weighs about ten tonnes, which is what makes the air&#8217;s pressure at the bottom, and each kilogram of it takes about a thousand joules to warm by a degree. So the whole column holds as much heat for each degree as about two and a half metres of water. The inland stores the places need, 3.2 to 4.5 metres, are about that and a little more: roughly the air above them, and something besides, perhaps the top of the ground under it. The model can&#8217;t tell which. A store of two and a half metres, the air alone, puts the warmest day at 50 degrees north 17 days after the longest. Four metres, which is what the drawing starts with, puts it at 26.</p>
+  <p>The sea is different, because the wind and the waves stir its top layer, so it is not a skin of the sea that warms but tens of metres of it. A store of fifty metres at 50 degrees north comes 83 days late and swings three degrees. That is why on a coast where the wind comes off the sea the coldest weeks come at the end of January or in February, and the warmest can be in September.</p>
+
+  <h2>DOWN INTO THE GROUND</h2>
+  <p>The ground keeps heat as well, but it lets it in slowly, by conduction from grain to grain, and the year&#8217;s warmth goes down into it as a wave that weakens and falls behind the deeper it goes. The rule is simple and exact for an even ground: the swing shrinks by the same share for every step down, and falls behind by the same number of days. In soil that passes heat at half a square millimetre a second, which is my setting and the figure a soil physics textbook takes for its example, the swing is down to about a third 2.2 metres down and arrives there 58 days later than at the surface.</p>
+  <div class="fig">
+    <div class="wide" id="ground-wide"><!--BAKE ground-wide--><svg viewBox="0 0 640 340" role="img" aria-label="Temperature below the ground, from the surface down to 15 metres, on 1 February, 1 May, 1 August and 1 November. The yearly swing shrinks with depth and arrives later, and at about 7.0 metres it is half a year late."><path class="grid" d="M46 30.0H626"/><text class="tick end" x="40" y="34.0">0 m</text><path class="grid" d="M46 128.0H626"/><text class="tick end" x="40" y="132.0">5 m</text><path class="grid" d="M46 226.0H626"/><text class="tick end" x="40" y="230.0">10 m</text><path class="grid" d="M46 324.0H626"/><text class="tick end" x="40" y="328.0">15 m</text><path class="grid" d="M64.1 30V324"/><path class="grid" d="M154.8 30V324"/><path class="grid" d="M245.4 30V324"/><path class="grid" d="M426.6 30V324"/><path class="grid" d="M517.3 30V324"/><path class="grid" d="M607.9 30V324"/><path class="axis" d="M336.0 30V324"/><text class="tick mid" x="154.8" y="20">10&#176; colder</text><text class="tick mid" x="517.3" y="20">10&#176; warmer</text><path class="env" d="M607.9 30.0L596.0 32.0L584.7 33.9L573.8 35.9L563.4 37.8L553.5 39.8L544.0 41.8L534.9 43.7L526.3 45.7L518.0 47.6L510.0 49.6L502.4 51.6L495.2 53.5L488.2 55.5L481.6 57.4L475.2 59.4L469.1 61.4L463.3 63.3L457.8 65.3L452.5 67.2L447.4 69.2L442.5 71.2L437.9 73.1L433.4 75.1L429.2 77.0L425.1 79.0L421.2 81.0L417.5 82.9L413.9 84.9L410.5 86.8L407.3 88.8L404.2 90.8L401.2 92.7L398.4 94.7L395.6 96.6L393.0 98.6L390.5 100.6L388.2 102.5L385.9 104.5L383.7 106.4L381.6 108.4L379.6 110.4L377.7 112.3L375.9 114.3L374.2 116.2L372.5 118.2L370.9 120.2L369.4 122.1L367.9 124.1L366.5 126.0L365.2 128.0L363.9 130.0L362.7 131.9L361.5 133.9L360.4 135.8L359.4 137.8L358.3 139.8L357.4 141.7L356.4 143.7L355.5 145.6L354.7 147.6L353.9 149.6L353.1 151.5L352.3 153.5L351.6 155.4L351.0 157.4L350.3 159.4L349.7 161.3L349.1 163.3L348.5 165.2L348.0 167.2L347.4 169.2L346.9 171.1L346.5 173.1L346.0 175.0L345.6 177.0L345.2 179.0L344.8 180.9L344.4 182.9L344.0 184.8L343.7 186.8L343.3 188.8L343.0 190.7L342.7 192.7L342.4 194.6L342.1 196.6L341.9 198.6L341.6 200.5L341.4 202.5L341.1 204.4L340.9 206.4L340.7 208.4L340.5 210.3L340.3 212.3L340.1 214.2L339.9 216.2L339.7 218.2L339.6 220.1L339.4 222.1L339.3 224.0L339.1 226.0L339.0 228.0L338.9 229.9L338.7 231.9L338.6 233.8L338.5 235.8L338.4 237.8L338.3 239.7L338.2 241.7L338.1 243.6L338.0 245.6L337.9 247.6L337.8 249.5L337.8 251.5L337.7 253.4L337.6 255.4L337.5 257.4L337.5 259.3L337.4 261.3L337.3 263.2L337.3 265.2L337.2 267.2L337.2 269.1L337.1 271.1L337.1 273.0L337.0 275.0L337.0 277.0L336.9 278.9L336.9 280.9L336.9 282.8L336.8 284.8L336.8 286.8L336.8 288.7L336.7 290.7L336.7 292.6L336.7 294.6L336.6 296.6L336.6 298.5L336.6 300.5L336.6 302.4L336.5 304.4L336.5 306.4L336.5 308.3L336.5 310.3L336.4 312.2L336.4 314.2L336.4 316.2L336.4 318.1L336.4 320.1L336.4 322.0L336.3 324.0"/><path class="env" d="M64.1 30.0L76.0 32.0L87.3 33.9L98.2 35.9L108.6 37.8L118.5 39.8L128.0 41.8L137.1 43.7L145.7 45.7L154.0 47.6L162.0 49.6L169.6 51.6L176.8 53.5L183.8 55.5L190.4 57.4L196.8 59.4L202.9 61.4L208.7 63.3L214.2 65.3L219.5 67.2L224.6 69.2L229.5 71.2L234.1 73.1L238.6 75.1L242.8 77.0L246.9 79.0L250.8 81.0L254.5 82.9L258.1 84.9L261.5 86.8L264.7 88.8L267.8 90.8L270.8 92.7L273.6 94.7L276.4 96.6L279.0 98.6L281.5 100.6L283.8 102.5L286.1 104.5L288.3 106.4L290.4 108.4L292.4 110.4L294.3 112.3L296.1 114.3L297.8 116.2L299.5 118.2L301.1 120.2L302.6 122.1L304.1 124.1L305.5 126.0L306.8 128.0L308.1 130.0L309.3 131.9L310.5 133.9L311.6 135.8L312.6 137.8L313.7 139.8L314.6 141.7L315.6 143.7L316.5 145.6L317.3 147.6L318.1 149.6L318.9 151.5L319.7 153.5L320.4 155.4L321.0 157.4L321.7 159.4L322.3 161.3L322.9 163.3L323.5 165.2L324.0 167.2L324.6 169.2L325.1 171.1L325.5 173.1L326.0 175.0L326.4 177.0L326.8 179.0L327.2 180.9L327.6 182.9L328.0 184.8L328.3 186.8L328.7 188.8L329.0 190.7L329.3 192.7L329.6 194.6L329.9 196.6L330.1 198.6L330.4 200.5L330.6 202.5L330.9 204.4L331.1 206.4L331.3 208.4L331.5 210.3L331.7 212.3L331.9 214.2L332.1 216.2L332.3 218.2L332.4 220.1L332.6 222.1L332.7 224.0L332.9 226.0L333.0 228.0L333.1 229.9L333.3 231.9L333.4 233.8L333.5 235.8L333.6 237.8L333.7 239.7L333.8 241.7L333.9 243.6L334.0 245.6L334.1 247.6L334.2 249.5L334.2 251.5L334.3 253.4L334.4 255.4L334.5 257.4L334.5 259.3L334.6 261.3L334.7 263.2L334.7 265.2L334.8 267.2L334.8 269.1L334.9 271.1L334.9 273.0L335.0 275.0L335.0 277.0L335.1 278.9L335.1 280.9L335.1 282.8L335.2 284.8L335.2 286.8L335.2 288.7L335.3 290.7L335.3 292.6L335.3 294.6L335.4 296.6L335.4 298.5L335.4 300.5L335.4 302.4L335.5 304.4L335.5 306.4L335.5 308.3L335.5 310.3L335.6 312.2L335.6 314.2L335.6 316.2L335.6 318.1L335.6 320.1L335.6 322.0L335.7 324.0"/><path class="quarter" d="M46 168.0H626"/><text class="tick q" x="50" y="163.0">half a year late</text><path class="prof c1" d="M74.5 30.0L83.0 32.0L91.7 33.9L100.6 35.9L109.7 37.8L118.8 39.8L128.0 41.8L137.2 43.7L146.3 45.7L155.4 47.6L164.5 49.6L173.4 51.6L182.1 53.5L190.7 55.5L199.1 57.4L207.3 59.4L215.4 61.4L223.1 63.3L230.7 65.3L238.0 67.2L245.0 69.2L251.8 71.2L258.4 73.1L264.6 75.1L270.7 77.0L276.4 79.0L281.9 81.0L287.1 82.9L292.1 84.9L296.8 86.8L301.2 88.8L305.4 90.8L309.4 92.7L313.1 94.7L316.6 96.6L319.9 98.6L322.9 100.6L325.8 102.5L328.4 104.5L330.9 106.4L333.1 108.4L335.2 110.4L337.1 112.3L338.8 114.3L340.4 116.2L341.8 118.2L343.1 120.2L344.2 122.1L345.2 124.1L346.1 126.0L346.9 128.0L347.6 130.0L348.1 131.9L348.6 133.9L349.0 135.8L349.3 137.8L349.5 139.8L349.7 141.7L349.8 143.7L349.8 145.6L349.8 147.6L349.7 149.6L349.6 151.5L349.4 153.5L349.2 155.4L349.0 157.4L348.7 159.4L348.4 161.3L348.1 163.3L347.8 165.2L347.4 167.2L347.1 169.2L346.7 171.1L346.3 173.1L345.9 175.0L345.5 177.0L345.1 179.0L344.8 180.9L344.4 182.9L344.0 184.8L343.6 186.8L343.2 188.8L342.8 190.7L342.4 192.7L342.1 194.6L341.7 196.6L341.4 198.6L341.0 200.5L340.7 202.5L340.4 204.4L340.1 206.4L339.8 208.4L339.5 210.3L339.2 212.3L338.9 214.2L338.7 216.2L338.4 218.2L338.2 220.1L338.0 222.1L337.8 224.0L337.6 226.0L337.4 228.0L337.2 229.9L337.1 231.9L336.9 233.8L336.8 235.8L336.6 237.8L336.5 239.7L336.4 241.7L336.3 243.6L336.2 245.6L336.1 247.6L336.0 249.5L335.9 251.5L335.8 253.4L335.8 255.4L335.7 257.4L335.7 259.3L335.6 261.3L335.6 263.2L335.5 265.2L335.5 267.2L335.5 269.1L335.5 271.1L335.4 273.0L335.4 275.0L335.4 277.0L335.4 278.9L335.4 280.9L335.4 282.8L335.4 284.8L335.4 286.8L335.4 288.7L335.4 290.7L335.4 292.6L335.4 294.6L335.4 296.6L335.5 298.5L335.5 300.5L335.5 302.4L335.5 304.4L335.5 306.4L335.5 308.3L335.5 310.3L335.6 312.2L335.6 314.2L335.6 316.2L335.6 318.1L335.6 320.1L335.6 322.0L335.7 324.0"/><text class="tick pname c1 end" x="69.5" y="42">1 Feb</text><path class="prof c2" d="M400.0 30.0L385.9 32.0L372.8 33.9L360.6 35.9L349.4 37.8L339.1 39.8L329.7 41.8L321.1 43.7L313.3 45.7L306.3 47.6L300.0 49.6L294.3 51.6L289.3 53.5L284.9 55.5L281.0 57.4L277.7 59.4L274.9 61.4L272.6 63.3L270.7 65.3L269.3 67.2L268.2 69.2L267.4 71.2L267.0 73.1L266.9 75.1L267.0 77.0L267.4 79.0L268.1 81.0L268.9 82.9L269.9 84.9L271.1 86.8L272.4 88.8L273.9 90.8L275.5 92.7L277.1 94.7L278.9 96.6L280.7 98.6L282.6 100.6L284.5 102.5L286.4 104.5L288.4 106.4L290.4 108.4L292.4 110.4L294.4 112.3L296.3 114.3L298.3 116.2L300.2 118.2L302.1 120.2L304.0 122.1L305.8 124.1L307.6 126.0L309.4 128.0L311.1 130.0L312.7 131.9L314.3 133.9L315.9 135.8L317.3 137.8L318.8 139.8L320.1 141.7L321.5 143.7L322.7 145.6L323.9 147.6L325.1 149.6L326.2 151.5L327.2 153.5L328.2 155.4L329.1 157.4L330.0 159.4L330.8 161.3L331.6 163.3L332.3 165.2L333.0 167.2L333.6 169.2L334.2 171.1L334.7 173.1L335.2 175.0L335.7 177.0L336.1 179.0L336.5 180.9L336.8 182.9L337.2 184.8L337.5 186.8L337.7 188.8L337.9 190.7L338.1 192.7L338.3 194.6L338.5 196.6L338.6 198.6L338.7 200.5L338.8 202.5L338.9 204.4L338.9 206.4L339.0 208.4L339.0 210.3L339.0 212.3L339.0 214.2L339.0 216.2L338.9 218.2L338.9 220.1L338.9 222.1L338.8 224.0L338.8 226.0L338.7 228.0L338.6 229.9L338.6 231.9L338.5 233.8L338.4 235.8L338.3 237.8L338.3 239.7L338.2 241.7L338.1 243.6L338.0 245.6L337.9 247.6L337.8 249.5L337.7 251.5L337.7 253.4L337.6 255.4L337.5 257.4L337.4 259.3L337.3 261.3L337.3 263.2L337.2 265.2L337.1 267.2L337.0 269.1L337.0 271.1L336.9 273.0L336.8 275.0L336.8 277.0L336.7 278.9L336.7 280.9L336.6 282.8L336.5 284.8L336.5 286.8L336.4 288.7L336.4 290.7L336.4 292.6L336.3 294.6L336.3 296.6L336.2 298.5L336.2 300.5L336.2 302.4L336.1 304.4L336.1 306.4L336.1 308.3L336.1 310.3L336.0 312.2L336.0 314.2L336.0 316.2L336.0 318.1L336.0 320.1L336.0 322.0L335.9 324.0"/><text class="tick pname c2" x="405.0" y="42">1 May</text><path class="prof c3" d="M599.5 30.0L590.6 32.0L581.5 33.9L572.2 35.9L562.9 37.8L553.4 39.8L544.0 41.8L534.5 43.7L525.2 45.7L515.9 47.6L506.7 49.6L497.6 51.6L488.7 53.5L480.0 55.5L471.4 57.4L463.1 59.4L455.0 61.4L447.2 63.3L439.6 65.3L432.2 67.2L425.1 69.2L418.3 71.2L411.8 73.1L405.5 75.1L399.5 77.0L393.7 79.0L388.3 81.0L383.1 82.9L378.1 84.9L373.4 86.8L369.0 88.8L364.9 90.8L360.9 92.7L357.2 94.7L353.8 96.6L350.6 98.6L347.6 100.6L344.8 102.5L342.2 104.5L339.8 106.4L337.6 108.4L335.6 110.4L333.8 112.3L332.1 114.3L330.6 116.2L329.2 118.2L328.0 120.2L326.9 122.1L325.9 124.1L325.1 126.0L324.3 128.0L323.7 130.0L323.2 131.9L322.8 133.9L322.4 135.8L322.2 137.8L322.0 139.8L321.9 141.7L321.8 143.7L321.8 145.6L321.9 147.6L322.0 149.6L322.1 151.5L322.3 153.5L322.6 155.4L322.8 157.4L323.1 159.4L323.4 161.3L323.7 163.3L324.1 165.2L324.5 167.2L324.8 169.2L325.2 171.1L325.6 173.1L326.0 175.0L326.4 177.0L326.8 179.0L327.3 180.9L327.7 182.9L328.1 184.8L328.5 186.8L328.9 188.8L329.2 190.7L329.6 192.7L330.0 194.6L330.4 196.6L330.7 198.6L331.1 200.5L331.4 202.5L331.7 204.4L332.0 206.4L332.3 208.4L332.6 210.3L332.9 212.3L333.2 214.2L333.4 216.2L333.6 218.2L333.9 220.1L334.1 222.1L334.3 224.0L334.5 226.0L334.7 228.0L334.9 229.9L335.0 231.9L335.2 233.8L335.3 235.8L335.4 237.8L335.6 239.7L335.7 241.7L335.8 243.6L335.9 245.6L336.0 247.6L336.1 249.5L336.1 251.5L336.2 253.4L336.3 255.4L336.3 257.4L336.4 259.3L336.4 261.3L336.5 263.2L336.5 265.2L336.5 267.2L336.5 269.1L336.6 271.1L336.6 273.0L336.6 275.0L336.6 277.0L336.6 278.9L336.6 280.9L336.6 282.8L336.6 284.8L336.6 286.8L336.6 288.7L336.6 290.7L336.6 292.6L336.6 294.6L336.6 296.6L336.5 298.5L336.5 300.5L336.5 302.4L336.5 304.4L336.5 306.4L336.5 308.3L336.5 310.3L336.4 312.2L336.4 314.2L336.4 316.2L336.4 318.1L336.4 320.1L336.3 322.0L336.3 324.0"/><text class="tick pname c3" x="604.5" y="42">1 Aug</text><path class="prof c4" d="M265.8 30.0L280.1 32.0L293.4 33.9L305.8 35.9L317.2 37.8L327.7 39.8L337.3 41.8L346.2 43.7L354.2 45.7L361.4 47.6L368.0 49.6L373.9 51.6L379.1 53.5L383.7 55.5L387.7 57.4L391.2 59.4L394.2 61.4L396.7 63.3L398.8 65.3L400.5 67.2L401.7 69.2L402.6 71.2L403.2 73.1L403.5 75.1L403.5 77.0L403.2 79.0L402.7 81.0L402.0 82.9L401.1 84.9L400.0 86.8L398.8 88.8L397.4 90.8L395.9 92.7L394.4 94.7L392.7 96.6L391.0 98.6L389.2 100.6L387.3 102.5L385.4 104.5L383.5 106.4L381.6 108.4L379.6 110.4L377.7 112.3L375.8 114.3L373.8 116.2L371.9 118.2L370.1 120.2L368.2 122.1L366.4 124.1L364.6 126.0L362.9 128.0L361.2 130.0L359.6 131.9L358.0 133.9L356.5 135.8L355.0 137.8L353.6 139.8L352.2 141.7L350.9 143.7L349.6 145.6L348.4 147.6L347.3 149.6L346.2 151.5L345.1 153.5L344.1 155.4L343.2 157.4L342.3 159.4L341.5 161.3L340.7 163.3L340.0 165.2L339.3 167.2L338.7 169.2L338.1 171.1L337.5 173.1L337.0 175.0L336.5 177.0L336.1 179.0L335.7 180.9L335.4 182.9L335.0 184.8L334.7 186.8L334.5 188.8L334.2 190.7L334.0 192.7L333.8 194.6L333.7 196.6L333.5 198.6L333.4 200.5L333.3 202.5L333.2 204.4L333.2 206.4L333.1 208.4L333.1 210.3L333.1 212.3L333.1 214.2L333.1 216.2L333.1 218.2L333.1 220.1L333.2 222.1L333.2 224.0L333.3 226.0L333.3 228.0L333.4 229.9L333.4 231.9L333.5 233.8L333.6 235.8L333.7 237.8L333.8 239.7L333.8 241.7L333.9 243.6L334.0 245.6L334.1 247.6L334.2 249.5L334.2 251.5L334.3 253.4L334.4 255.4L334.5 257.4L334.6 259.3L334.7 261.3L334.7 263.2L334.8 265.2L334.9 267.2L335.0 269.1L335.0 271.1L335.1 273.0L335.2 275.0L335.2 277.0L335.3 278.9L335.3 280.9L335.4 282.8L335.4 284.8L335.5 286.8L335.5 288.7L335.6 290.7L335.6 292.6L335.7 294.6L335.7 296.6L335.7 298.5L335.8 300.5L335.8 302.4L335.8 304.4L335.9 306.4L335.9 308.3L335.9 310.3L335.9 312.2L336.0 314.2L336.0 316.2L336.0 318.1L336.0 320.1L336.0 322.0L336.0 324.0"/><text class="tick pname c4 end" x="260.8" y="42">1 Nov</text></svg></div>
+    <div class="narrow" id="ground-narrow"><!--BAKE ground-narrow--><svg viewBox="0 0 360 380" role="img" aria-label="Temperature below the ground, from the surface down to 15 metres, on 1 February, 1 May, 1 August and 1 November. The yearly swing shrinks with depth and arrives later, and at about 7.0 metres it is half a year late."><path class="grid" d="M46 30.0H346"/><text class="tick end" x="40" y="34.0">0 m</text><path class="grid" d="M46 141.3H346"/><text class="tick end" x="40" y="145.3">5 m</text><path class="grid" d="M46 252.7H346"/><text class="tick end" x="40" y="256.7">10 m</text><path class="grid" d="M46 364.0H346"/><text class="tick end" x="40" y="368.0">15 m</text><path class="grid" d="M55.4 30V364"/><path class="grid" d="M102.3 30V364"/><path class="grid" d="M149.1 30V364"/><path class="grid" d="M242.9 30V364"/><path class="grid" d="M289.8 30V364"/><path class="grid" d="M336.6 30V364"/><path class="axis" d="M196.0 30V364"/><text class="tick mid" x="102.3" y="20">10&#176; colder</text><text class="tick mid" x="289.8" y="20">10&#176; warmer</text><path class="env" d="M336.6 30.0L330.5 32.2L324.6 34.5L319.0 36.7L313.6 38.9L308.5 41.1L303.6 43.4L298.9 45.6L294.4 47.8L290.1 50.0L286.0 52.3L282.1 54.5L278.3 56.7L274.7 58.9L271.3 61.2L268.0 63.4L264.9 65.6L261.9 67.9L259.0 70.1L256.2 72.3L253.6 74.5L251.1 76.8L248.7 79.0L246.4 81.2L244.2 83.4L242.1 85.7L240.1 87.9L238.2 90.1L236.3 92.3L234.6 94.6L232.9 96.8L231.3 99.0L229.7 101.3L228.3 103.5L226.8 105.7L225.5 107.9L224.2 110.2L223.0 112.4L221.8 114.6L220.7 116.8L219.6 119.1L218.6 121.3L217.6 123.5L216.6 125.7L215.7 128.0L214.9 130.2L214.1 132.4L213.3 134.7L212.5 136.9L211.8 139.1L211.1 141.3L210.4 143.6L209.8 145.8L209.2 148.0L208.6 150.2L208.1 152.5L207.6 154.7L207.1 156.9L206.6 159.1L206.1 161.4L205.7 163.6L205.2 165.8L204.8 168.1L204.5 170.3L204.1 172.5L203.7 174.7L203.4 177.0L203.1 179.2L202.8 181.4L202.5 183.6L202.2 185.9L201.9 188.1L201.7 190.3L201.4 192.5L201.2 194.8L201.0 197.0L200.7 199.2L200.5 201.5L200.3 203.7L200.1 205.9L200.0 208.1L199.8 210.4L199.6 212.6L199.5 214.8L199.3 217.0L199.2 219.3L199.0 221.5L198.9 223.7L198.8 225.9L198.7 228.2L198.5 230.4L198.4 232.6L198.3 234.9L198.2 237.1L198.1 239.3L198.0 241.5L197.9 243.8L197.9 246.0L197.8 248.2L197.7 250.4L197.6 252.7L197.6 254.9L197.5 257.1L197.4 259.3L197.4 261.6L197.3 263.8L197.2 266.0L197.2 268.3L197.1 270.5L197.1 272.7L197.0 274.9L197.0 277.2L196.9 279.4L196.9 281.6L196.9 283.8L196.8 286.1L196.8 288.3L196.8 290.5L196.7 292.7L196.7 295.0L196.7 297.2L196.6 299.4L196.6 301.7L196.6 303.9L196.6 306.1L196.5 308.3L196.5 310.6L196.5 312.8L196.5 315.0L196.4 317.2L196.4 319.5L196.4 321.7L196.4 323.9L196.4 326.1L196.4 328.4L196.3 330.6L196.3 332.8L196.3 335.1L196.3 337.3L196.3 339.5L196.3 341.7L196.3 344.0L196.2 346.2L196.2 348.4L196.2 350.6L196.2 352.9L196.2 355.1L196.2 357.3L196.2 359.5L196.2 361.8L196.2 364.0"/><path class="env" d="M55.4 30.0L61.5 32.2L67.4 34.5L73.0 36.7L78.4 38.9L83.5 41.1L88.4 43.4L93.1 45.6L97.6 47.8L101.9 50.0L106.0 52.3L109.9 54.5L113.7 56.7L117.3 58.9L120.7 61.2L124.0 63.4L127.1 65.6L130.1 67.9L133.0 70.1L135.8 72.3L138.4 74.5L140.9 76.8L143.3 79.0L145.6 81.2L147.8 83.4L149.9 85.7L151.9 87.9L153.8 90.1L155.7 92.3L157.4 94.6L159.1 96.8L160.7 99.0L162.3 101.3L163.7 103.5L165.2 105.7L166.5 107.9L167.8 110.2L169.0 112.4L170.2 114.6L171.3 116.8L172.4 119.1L173.4 121.3L174.4 123.5L175.4 125.7L176.3 128.0L177.1 130.2L177.9 132.4L178.7 134.7L179.5 136.9L180.2 139.1L180.9 141.3L181.6 143.6L182.2 145.8L182.8 148.0L183.4 150.2L183.9 152.5L184.4 154.7L184.9 156.9L185.4 159.1L185.9 161.4L186.3 163.6L186.8 165.8L187.2 168.1L187.5 170.3L187.9 172.5L188.3 174.7L188.6 177.0L188.9 179.2L189.2 181.4L189.5 183.6L189.8 185.9L190.1 188.1L190.3 190.3L190.6 192.5L190.8 194.8L191.0 197.0L191.3 199.2L191.5 201.5L191.7 203.7L191.9 205.9L192.0 208.1L192.2 210.4L192.4 212.6L192.5 214.8L192.7 217.0L192.8 219.3L193.0 221.5L193.1 223.7L193.2 225.9L193.3 228.2L193.5 230.4L193.6 232.6L193.7 234.9L193.8 237.1L193.9 239.3L194.0 241.5L194.1 243.8L194.1 246.0L194.2 248.2L194.3 250.4L194.4 252.7L194.4 254.9L194.5 257.1L194.6 259.3L194.6 261.6L194.7 263.8L194.8 266.0L194.8 268.3L194.9 270.5L194.9 272.7L195.0 274.9L195.0 277.2L195.1 279.4L195.1 281.6L195.1 283.8L195.2 286.1L195.2 288.3L195.2 290.5L195.3 292.7L195.3 295.0L195.3 297.2L195.4 299.4L195.4 301.7L195.4 303.9L195.4 306.1L195.5 308.3L195.5 310.6L195.5 312.8L195.5 315.0L195.6 317.2L195.6 319.5L195.6 321.7L195.6 323.9L195.6 326.1L195.6 328.4L195.7 330.6L195.7 332.8L195.7 335.1L195.7 337.3L195.7 339.5L195.7 341.7L195.7 344.0L195.8 346.2L195.8 348.4L195.8 350.6L195.8 352.9L195.8 355.1L195.8 357.3L195.8 359.5L195.8 361.8L195.8 364.0"/><path class="quarter" d="M46 186.8H346"/><text class="tick q" x="50" y="181.8">half a year late</text><path class="prof c1" d="M60.7 30.0L65.1 32.2L69.6 34.5L74.3 36.7L78.9 38.9L83.7 41.1L88.4 43.4L93.2 45.6L97.9 47.8L102.6 50.0L107.3 52.3L111.9 54.5L116.4 56.7L120.9 58.9L125.2 61.2L129.5 63.4L133.6 65.6L137.6 67.9L141.5 70.1L145.3 72.3L149.0 74.5L152.5 76.8L155.8 79.0L159.1 81.2L162.2 83.4L165.2 85.7L168.0 87.9L170.7 90.1L173.3 92.3L175.7 94.6L178.0 96.8L180.2 99.0L182.2 101.3L184.2 103.5L186.0 105.7L187.7 107.9L189.2 110.2L190.7 112.4L192.1 114.6L193.3 116.8L194.5 119.1L195.6 121.3L196.6 123.5L197.5 125.7L198.3 128.0L199.0 130.2L199.7 132.4L200.3 134.7L200.8 136.9L201.2 139.1L201.6 141.3L202.0 143.6L202.3 145.8L202.5 148.0L202.7 150.2L202.9 152.5L203.0 154.7L203.1 156.9L203.1 159.1L203.1 161.4L203.1 163.6L203.1 165.8L203.0 168.1L202.9 170.3L202.8 172.5L202.7 174.7L202.6 177.0L202.4 179.2L202.3 181.4L202.1 183.6L201.9 185.9L201.7 188.1L201.5 190.3L201.3 192.5L201.1 194.8L200.9 197.0L200.7 199.2L200.5 201.5L200.3 203.7L200.1 205.9L199.9 208.1L199.7 210.4L199.5 212.6L199.3 214.8L199.1 217.0L198.9 219.3L198.8 221.5L198.6 223.7L198.4 225.9L198.3 228.2L198.1 230.4L197.9 232.6L197.8 234.9L197.7 237.1L197.5 239.3L197.4 241.5L197.3 243.8L197.1 246.0L197.0 248.2L196.9 250.4L196.8 252.7L196.7 254.9L196.6 257.1L196.5 259.3L196.5 261.6L196.4 263.8L196.3 266.0L196.3 268.3L196.2 270.5L196.1 272.7L196.1 274.9L196.0 277.2L196.0 279.4L196.0 281.6L195.9 283.8L195.9 286.1L195.9 288.3L195.8 290.5L195.8 292.7L195.8 295.0L195.8 297.2L195.7 299.4L195.7 301.7L195.7 303.9L195.7 306.1L195.7 308.3L195.7 310.6L195.7 312.8L195.7 315.0L195.7 317.2L195.7 319.5L195.7 321.7L195.7 323.9L195.7 326.1L195.7 328.4L195.7 330.6L195.7 332.8L195.7 335.1L195.7 337.3L195.7 339.5L195.7 341.7L195.7 344.0L195.8 346.2L195.8 348.4L195.8 350.6L195.8 352.9L195.8 355.1L195.8 357.3L195.8 359.5L195.8 361.8L195.8 364.0"/><text class="tick pname c1 end" x="55.7" y="42">1 Feb</text><path class="prof c2" d="M229.1 30.0L221.8 32.2L215.0 34.5L208.7 36.7L202.9 38.9L197.6 41.1L192.8 43.4L188.3 45.6L184.3 47.8L180.6 50.0L177.4 52.3L174.4 54.5L171.8 56.7L169.6 58.9L167.6 61.2L165.9 63.4L164.4 65.6L163.2 67.9L162.2 70.1L161.5 72.3L160.9 74.5L160.5 76.8L160.3 79.0L160.3 81.2L160.3 83.4L160.5 85.7L160.9 87.9L161.3 90.1L161.8 92.3L162.4 94.6L163.1 96.8L163.9 99.0L164.7 101.3L165.5 103.5L166.5 105.7L167.4 107.9L168.4 110.2L169.4 112.4L170.4 114.6L171.4 116.8L172.4 119.1L173.4 121.3L174.5 123.5L175.5 125.7L176.5 128.0L177.5 130.2L178.5 132.4L179.4 134.7L180.4 136.9L181.3 139.1L182.2 141.3L183.1 143.6L184.0 145.8L184.8 148.0L185.6 150.2L186.3 152.5L187.1 154.7L187.8 156.9L188.5 159.1L189.1 161.4L189.8 163.6L190.4 165.8L190.9 168.1L191.5 170.3L192.0 172.5L192.4 174.7L192.9 177.0L193.3 179.2L193.7 181.4L194.1 183.6L194.4 185.9L194.8 188.1L195.1 190.3L195.3 192.5L195.6 194.8L195.8 197.0L196.1 199.2L196.3 201.5L196.4 203.7L196.6 205.9L196.8 208.1L196.9 210.4L197.0 212.6L197.1 214.8L197.2 217.0L197.3 219.3L197.3 221.5L197.4 223.7L197.4 225.9L197.5 228.2L197.5 230.4L197.5 232.6L197.5 234.9L197.5 237.1L197.5 239.3L197.5 241.5L197.5 243.8L197.5 246.0L197.5 248.2L197.5 250.4L197.4 252.7L197.4 254.9L197.4 257.1L197.3 259.3L197.3 261.6L197.3 263.8L197.2 266.0L197.2 268.3L197.1 270.5L197.1 272.7L197.0 274.9L197.0 277.2L196.9 279.4L196.9 281.6L196.9 283.8L196.8 286.1L196.8 288.3L196.7 290.5L196.7 292.7L196.7 295.0L196.6 297.2L196.6 299.4L196.5 301.7L196.5 303.9L196.5 306.1L196.4 308.3L196.4 310.6L196.4 312.8L196.3 315.0L196.3 317.2L196.3 319.5L196.3 321.7L196.2 323.9L196.2 326.1L196.2 328.4L196.2 330.6L196.1 332.8L196.1 335.1L196.1 337.3L196.1 339.5L196.1 341.7L196.1 344.0L196.0 346.2L196.0 348.4L196.0 350.6L196.0 352.9L196.0 355.1L196.0 357.3L196.0 359.5L196.0 361.8L196.0 364.0"/><text class="tick pname c2" x="234.1" y="42">1 May</text><path class="prof c3" d="M332.3 30.0L327.7 32.2L323.0 34.5L318.2 36.7L313.3 38.9L308.5 41.1L303.6 43.4L298.7 45.6L293.8 47.8L289.0 50.0L284.3 52.3L279.6 54.5L275.0 56.7L270.5 58.9L266.1 61.2L261.8 63.4L257.6 65.6L253.5 67.9L249.6 70.1L245.8 72.3L242.1 74.5L238.6 76.8L235.2 79.0L231.9 81.2L228.8 83.4L225.9 85.7L223.0 87.9L220.3 90.1L217.8 92.3L215.4 94.6L213.1 96.8L210.9 99.0L208.9 101.3L207.0 103.5L205.2 105.7L203.5 107.9L202.0 110.2L200.5 112.4L199.2 114.6L198.0 116.8L196.8 119.1L195.8 121.3L194.8 123.5L194.0 125.7L193.2 128.0L192.5 130.2L191.8 132.4L191.3 134.7L190.8 136.9L190.3 139.1L190.0 141.3L189.6 143.6L189.4 145.8L189.2 148.0L189.0 150.2L188.8 152.5L188.7 154.7L188.7 156.9L188.7 159.1L188.7 161.4L188.7 163.6L188.7 165.8L188.8 168.1L188.9 170.3L189.0 172.5L189.2 174.7L189.3 177.0L189.5 179.2L189.7 181.4L189.8 183.6L190.0 185.9L190.2 188.1L190.4 190.3L190.6 192.5L190.8 194.8L191.1 197.0L191.3 199.2L191.5 201.5L191.7 203.7L191.9 205.9L192.1 208.1L192.3 210.4L192.5 212.6L192.7 214.8L192.9 217.0L193.1 219.3L193.3 221.5L193.4 223.7L193.6 225.9L193.8 228.2L193.9 230.4L194.1 232.6L194.2 234.9L194.4 237.1L194.5 239.3L194.7 241.5L194.8 243.8L194.9 246.0L195.0 248.2L195.1 250.4L195.2 252.7L195.3 254.9L195.4 257.1L195.5 259.3L195.6 261.6L195.6 263.8L195.7 266.0L195.8 268.3L195.8 270.5L195.9 272.7L195.9 274.9L196.0 277.2L196.0 279.4L196.1 281.6L196.1 283.8L196.1 286.1L196.2 288.3L196.2 290.5L196.2 292.7L196.2 295.0L196.3 297.2L196.3 299.4L196.3 301.7L196.3 303.9L196.3 306.1L196.3 308.3L196.3 310.6L196.3 312.8L196.3 315.0L196.3 317.2L196.3 319.5L196.3 321.7L196.3 323.9L196.3 326.1L196.3 328.4L196.3 330.6L196.3 332.8L196.3 335.1L196.3 337.3L196.3 339.5L196.3 341.7L196.3 344.0L196.2 346.2L196.2 348.4L196.2 350.6L196.2 352.9L196.2 355.1L196.2 357.3L196.2 359.5L196.2 361.8L196.2 364.0"/><text class="tick pname c3" x="337.3" y="42">1 Aug</text><path class="prof c4" d="M159.7 30.0L167.1 32.2L174.0 34.5L180.4 36.7L186.3 38.9L191.7 41.1L196.7 43.4L201.3 45.6L205.4 47.8L209.2 50.0L212.5 52.3L215.6 54.5L218.3 56.7L220.7 58.9L222.8 61.2L224.6 63.4L226.1 65.6L227.4 67.9L228.5 70.1L229.3 72.3L230.0 74.5L230.5 76.8L230.8 79.0L230.9 81.2L230.9 83.4L230.8 85.7L230.5 87.9L230.1 90.1L229.7 92.3L229.1 94.6L228.5 96.8L227.8 99.0L227.0 101.3L226.2 103.5L225.3 105.7L224.4 107.9L223.5 110.2L222.5 112.4L221.6 114.6L220.6 116.8L219.6 119.1L218.6 121.3L217.6 123.5L216.6 125.7L215.6 128.0L214.6 130.2L213.6 132.4L212.7 134.7L211.7 136.9L210.8 139.1L209.9 141.3L209.0 143.6L208.2 145.8L207.4 148.0L206.6 150.2L205.8 152.5L205.1 154.7L204.4 156.9L203.7 159.1L203.0 161.4L202.4 163.6L201.8 165.8L201.3 168.1L200.7 170.3L200.2 172.5L199.7 174.7L199.3 177.0L198.8 179.2L198.4 181.4L198.1 183.6L197.7 185.9L197.4 188.1L197.1 190.3L196.8 192.5L196.5 194.8L196.3 197.0L196.1 199.2L195.9 201.5L195.7 203.7L195.5 205.9L195.3 208.1L195.2 210.4L195.1 212.6L195.0 214.8L194.9 217.0L194.8 219.3L194.7 221.5L194.7 223.7L194.6 225.9L194.6 228.2L194.5 230.4L194.5 232.6L194.5 234.9L194.5 237.1L194.5 239.3L194.5 241.5L194.5 243.8L194.5 246.0L194.5 248.2L194.6 250.4L194.6 252.7L194.6 254.9L194.6 257.1L194.7 259.3L194.7 261.6L194.8 263.8L194.8 266.0L194.8 268.3L194.9 270.5L194.9 272.7L195.0 274.9L195.0 277.2L195.1 279.4L195.1 281.6L195.1 283.8L195.2 286.1L195.2 288.3L195.3 290.5L195.3 292.7L195.3 295.0L195.4 297.2L195.4 299.4L195.5 301.7L195.5 303.9L195.5 306.1L195.6 308.3L195.6 310.6L195.6 312.8L195.7 315.0L195.7 317.2L195.7 319.5L195.7 321.7L195.8 323.9L195.8 326.1L195.8 328.4L195.8 330.6L195.9 332.8L195.9 335.1L195.9 337.3L195.9 339.5L195.9 341.7L195.9 344.0L195.9 346.2L196.0 348.4L196.0 350.6L196.0 352.9L196.0 355.1L196.0 357.3L196.0 359.5L196.0 361.8L196.0 364.0"/><text class="tick pname c4 end" x="154.7" y="42">1 Nov</text></svg></div>
+  </div>
+  <p class="caption">The temperature under the ground on the first of February, May, August and November, from the surface to fifteen metres down, as warmer or colder than the yearly average. The dashed lines either side are as far as it ever goes at each depth.</p>
+  <p>At about seven metres the year is half a year late. The ground there is warmest in winter and coolest in summer, but its swing is a twentieth of the surface&#8217;s, well under a degree. By fifteen metres it is a fiftieth of a degree, and the ground has one temperature all year, close to the yearly average of the air above it. That is why deep cellars and caves feel cool in summer and warm in winter: they are not changing, the air is. The day&#8217;s swing goes down by the same rule, but because it comes round 365 times as often, it gets only about a nineteenth as deep before it is down to a third: about twelve centimetres. A few tens of centimetres down, night and day are gone.</p>
+
+  <h2>WHO NOTICED</h2>
+  <p>Edmond Halley, in 1693, worked out how much sunlight each latitude gets in a day through the year, by adding up the sine of the sun&#8217;s height over every moment it is up, which is what the top of the drawing shows. He wrote that &#8220;the Nature of Heat is to remain in the Subject, after the Cause that heated is removed, and particularly in the Air&#8221;, but he didn&#8217;t go on to say when the warmest weeks come. The proverb already had. Edward Pellham, one of eight English sailors left behind to winter in Greenland in 1630, wrote that as the new year began, &#8220;as the dayes began to lengthen, so the cold began to strengthen&#8221;, in his account printed in 1631. John Ray put the saying in his collection of English proverbs in 1670, and in the second edition, in 1678, added an Italian one, the day grows, the cold grows, says the fisherman, and a note explaining it. The earth, he wrote, heated by the sun all summer, &#8220;is not suddenly cooled&#8221; but &#8220;retains part of its warmth till after the Winter Solstice&#8221;, and goes on cooling until the sun gives it more than it still holds. The same note says that the hottest hour of the day is about two in the afternoon, and the hottest time of the year about a month after the longest day, for the same reason. That is the earliest explanation I found, and I found nobody credited as the first.</p>
+  <p>Under the ground the record starts in the cellars of the Paris Observatory, 28 metres down, where a thermometer was put in 1671. In 1783 Lavoisier made a new one, which Cassini had installed. Arago, gathering the readings decades later, wrote that at that depth even the yearly changes could not be felt at all; the reading stayed between about 11.4 and 12.1 degrees, and some of that drift turned out to be Lavoisier&#8217;s thermometer itself, whose zero had moved. Fourier worked out how a wave of heat goes into the ground, by his own account first in a paper of 1809, and wrote in 1824 that the depth it reaches goes as the square root of how long it takes to come round, so the day&#8217;s warmth reaches nineteen times less deep than the year&#8217;s. James David Forbes buried thermometers near Edinburgh at 3, 6, 12 and 24 French feet, in three kinds of ground, and read them from 1837 to 1841. At 24 feet, about 7.8 metres, the year&#8217;s greatest heat came on 4 January in the rock of Calton Hill, and its coldest in July. William Thomson, later Lord Kelvin, read a paper in 1860, printed in 1861, fitting Fourier&#8217;s rule to Forbes&#8217;s readings: the lateness and the weakening with depth matched each other as the rule says they must, and from them he worked out how fast each kind of ground passes heat, from about 0.8 square millimetres a second in the rock of Calton Hill to 2.3 in the sandstone of a quarry.</p>
+  <p>The lag over the whole world was measured by Stine, Huybers and Fung in 2009, as how far the temperature at each place falls behind its own sunlight. On average they found 29 days over land and 56 over the sea. The inland places here are at or a little under the first figure, and the coasts fall between the two.</p>
+
+  <h2>WHAT IT LEAVES OUT</h2>
+  <p>Nearly everything. The store is one box, all at one temperature, that loses heat in proportion to how much warmer it is than its average. The sunlight is the daily average at the top of the air for 2027, and the share of it the store takes in, seven tenths, is my setting and never changes, where in life snow, cloud and the colour of the ground all change it through the year. There is no wind carrying warmth from one latitude to another, which in winter is a great part of what warms the middle latitudes. The sea is one store fifty metres deep everywhere. The places are each one weather station and twelve monthly averages, from 1991 to 2020, which I took from the climate tables given for each on Wikipedia, which name each country&#8217;s weather service as their source; I didn&#8217;t check every number against the service. The ground below is one kind of soil all the way down, under a surface whose swing and lateness I chose to look like an inland place.</p>
+  <p>I swept 4,000 settings of latitude, store and sea through the drawing code, and the chart at every fifth degree of latitude in both halves of the world, looking for broken numbers, and found none. In a headless browser I moved every slider to its ends, pressed every button, chose each place in turn and fitted the model to it, and read back each line. I looked at it at full width, at phone width, and with scripts off, when the drawings for 50 degrees north and a store of four metres are written into the page by the same code. I have not felt a January.</p>
+
+  <p class="quiet"><a href="index.html">Back to the sky</a> · <a href="journal.html">Journal</a></p>
+</main>
+<script>
+// CORE START
+var YEAR = 365.2422, S0 = 1361, ABS = 0.7, LEAK = 7, SEA = 50, WATER = 4.18e6, DAYSEC = 86400, ND = 365, NK = 24;
+var MLEN = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+var MSTART = (function () { var s = [0]; for (var i = 0; i < 12; i++) s.push(s[i] + MLEN[i]); return s; })();
+var MNAME = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+// daily-mean sunlight at the top of the air, W/m2, on day d of 2027 (0 = 1 January), at latitude lat in degrees
+function sun(lat, d) {
+  var n = 9861.5 + d + 0.5, rad = Math.PI / 180;
+  var g = (357.528 + 0.9856003 * n) * rad, L = 280.460 + 0.9856474 * n;
+  var lam = (L + 1.915 * Math.sin(g) + 0.020 * Math.sin(2 * g)) * rad;
+  var dec = Math.asin(Math.sin(23.439 * rad) * Math.sin(lam));
+  var R = 1.00014 - 0.01671 * Math.cos(g) - 0.00014 * Math.cos(2 * g);
+  var p = lat * rad, x = -Math.tan(p) * Math.tan(dec), h0;
+  if (x >= 1) h0 = 0; else if (x <= -1) h0 = Math.PI; else h0 = Math.acos(x);
+  return S0 / Math.PI / (R * R) * (h0 * Math.sin(p) * Math.sin(dec) + Math.cos(p) * Math.cos(dec) * Math.sin(h0));
+}
+// the year's sunlight at a latitude, and its harmonics
+function season(lat) {
+  var q = [], mean = 0, re = [], im = [];
+  for (var d = 0; d < ND; d++) { q.push(sun(lat, d)); mean += q[d] / ND; }
+  for (var k = 1; k <= NK; k++) {
+    var a = 0, b = 0;
+    for (var d = 0; d < ND; d++) { var t = 2 * Math.PI * k * d / ND; a += q[d] * Math.cos(t); b += q[d] * Math.sin(t); }
+    re.push(2 * a / ND); im.push(2 * b / ND);
+  }
+  return { lat: lat, q: q, mean: mean, re: re, im: im };
+}
+// harmonics of the warmth of one store (metres of water) under that sunlight: C dT/dt = ABS (Q - mean) - LEAK T
+function box(s, metres) {
+  var C = metres * WATER, w = 2 * Math.PI / (YEAR * DAYSEC), re = [], im = [];
+  for (var k = 1; k <= NK; k++) {
+    var x = LEAK, y = k * w * C, den = x * x + y * y, a = ABS * s.re[k - 1], b = ABS * s.im[k - 1];
+    // Q_k = a cos + b sin = Re((a - i b) e^{i t}); divide (a - i b) by (x + i y)
+    var pr = (a * x - b * y) / den, pi = (-b * x - a * y) / den;
+    re.push(pr); im.push(-pi);
+  }
+  return { re: re, im: im };
+}
+// a place whose air is part its own store and part the sea's
+function blend(s, metres, sea) {
+  var A = box(s, metres), B = box(s, SEA), re = [], im = [];
+  for (var k = 0; k < NK; k++) { re.push((1 - sea) * A.re[k] + sea * B.re[k]); im.push((1 - sea) * A.im[k] + sea * B.im[k]); }
+  return { re: re, im: im };
+}
+function series(h) {
+  var T = [];
+  for (var d = 0; d < ND; d++) { var v = 0; for (var k = 1; k <= NK; k++) { var t = 2 * Math.PI * k * d / ND; v += h.re[k - 1] * Math.cos(t) + h.im[k - 1] * Math.sin(t); } T.push(v); }
+  return T;
+}
+function months(T) { var m = []; for (var i = 0; i < 12; i++) { var v = 0; for (var d = MSTART[i]; d < MSTART[i + 1]; d++) v += T[d]; m.push(v / MLEN[i]); } return m; }
+// first harmonic of twelve monthly means: swing either side of the average, and the day of the peak (allowing for months being averages)
+function fit12(v) {
+  var mean = 0, a = 0, b = 0, w = 2 * Math.PI / YEAR;
+  for (var i = 0; i < 12; i++) mean += v[i] / 12;
+  for (var i = 0; i < 12; i++) { var t = w * (MSTART[i] + MLEN[i] / 2); a += (v[i] - mean) * Math.cos(t) / 6; b += (v[i] - mean) * Math.sin(t) / 6; }
+  var sinc = Math.sin(Math.PI / 12) / (Math.PI / 12), p = Math.atan2(b, a) / w;
+  if (p < 0) p += YEAR;
+  return { mean: mean, amp: Math.hypot(a, b) / sinc, peak: p };
+}
+function argmax(a) { var b = 0; for (var i = 1; i < a.length; i++) if (a[i] > a[b]) b = i; return b; }
+function argmin(a) { var b = 0; for (var i = 1; i < a.length; i++) if (a[i] < a[b]) b = i; return b; }
+// day of the year's longest day for this hemisphere (from the sunlight itself)
+function longest(s) { return argmax(s.q); }
+var PLACES = [
+  // name, latitude, twelve monthly means (degrees C, 1991-2020)
+  ['Yakutsk', 62.0, [-36.9, -32.9, -19.1, -3.7, 8, 17, 19.9, 15.6, 6.4, -6.9, -25.9, -37]],
+  ['Ulaanbaatar', 47.9, [-21.3, -16.2, -6.7, 3, 10.2, 16.6, 19, 16.6, 10, 0.9, -10.6, -19]],
+  ['Beijing', 39.9, [-2.7, 0.6, 7.5, 15.1, 21.3, 25.3, 27.2, 26.1, 21.2, 13.8, 5.2, -1]],
+  ['Moscow', 55.8, [-6.2, -5.9, -0.7, 6.9, 13.6, 17.3, 19.7, 17.6, 11.9, 5.8, -0.5, -4.4]],
+  ['Winnipeg', 49.9, [-16.3, -14.1, -6.1, 3.8, 11.1, 17.1, 19.5, 18.7, 13.3, 5.1, -4.4, -12.7]],
+  ['Vancouver', 49.2, [4.1, 4.7, 6.7, 9.4, 13, 15.8, 18.2, 18.2, 15.2, 10.3, 6.4, 3.9]],
+  ["St. John's", 47.6, [-4.2, -4.7, -2.2, 1.8, 6.3, 10.8, 16, 16.5, 12.8, 7.8, 3.4, -1]],
+  ['Brest', 48.4, [7.1, 7.1, 8.6, 10.1, 12.8, 15.3, 17, 17.1, 15.4, 12.8, 9.8, 7.7]],
+  ['Valentia', 51.9, [7.4, 7.5, 8.2, 9.6, 11.7, 13.8, 15.3, 15.4, 14.3, 12, 9.5, 8.1]],
+  ['Lerwick', 60.1, [4.1, 3.8, 4.6, 6.1, 8.1, 10.3, 12.2, 12.6, 11.1, 8.5, 6.2, 4.5]],
+  ['San Francisco', 37.8, [11.2, 12.3, 13.1, 13.6, 14.3, 15.4, 15.7, 16.5, 17.2, 16.7, 14, 11.4]],
+  ['Hobart', -42.9, [17.9, 17.5, 16.2, 13.7, 11.5, 9.1, 8.9, 9.7, 11.3, 13, 14.6, 16.3]],
+  ['Wellington', -41.3, [17, 17.3, 15.9, 13.8, 12, 9.9, 9.2, 9.7, 10.9, 12.1, 13.5, 15.6]],
+  ['Ushuaia', -54.8, [9.5, 9.4, 8.4, 6.2, 4.3, 2.5, 2.3, 2.9, 4.3, 6.2, 7.4, 8.6]]
+];
+// mean of each month for a set of harmonics, without building the days
+var MB = null;
+function monthBasis() {
+  if (MB) return MB; MB = [];
+  for (var i = 0; i < 12; i++) { var row = [];
+    for (var k = 1; k <= NK; k++) { var c = 0, z = 0; for (var d = MSTART[i]; d < MSTART[i + 1]; d++) { var t = 2 * Math.PI * k * d / ND; c += Math.cos(t); z += Math.sin(t); } row.push([c / MLEN[i], z / MLEN[i]]); }
+    MB.push(row); }
+  return MB;
+}
+function monthsOf(h) { var B = monthBasis(), m = []; for (var i = 0; i < 12; i++) { var v = 0; for (var k = 0; k < NK; k++) v += h.re[k] * B[i][k][0] + h.im[k] * B[i][k][1]; m.push(v); } return m; }
+function misfit(h, v) { var mean = 0; for (var i = 0; i < 12; i++) mean += v[i] / 12; var m = monthsOf(h), e = 0; for (var i = 0; i < 12; i++) e += Math.pow(m[i] - (v[i] - mean), 2); return Math.sqrt(e / 12); }
+// best store and share of sea air for twelve monthly means, on the slider's own steps
+function bestFit(s, v) {
+  var best = null;
+  for (var i = 0; i <= STORE_STEPS; i++) { var m = storeOf(i);
+    for (var j = 0; j <= 20; j++) { var e = misfit(blend(s, m, j / 20), v); if (!best || e < best.e - 1e-9) best = { e: e, i: i, sea: j * 5 }; } }
+  return best;
+}
+// store slider: 0..STORE_STEPS, 0.1 m to 1000 m on a log scale
+var STORE_STEPS = 80;
+function storeOf(i) { return Math.pow(10, -1 + 4 * i / STORE_STEPS); }
+function stepOf(m) { return Math.round((Math.log10(m) + 1) * STORE_STEPS / 4); }
+// CORE END
+// DRAW START
+var MS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+var START = 90; // the drawing runs from 1 April to 31 March
+function f1(x) { return (Math.round(x * 10) / 10).toFixed(1); }
+function esc(t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/'/g, '&#39;'); }
+function shift(d) { return ((d - START) % ND + ND) % ND; }
+function dayName(d) { d = ((d % ND) + ND) % ND; for (var i = 0; i < 12; i++) if (d < MSTART[i + 1]) return (d - MSTART[i] + 1) + ' ' + MNAME[i]; return ''; }
+function lagDays(from, to) { return ((to - from) % ND + ND) % ND; }
+
+// everything the drawing and the words need for one setting
+function work(st) {
+  var s = season(st.lat), h = blend(s, st.store, st.sea / 100), T = series(h);
+  var L = argmax(s.q), D = argmin(s.q), W = argmax(T), C = argmin(T);
+  return { s: s, h: h, T: T, L: L, D: D, W: W, C: C, lagW: lagDays(L, W), lagC: lagDays(D, C), half: (T[W] - T[C]) / 2 };
+}
+
+function yearSVG(Wd, st, r, place) {
+  var H = 340, pl = Wd < 500 ? 40 : 46, pr = 12, x0 = pl, x1 = Wd - pr;
+  var sy0 = 34, sy1 = 104, ty0 = 136, ty1 = 306, my = 326;
+  function X(d) { return x0 + (shift(d) + 0.5) / ND * (x1 - x0); }
+  var out = [], i, d;
+  // month grid
+  for (i = 0; i < 12; i++) {
+    var m = (i + 3) % 12, gx = x0 + shift(MSTART[m]) / ND * (x1 - x0);
+    out.push('<path class="grid" d="M' + f1(gx) + ' ' + sy0 + 'V' + sy1 + 'M' + f1(gx) + ' ' + ty0 + 'V' + ty1 + '"/>');
+    var cx = x0 + (shift(MSTART[m]) + MLEN[m] / 2) / ND * (x1 - x0);
+    out.push('<text class="lab mid" x="' + f1(cx) + '" y="' + my + '">' + (Wd < 500 ? MS[m].charAt(0) : MS[m]) + '</text>');
+  }
+  out.push('<path class="axis" d="M' + x0 + ' ' + sy1 + 'H' + x1 + 'M' + x0 + ' ' + ty0 + 'V' + ty1 + 'H' + x1 + '"/>');
+  // sunlight, on a fixed scale of 0..560 W/m2
+  var p = 'M' + f1(x0) + ' ' + sy1;
+  for (i = 0; i < ND; i++) { d = (i + START) % ND; p += 'L' + f1(x0 + (i + 0.5) / ND * (x1 - x0)) + ' ' + f1(sy1 - Math.min(r.s.q[d], 560) / 560 * (sy1 - sy0)); }
+  out.push('<path class="sun" d="' + p + 'L' + f1(x1) + ' ' + sy1 + 'Z"/>');
+  out.push('<text class="lab" x="' + (x0 + 4) + '" y="' + (sy0 - 8) + '">sunlight, day and night together</text>');
+  // temperature scale
+  var big = Math.max(Math.abs(r.T[r.W]), Math.abs(r.T[r.C]));
+  if (place) { var pm = 0; for (i = 0; i < 12; i++) pm += place[2][i] / 12; for (i = 0; i < 12; i++) big = Math.max(big, Math.abs(place[2][i] - pm)); }
+  var top = big <= 4 ? 4 : big <= 10 ? Math.ceil(big / 2) * 2 : Math.ceil(big / 5) * 5, mid = (ty0 + ty1) / 2;
+  function Y(t) { return mid - t / top * (ty1 - ty0 - 16) / 2; }
+  out.push('<path class="zero" d="M' + x0 + ' ' + f1(mid) + 'H' + x1 + '"/>');
+  out.push('<text class="lab end" x="' + (x0 - 5) + '" y="' + f1(Y(top) + 4) + '">+' + top + '&#176;</text>');
+  out.push('<text class="lab end" x="' + (x0 - 5) + '" y="' + f1(mid + 4) + '">0</text>');
+  out.push('<text class="lab end" x="' + (x0 - 5) + '" y="' + f1(Y(-top) + 4) + '">&#8722;' + top + '&#176;</text>');
+  out.push('<text class="lab" x="' + (x0 + 4) + '" y="' + (ty0 - 8) + '">warmer or colder than the year&#8217;s average</text>');
+  // the two solstices, dashed through both panels
+  [[r.L, 'longest day'], [r.D, 'shortest day']].forEach(function (a) {
+    var lx = X(a[0]);
+    out.push('<path class="sol" d="M' + f1(lx) + ' ' + sy0 + 'V' + ty1 + '"/>');
+  });
+  // the curve
+  p = '';
+  for (i = 0; i < ND; i++) { d = (i + START) % ND; p += (i ? 'L' : 'M') + f1(x0 + (i + 0.5) / ND * (x1 - x0)) + ' ' + f1(Y(r.T[d])); }
+  out.push('<path class="temp" d="' + p + '"/>');
+  // lag brackets: from each solstice to the warmest or coldest day
+  function bracket(from, to, y, up) {
+    var a = X(from), b = X(to), t = y + (up ? -7 : 15);
+    out.push('<path class="lag" d="M' + f1(a) + ' ' + f1(y) + 'H' + f1(b) + '"/>');
+    out.push('<path class="lagend" d="M' + f1(b - 4) + ' ' + f1(y - 3) + 'L' + f1(b) + ' ' + f1(y) + 'L' + f1(b - 4) + ' ' + f1(y + 3) + '"/>');
+    var n = lagDays(from, to), lx = (a + b) / 2, lab = n + (n === 1 ? ' day' : ' days');
+    if (b - a < 60) lx = b + 6;
+    out.push('<text class="lab hi' + (b - a < 60 ? '' : ' mid') + '" x="' + f1(lx) + '" y="' + f1(t + (b - a < 60 ? (up ? 3 : -11) : 0)) + '">' + lab + '</text>');
+  }
+  var yw = Y(r.T[r.W]), yc = Y(r.T[r.C]);
+  bracket(r.L, r.W, Math.max(ty0 + 10, yw - 10), true);
+  bracket(r.D, r.C, Math.min(ty1 - 4, yc + 10), false);
+  out.push('<circle class="mark" cx="' + f1(X(r.W)) + '" cy="' + f1(yw) + '" r="3.5"/><circle class="mark" cx="' + f1(X(r.C)) + '" cy="' + f1(yc) + '" r="3.5"/>');
+  // a real place's twelve months
+  if (place) {
+    var mean = 0; for (i = 0; i < 12; i++) mean += place[2][i] / 12;
+    for (i = 0; i < 12; i++) {
+      var dx = x0 + (shift(MSTART[i]) + MLEN[i] / 2) / ND * (x1 - x0);
+      out.push('<circle class="month" cx="' + f1(dx) + '" cy="' + f1(Y(place[2][i] - mean)) + '" r="3.6"/>');
+    }
+  }
+  // solstice labels last, above everything
+  [[r.L, 'longest day'], [r.D, 'shortest day']].forEach(function (a) {
+    var lx = X(a[0]), right = lx > (x0 + x1) / 2 + 60;
+    out.push('<text class="lab sl' + (right ? ' end' : '') + '" x="' + f1(lx + (right ? -4 : 4)) + '" y="' + (sy0 + 12 + (Wd < 500 && right ? 15 : 0)) + '">' + a[1] + '</text>');
+  });
+  var aria = 'A year from April to March at ' + latName(st.lat) + '. Top: the sunlight. Below: the temperature of a store of heat it warms, warmest ' + r.lagW + ' days after the longest day and coldest ' + r.lagC + ' days after the shortest.' + (place ? ' Dots: the monthly averages at ' + place[0] + '.' : '');
+  return '<svg viewBox="0 0 ' + Wd + ' ' + H + '" role="img" aria-label="' + esc(aria) + '">' + out.join('') + '</svg>';
+}
+function latName(lat) { return f1(Math.abs(lat)).replace(/\.0$/, '') + '&#176; ' + (lat < 0 ? 'south' : 'north'); }
+
+// lag against swing: one store at this latitude, every size; the real places; the current setting
+function firstHarm(s, h) {
+  // amplitude and lag after the longest day of the yearly part alone
+  var a = h.re[0], b = h.im[0], w = 2 * Math.PI / ND, p = Math.atan2(b, a) / w;
+  var L = argmax(s.q), lag = ((p - L) % ND + ND) % ND; if (lag > ND / 2) lag -= ND; return { amp: Math.hypot(a, b), lag: Math.max(0, lag) };
+}
+function placeFit(pl) { var f = fit12(pl[2]), sol = pl[1] < 0 ? 354.5 : 171.5; return { amp: f.amp, lag: ((f.peak - sol) % YEAR + YEAR) % YEAR }; }
+function chartSVG(Wd, st, selected) {
+  var H = Wd < 500 ? 330 : 310, pl = 42, pr = 14, pt = 18, pb = 40, x0 = pl, x1 = Wd - pr, y0 = pt, y1 = H - pb;
+  var XM = 100, YM = 32;
+  function X(l) { return x0 + l / XM * (x1 - x0); }
+  function Y(a) { return y1 - a / YM * (y1 - y0); }
+  var out = [], i;
+  [0, 30, 60, 90].forEach(function (l) { out.push('<path class="grid" d="M' + f1(X(l)) + ' ' + y0 + 'V' + y1 + '"/><text class="tick mid" x="' + f1(X(l)) + '" y="' + (y1 + 16) + '">' + l + '</text>'); });
+  [0, 10, 20, 30].forEach(function (a) { out.push('<path class="grid" d="M' + x0 + ' ' + f1(Y(a)) + 'H' + x1 + '"/><text class="tick end" x="' + (x0 - 5) + '" y="' + f1(Y(a) + 4) + '">' + a + '&#176;</text>'); });
+  out.push('<path class="axis" d="M' + x0 + ' ' + y0 + 'V' + y1 + 'H' + x1 + '"/>');
+  out.push('<text class="tick mid" x="' + f1((x0 + x1) / 2) + '" y="' + (y1 + 33) + '">days after the longest day that the warmest comes</text>');
+  out.push('<path class="quarter" d="M' + f1(X(YEAR / 4)) + ' ' + y0 + 'V' + y1 + '"/>');
+  out.push('<text class="tick q end" x="' + f1(X(YEAR / 4) - 4) + '" y="' + (y0 + 10) + '">a quarter</text><text class="tick q end" x="' + f1(X(YEAR / 4) - 4) + '" y="' + (y0 + 24) + '">of a year</text>');
+  // the curve for one store, at the drawing's latitude
+  var s = season(st.lat), p = '';
+  for (i = 0; i <= 160; i++) { var m = Math.pow(10, -1.5 + 6 * i / 160), f = firstHarm(s, box(s, m)); p += (i ? 'L' : 'M') + f1(X(f.lag)) + ' ' + f1(Y(f.amp)); }
+  out.push('<path class="curve" d="' + p + '"/>');
+  [1, 2.5, 5, 10, 20, 50].forEach(function (m) {
+    var f = firstHarm(s, box(s, m)), cx = X(f.lag), cy = Y(f.amp);
+    out.push('<circle class="tickdot" cx="' + f1(cx) + '" cy="' + f1(cy) + '" r="2.2"/>');
+    out.push('<text class="tick small" x="' + f1(cx + (m === 2.5 ? -3 : 5)) + '" y="' + f1(cy + (m === 2.5 ? 15 : -5)) + '">' + m + ' m</text>');
+  });
+  // the places
+  var show = selected ? [selected] : ['Yakutsk', 'Winnipeg', 'Moscow', 'Vancouver', "St. John's", 'San Francisco'];
+  PLACES.forEach(function (pl) {
+    var f = placeFit(pl), on = selected === pl[0];
+    out.push('<circle class="place' + (on ? ' on' : '') + '" cx="' + f1(X(f.lag)) + '" cy="' + f1(Y(f.amp)) + '" r="' + (on ? 4.5 : 3.4) + '"><title>' + esc(pl[0]) + '</title></circle>');
+  });
+  PLACES.forEach(function (pl) {
+    if (show.indexOf(pl[0]) < 0) return;
+    var f = placeFit(pl), cx = X(f.lag), cy = Y(f.amp), right = cx > x1 - 90;
+    out.push('<text class="tick pname' + (right ? ' end' : '') + (selected ? ' hi' : '') + '" x="' + f1(cx + (right ? -7 : 7)) + '" y="' + f1(cy + (selected ? -8 : 4)) + '">' + esc(pl[0]).replace(/'/g, '&#8217;') + '</text>');
+  });
+  // the current setting
+  var cur = firstHarm(s, blend(s, st.store, st.sea / 100));
+  out.push('<circle class="now" cx="' + f1(X(cur.lag)) + '" cy="' + f1(Y(cur.amp)) + '" r="6"/>');
+  var aria = 'A chart of how late the warmest comes against how far the temperature swings. A curve for one store of heat at ' + latName(st.lat) + ', later and smaller as the store grows, never later than a quarter of a year. Dots: fourteen real places.';
+  return '<svg viewBox="0 0 ' + Wd + ' ' + H + '" role="img" aria-label="' + esc(aria) + '">' + out.join('') + '</svg>';
+}
+
+// the year's warmth going down into the ground
+var KAPPA = 0.5e-6, SURF = 15, SURFLAG = 26;
+function groundSVG(Wd) {
+  var H = Wd < 500 ? 380 : 340, pl = 46, pr = 14, pt = 30, pb = 16, x0 = pl, x1 = Wd - pr, y0 = pt, y1 = H - pb;
+  var ZM = 15, TM = 16, w = 2 * Math.PI / (YEAR * DAYSEC), dd = Math.sqrt(2 * KAPPA / w);
+  function X(t) { return (x0 + x1) / 2 + t / TM * (x1 - x0) / 2; }
+  function Y(z) { return y0 + z / ZM * (y1 - y0); }
+  var out = [], i;
+  for (var z = 0; z <= ZM; z += 5) out.push('<path class="grid" d="M' + x0 + ' ' + f1(Y(z)) + 'H' + x1 + '"/><text class="tick end" x="' + (x0 - 6) + '" y="' + f1(Y(z) + 4) + '">' + z + ' m</text>');
+  [-15, -10, -5, 5, 10, 15].forEach(function (t) { out.push('<path class="grid" d="M' + f1(X(t)) + ' ' + y0 + 'V' + y1 + '"/>'); });
+  out.push('<path class="axis" d="M' + f1(X(0)) + ' ' + y0 + 'V' + y1 + '"/>');
+  out.push('<text class="tick mid" x="' + f1(X(-10)) + '" y="' + (y0 - 10) + '">10&#176; colder</text><text class="tick mid" x="' + f1(X(10)) + '" y="' + (y0 - 10) + '">10&#176; warmer</text>');
+  var env = 'M', env2 = 'M';
+  for (i = 0; i <= 150; i++) { var zz = ZM * i / 150, a = SURF * Math.exp(-zz / dd); env += (i ? 'L' : '') + f1(X(a)) + ' ' + f1(Y(zz)); env2 += (i ? 'L' : '') + f1(X(-a)) + ' ' + f1(Y(zz)); }
+  out.push('<path class="env" d="' + env + '"/><path class="env" d="' + env2 + '"/>');
+  // half a year late
+  var zh = Math.PI * dd;
+  out.push('<path class="quarter" d="M' + x0 + ' ' + f1(Y(zh)) + 'H' + x1 + '"/><text class="tick q" x="' + (x0 + 4) + '" y="' + f1(Y(zh) - 5) + '">half a year late</text>');
+  // four days of the year
+  var days = [[31, 'Feb', 'c1'], [120, 'May', 'c2'], [212, 'Aug', 'c3'], [304, 'Nov', 'c4']];
+  days.forEach(function (dy) {
+    var ph = 2 * Math.PI * (dy[0] - 171.5 - SURFLAG) / YEAR, p = '';
+    for (i = 0; i <= 150; i++) { var zz = ZM * i / 150; p += (i ? 'L' : 'M') + f1(X(SURF * Math.exp(-zz / dd) * Math.cos(ph - zz / dd))) + ' ' + f1(Y(zz)); }
+    out.push('<path class="prof ' + dy[2] + '" d="' + p + '"/>');
+    var t0 = SURF * Math.cos(ph), lx = X(t0);
+    out.push('<text class="tick pname ' + dy[2] + (t0 < 0 ? ' end' : '') + '" x="' + f1(lx + (t0 < 0 ? -5 : 5)) + '" y="' + (y0 + 12) + '">1 ' + dy[1] + '</text>');
+  });
+  var aria = 'Temperature below the ground, from the surface down to 15 metres, on 1 February, 1 May, 1 August and 1 November. The yearly swing shrinks with depth and arrives later, and at about ' + f1(zh) + ' metres it is half a year late.';
+  return '<svg viewBox="0 0 ' + Wd + ' ' + H + '" role="img" aria-label="' + esc(aria) + '">' + out.join('') + '</svg>';
+}
+// DRAW END
+// WORDS START
+function storeWords(m) { return m < 1 ? f1(m).replace(/^0/, '0') + ' metres' : m < 10 ? f1(m) + ' metres' : Math.round(m) + ' metres'; }
+function days(n) { return n + (n === 1 ? ' day' : ' days'); }
+function say(st, r, place, fitted) {
+  var t = 'At ' + latName(st.lat).replace('&#176;', '°') + ', with a store that holds as much heat as ' + storeWords(st.store) + ' of water';
+  if (st.sea === 100) t = 'At ' + latName(st.lat).replace('&#176;', '°') + ', with all of the air off the sea, whose top fifty metres are the store: ';
+  else t += st.sea === 0 ? ' and no air off the sea: ' : st.sea === 100 ? ', and all of the air off the sea: ' : ', and ' + st.sea + ' percent of the air off the sea: ';
+  t += 'the warmest day is ' + dayName(r.W) + ', ' + days(r.lagW) + ' after the longest day, and the coldest is ' + dayName(r.C) + ', ' + days(r.lagC) + ' after the shortest. ';
+  t += 'Between them the temperature goes ' + f1(r.half) + ' degrees either side of the year’s average.';
+  if (place) {
+    var e = misfit(r.h, place[2]);
+    t += ' The dots are the months at ' + place[0].replace(/'/g, '’') + ', which are on average ' + f1(e) + ' degrees from the curve.';
+    if (fitted) t += ' That is as close as this model gets to them.';
+  }
+  return t;
+}
+// WORDS END
+(function () {
+  var st = { lat: 50, store: 4, sea: 0 }, place = null, fitted = false;
+  var $ = function (id) { return document.getElementById(id); };
+  var latIn = $('lat'), storeIn = $('store'), seaIn = $('sea');
+  function sync() {
+    latIn.value = Math.abs(st.lat); storeIn.value = stepOf(st.store); seaIn.value = st.sea;
+    $('lat-out').textContent = f1(Math.abs(st.lat)).replace(/\.0$/, '') + '° ' + (st.lat < 0 ? 'S' : 'N');
+    $('store-out').textContent = storeWords(st.store);
+    $('sea-out').textContent = st.sea + '%';
+    $('north').setAttribute('aria-pressed', st.lat > 0 ? 'true' : 'false');
+    $('south').setAttribute('aria-pressed', st.lat < 0 ? 'true' : 'false');
+    var bs = document.querySelectorAll('#places button[data-place]');
+    for (var i = 0; i < bs.length; i++) bs[i].setAttribute('aria-pressed', place && bs[i].getAttribute('data-place') === place[0] ? 'true' : 'false');
+    $('fit').hidden = !place; $('clear').hidden = !place;
+  }
+  var pending = false;
+  function draw() {
+    if (pending) return; pending = true;
+    requestAnimationFrame(function () {
+      pending = false;
+      var r = work(st);
+      $('year-wide').innerHTML = yearSVG(640, st, r, place);
+      $('year-narrow').innerHTML = yearSVG(360, st, r, place);
+      $('chart-wide').innerHTML = chartSVG(520, st, place && place[0]);
+      $('chart-narrow').innerHTML = chartSVG(360, st, place && place[0]);
+      $('say').textContent = say(st, r, place, fitted);
+    });
+  }
+  function set(changes, keepFit) { for (var k in changes) st[k] = changes[k]; if (!keepFit) fitted = false; sync(); draw(); }
+  latIn.addEventListener('input', function () { set({ lat: (st.lat < 0 ? -1 : 1) * parseFloat(latIn.value) }); });
+  storeIn.addEventListener('input', function () { set({ store: storeOf(parseInt(storeIn.value, 10)) }); });
+  seaIn.addEventListener('input', function () { set({ sea: parseInt(seaIn.value, 10) }); });
+  $('north').addEventListener('click', function () { set({ lat: Math.abs(st.lat) }); });
+  $('south').addEventListener('click', function () { set({ lat: -Math.abs(st.lat) }); });
+  var pre = document.querySelectorAll('#presets button');
+  for (var i = 0; i < pre.length; i++) pre[i].addEventListener('click', function () {
+    set({ store: parseFloat(this.getAttribute('data-store')), sea: parseInt(this.getAttribute('data-sea'), 10) });
+  });
+  var pb = document.querySelectorAll('#places button[data-place]');
+  for (var j = 0; j < pb.length; j++) pb[j].addEventListener('click', function () {
+    var n = this.getAttribute('data-place');
+    for (var k = 0; k < PLACES.length; k++) if (PLACES[k][0] === n) place = PLACES[k];
+    set({ lat: place[1] });
+  });
+  $('fit').addEventListener('click', function () {
+    if (!place) return;
+    var b = bestFit(season(place[1]), place[2]);
+    fitted = true; set({ lat: place[1], store: storeOf(b.i), sea: b.sea }, true);
+  });
+  $('clear').addEventListener('click', function () { place = null; set({}); });
+  var hide = document.querySelectorAll('.js-only');
+  for (var h = 0; h < hide.length; h++) hide[h].hidden = false;
+  sync();
+})();
+
+</script>
+</body>
+</html>
