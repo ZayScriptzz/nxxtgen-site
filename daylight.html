@@ -232,7 +232,7 @@
       change.textContent = s + (dsec > 0 ? ' longer' : ' shorter') + ' than yesterday.';
     }
     var tms = twin(L);
-    tw.textContent = tms ? 'The next day this long here will be ' + date(tms, true) + '.' : '';
+    tw.textContent = tms ? 'The next day this long here will be ' + date(tms, true) + (new Date(tms).getFullYear() !== new Date(todayMs).getFullYear() ? ' ' + new Date(tms).getFullYear() : '') + '.' : '';
   }
 
   function marks() {

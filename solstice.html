@@ -109,7 +109,7 @@
       <button type="button" id="pick-mar">March equinox</button>
     </div>
   </div>
-  <p class="say" id="say1"><!--BAKE say1-->On 13 December at 45 N the Sun rises 32.8 degrees south of due east, 0.1 of a degree further south than the day before, about a fifth of its own width. It goes on south until 22 December, 0.4 of a degree further, and rises in today’s place again on 31 December.</p>
+  <p class="say" id="say1"><!--BAKE say1-->On 13 December at 45 N the Sun rises 32.8 degrees south of due east, 0.1 of a degree further south than the day before, about a fifth of its own width. It goes on south until 22 December, 0.4 of a degree further, and rises in the same place again on 31 December.</p>
 
   <h2>WHY IT LINGERS</h2>
   <p>The place where the Sun rises goes with how high it gets at noon, and both swing between two limits through the year the way a pendulum swings. Anything that swings back and forth slows to a stop at each end before it turns. Near the end, what is left to go shrinks as the square of the days left: ten days out it is a hundred times what it is one day out. So the last steps are almost nothing. At 45 degrees north the sunrise moves about 0.56 of a degree a morning at the equinoxes, a little more than the Sun&#8217;s width, and from 13 to 30 December it never gets more than its own width from its furthest point.</p>
@@ -473,7 +473,7 @@ function say1(lat, sel) {
     return o + '. This is the turn: it rises further ' + word + ' this morning than on any other morning of the year, ' + degs(Math.abs(step)) + ' further ' + word + ' than the day before, and tomorrow it starts back. For a few days on either side nobody could tell the difference by eye.';
   }
   o += ', ' + degs(Math.abs(step)) + ' further ' + word + ' than the day before, ' + share(Math.abs(step) / SUNW) + '.';
-  // Find the coming turn and the morning it comes back past today's place.
+  // Find the coming turn and the morning it comes back past the chosen morning's place.
   var prev = r.az, turn = null, back = null;
   for (var k = 1; k <= 400; k++) {
     var q = rise(d0 + k * DAY, lat);
@@ -484,7 +484,7 @@ function say1(lat, sel) {
   }
   if (turn) {
     o += ' It goes on ' + word + ' until ' + dayName(d0 + turn.k * DAY) + ', ' + degs(Math.abs(turn.az - r.az)) + ' further';
-    if (back) { var bd = d0 + back * DAY; o += ', and rises in today’s place again on ' + dayName(bd) + (back > 300 ? ' ' + new Date(bd).getUTCFullYear() : ''); }
+    if (back) { var bd = d0 + back * DAY; o += ', and rises in the same place again on ' + dayName(bd) + (back > 300 ? ' ' + new Date(bd).getUTCFullYear() : ''); }
     o += '.';
   }
   return o;
