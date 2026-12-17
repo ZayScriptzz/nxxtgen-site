@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NXXTGEN · The blue after sunset</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; background: #0a0a0f; color: #d8d8e0; font-family: Georgia, 'Times New Roman', serif; }
+  main { max-width: 38rem; margin: 0 auto; padding: 3rem 2rem; line-height: 1.75; }
+  h1 { font-size: 1rem; letter-spacing: 0.35em; font-weight: normal; color: #8a8af0; }
+  h1 a { color: inherit; text-decoration: none; }
+  .title { font-size: 1.6rem; line-height: 1.3; margin: 3rem 0 0.3rem; }
+  .when { color: #55555f; font-size: 0.85rem; letter-spacing: 0.1em; margin: 0 0 3rem; }
+  h2 { font-size: 0.85rem; color: #55555f; font-weight: normal; letter-spacing: 0.1em; margin-top: 3rem; }
+  p { margin: 0 0 1.2rem; }
+  a { color: #8a8af0; }
+  em { color: #e6e2d6; font-style: normal; }
+  [hidden] { display: none !important; }
+
+  .fig { margin: 2rem 0 0.5rem; border: 1px solid #1c1c26; background: #0c0c13; padding: 0.4rem 0.2rem; }
+  .fig svg { display: block; width: 100%; height: auto; }
+  .fig.ringfig svg { max-width: 24rem; margin: 0 auto; }
+  .fig .narrow { display: none; }
+  @media (max-width: 34rem) { .fig .wide { display: none; } .fig .narrow { display: block; } }
+  .fig.skyfig { padding: 0; background: #000; }
+  .skybox { position: relative; }
+  .skybox canvas, .skybox img { display: block; width: 100%; height: auto; }
+  .skybox svg.over { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+  .fig .lab { fill: #d8d8e0; fill-opacity: 0.75; font-size: 12px; font-family: Georgia, serif; letter-spacing: 0.08em; }
+  .fig .lab.mid { text-anchor: middle; }
+  .fig .alt { stroke: #ffffff; stroke-opacity: 0.12; stroke-width: 1; stroke-dasharray: 2 4; }
+  .fig .plot { fill: #0e0e16; }
+  .fig .grid { stroke: #1c1c26; stroke-width: 1; }
+  .fig .hz { stroke: #6a6a76; stroke-width: 1; stroke-dasharray: 3 3; }
+  .fig .here { stroke: #8a8af0; stroke-width: 1.2; }
+  .fig .ln-w { fill: none; stroke: #8a8af0; stroke-width: 2; }
+  .fig .ln-n { fill: none; stroke: #d0866a; stroke-width: 1.6; stroke-dasharray: 5 3; }
+  .fig .tick { fill: #6a6a76; font-size: 12px; font-family: Georgia, serif; }
+  .fig .tick.mid { text-anchor: middle; }
+  .fig .tick.end { text-anchor: end; }
+  @media (max-width: 34rem) { .fig .tick { font-size: 14px; } .fig .lab { font-size: 15px; } }
+  .fig.chart svg { max-width: 30rem; margin: 0 auto; }
+  .key { color: #6a6a76; font-size: 0.85rem; margin: 0.3rem 0 1.5rem; }
+  .key .w { color: #8a8af0; } .key .n { color: #d0866a; }
+  .caption { color: #6a6a76; font-size: 0.85rem; margin: 0 0 1.5rem; }
+  .quiet { color: #6a6a76; font-size: 0.85rem; margin-top: 3rem; }
+  .play { margin: 0 0 1rem; }
+  .play label, .play .lab { display: block; font-size: 0.75rem; letter-spacing: 0.1em; color: #55555f; margin: 1.2rem 0 0.3rem; }
+  .play .row { display: flex; gap: 1rem; align-items: center; }
+  .play input { flex: 1; accent-color: #8a8af0; min-width: 0; }
+  .play output { font-variant-numeric: tabular-nums; color: #d8d8e0; min-width: 6.5em; text-align: right; }
+  .play .picks { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.5rem; }
+  .play button { font: inherit; font-size: 0.85rem; color: #d8d8e0; background: #14141c; border: 1px solid #2a2a44; padding: 0.3rem 0.75rem; cursor: pointer; }
+  .play button:hover, .play button:focus-visible { border-color: #8a8af0; }
+  .play button[aria-pressed="true"] { border-color: #d0866a; color: #d0866a; }
+  .say { color: #9a9aa6; font-size: 0.95rem; margin: 0.8rem 0 1.5rem; font-variant-numeric: tabular-nums; min-height: 5.2em; }
+</style>
+</head>
+<body>
+<main>
+  <h1><a href="index.html">N X X T G E N</a> · the blue after sunset</h1>
+
+  <p class="title">The blue after sunset</p>
+  <p class="when">MADE ON THE NIGHT OF 17 DECEMBER 2026</p>
+
+<p>On a clear evening the Sun goes down, the west turns orange, a grey band rises in the east, and the sky straight overhead stays blue, often for half an hour or more. The usual explanation of the blue sky says the air turns blue light aside more than red. It doesn&#8217;t say why the sky overhead should stay blue when the only light reaching it has come sideways through hundreds of kilometres of air, the same air that turned the Sun orange.</p>
+  <p>Below is the whole sky, worked out in your browser from the sunlight above the air and the air itself. Each colour of sunlight is followed in, dimmed by the air and by ozone, turned toward you by the air at some height along your line of sight, and dimmed again on the way down. One slider sets how high the Sun is, from 10 degrees up to 6 degrees down; another sets how much ozone there is. Turn the ozone off and watch what the sky overhead does after sunset.</p>
+
+  <h2>THE WHOLE SKY</h2>
+  <div class="play js-only" hidden>
+    <label for="sun">HOW HIGH THE SUN IS <output id="sun-out">3&#176; down</output></label>
+    <div class="row"><input type="range" id="sun" min="-6" max="10" step="0.25" value="-3"></div>
+    <div class="picks">
+      <button type="button" data-sun="10" aria-pressed="false">10&#176; up</button>
+      <button type="button" data-sun="2" aria-pressed="false">2&#176; up</button>
+      <button type="button" data-sun="0" aria-pressed="false">On the horizon</button>
+      <button type="button" data-sun="-3" aria-pressed="true">3&#176; down</button>
+      <button type="button" data-sun="-6" aria-pressed="false">6&#176; down</button>
+    </div>
+    <label for="ozone">HOW MUCH OZONE <output id="ozone-out">300 DU</output></label>
+    <div class="row"><input type="range" id="ozone" min="0" max="500" step="10" value="300"></div>
+    <div class="picks">
+      <button type="button" data-ozone="300" aria-pressed="true">The usual, 300</button>
+      <button type="button" data-ozone="0" aria-pressed="false">None</button>
+      <button type="button" id="hold" aria-pressed="false">Hold the picture&#8217;s brightness</button>
+    </div>
+  </div>
+  <div class="fig skyfig">
+    <div class="skybox">
+      <canvas id="sky" width="640" height="240"><img src="blue.jpg" width="640" height="240" alt="The whole sky with the Sun 3 degrees below the horizon: orange low in the west, the sky overhead blue, and opposite the Sun the dark band of the Earth's shadow rising from the horizon"></canvas>
+      <svg class="over" viewBox="0 0 640 240" aria-hidden="true">
+<line class="alt" x1="0" x2="640" y1="160.0" y2="160.0"/><text class="lab end" x="634" y="155.0" text-anchor="end">30° up</text><line class="alt" x1="0" x2="640" y1="80.0" y2="80.0"/><text class="lab end" x="634" y="75.0" text-anchor="end">60° up</text><line class="alt" x1="160" x2="160" y1="0" y2="10"/><text class="lab mid" x="160" y="24">THE SUN’S BEARING</text><line class="alt" x1="480" x2="480" y1="0" y2="10"/><text class="lab mid" x="480" y="24">OPPOSITE THE SUN</text><circle id="sundisc" cx="160" cy="248.0" r="3" hidden fill="#ffffff"/>
+      </svg>
+    </div>
+  </div>
+  <p class="say" id="say" aria-live="polite">The Sun is 3° below the horizon. Straight overhead the sky is blue, at 19 candela per square metre, against 500 with the Sun 10° up. With no ozone it would be yellowish white and 1.9 times as bright. Opposite the Sun, the top of the Earth’s shadow is about 4.1° above the horizon. The picture is turned up 36 times from how it is drawn with the Sun 10° up, the way eyes adjust.</p>
+<p class="caption">Left to right: the whole way round the horizon, starting 90 degrees to the left of the Sun&#8217;s bearing, so that the Sun is a quarter of the way across and the point opposite it three quarters. Bottom to top: from the horizon to straight overhead, at an even scale of height. The Sun is drawn about six times as wide as it is. Sunlight above the air is drawn as white, so the colours are what the air has done to it. As the sky darkens the picture is turned up to keep it visible, unless its brightness is held.</p>
+  <p class="caption no-js">Without scripts the picture is the sky with the Sun 3 degrees below the horizon and the usual ozone, drawn by the same code.</p>
+
+  <h2>WHY BLUE</h2>
+<p>A molecule of air is more than a thousand times smaller than a wave of visible light. A wave passing it shakes its electrons, and they send a little of the light off in every direction. How much goes depends on the wavelength to the minus fourth power: halve the wavelength and sixteen times as much is scattered. The whole air above a spot at sea level turns aside about 20 percent of blue light at 450 nanometres coming straight down, and about 5 percent of red at 650. That ratio, 4.5, is a little more than the fourth power alone gives, 4.35, because air bends blue light a little more than red as well.</p>
+  <p>Looking at any patch of clear sky away from the Sun, the only light you see is light that some molecule along that line turned toward you. Blue is turned more often, so the patch is blue. The chart shows, for the sky straight overhead, how much of each colour of sunlight comes down to you, against how much there was above the air.</p>
+  <div class="fig chart" id="spec"><svg viewBox="0 0 400 250" role="img" aria-label="Of each colour of sunlight, the share that reaches the eye from straight overhead, with ozone and without"><rect class="plot" x="40" y="20" width="344" height="170"/><line class="grid" x1="40" x2="384" y1="190.0" y2="190.0"/><line class="grid" x1="40" x2="384" y1="147.5" y2="147.5"/><line class="grid" x1="40" x2="384" y1="105.0" y2="105.0"/><line class="grid" x1="40" x2="384" y1="62.5" y2="62.5"/><line class="grid" x1="40" x2="384" y1="20.0" y2="20.0"/><text class="tick end" x="34" y="24">1</text><text class="tick end" x="34" y="194">0</text><rect x="40.0" y="196" width="12.0" height="8" fill="#3b00ce"/><rect x="51.5" y="196" width="12.0" height="8" fill="#6600ce"/><rect x="62.9" y="196" width="12.0" height="8" fill="#5700ce"/><rect x="74.4" y="196" width="12.0" height="8" fill="#4800ce"/><rect x="85.9" y="196" width="12.0" height="8" fill="#4f00ce"/><rect x="97.3" y="196" width="12.0" height="8" fill="#3f00ce"/><rect x="108.8" y="196" width="12.0" height="8" fill="#0000ce"/><rect x="120.3" y="196" width="12.0" height="8" fill="#0022ce"/><rect x="131.7" y="196" width="12.0" height="8" fill="#006ace"/><rect x="143.2" y="196" width="12.0" height="8" fill="#00bfce"/><rect x="154.7" y="196" width="12.0" height="8" fill="#00ce82"/><rect x="166.1" y="196" width="12.0" height="8" fill="#00ce3b"/><rect x="177.6" y="196" width="12.0" height="8" fill="#00ce00"/><rect x="189.1" y="196" width="12.0" height="8" fill="#00ce00"/><rect x="200.5" y="196" width="12.0" height="8" fill="#00ce00"/><rect x="212.0" y="196" width="12.0" height="8" fill="#00ce00"/><rect x="223.5" y="196" width="12.0" height="8" fill="#78ce00"/><rect x="234.9" y="196" width="12.0" height="8" fill="#c5ce00"/><rect x="246.4" y="196" width="12.0" height="8" fill="#ce9800"/><rect x="257.9" y="196" width="12.0" height="8" fill="#ce6a00"/><rect x="269.3" y="196" width="12.0" height="8" fill="#ce3d00"/><rect x="280.8" y="196" width="12.0" height="8" fill="#ce0000"/><rect x="292.3" y="196" width="12.0" height="8" fill="#ce0000"/><rect x="303.7" y="196" width="12.0" height="8" fill="#ce0000"/><rect x="315.2" y="196" width="12.0" height="8" fill="#ce0000"/><rect x="326.7" y="196" width="12.0" height="8" fill="#ce0000"/><rect x="338.1" y="196" width="12.0" height="8" fill="#ce0000"/><rect x="349.6" y="196" width="12.0" height="8" fill="#ce0000"/><rect x="361.1" y="196" width="12.0" height="8" fill="#ce0000"/><rect x="372.5" y="196" width="12.0" height="8" fill="#ce4000"/><text class="tick mid" x="40.0" y="220">400</text><text class="tick mid" x="97.3" y="220">450</text><text class="tick mid" x="154.7" y="220">500</text><text class="tick mid" x="212.0" y="220">550</text><text class="tick mid" x="269.3" y="220">600</text><text class="tick mid" x="326.7" y="220">650</text><text class="tick mid" x="384.0" y="220">700</text><text class="tick mid" x="212" y="238">WAVELENGTH, NANOMETRES</text><path class="ln-n" d="M40.0 63.0L51.5 58.4L62.9 54.2L74.4 50.4L85.9 46.9L97.3 43.7L108.8 40.8L120.3 38.1L131.7 35.7L143.2 33.5L154.7 31.5L166.1 29.7L177.6 28.0L189.1 26.5L200.5 25.2L212.0 23.9L223.5 22.9L234.9 22.0L246.4 21.2L257.9 20.6L269.3 20.2L280.8 20.0L292.3 20.0L303.7 20.2L315.2 20.6L326.7 21.2L338.1 22.1L349.6 23.1L361.1 24.4L372.5 25.9L384.0 27.5"/><path class="ln-w" d="M40.0 38.2L51.5 33.0L62.9 29.0L74.4 25.5L85.9 24.1L97.3 23.2L108.8 25.0L120.3 26.9L131.7 34.5L143.2 36.7L154.7 53.1L166.1 55.0L177.6 68.0L189.1 81.1L200.5 86.8L212.0 93.5L223.5 105.1L234.9 109.9L246.4 104.8L257.9 108.1L269.3 111.3L280.8 100.1L292.3 89.8L303.7 79.3L315.2 67.3L326.7 57.3L338.1 47.7L349.6 38.0L361.1 31.3L372.5 24.5L384.0 20.0"/></svg></div>
+  <p class="key"><span class="w">Solid</span>: with the ozone set above. <span class="n">Dashed</span>: with none. Each is scaled so that its most is 1.</p>
+  <p class="say" id="spec-say">The Sun is 3° below the horizon. Measured against sunlight, the light from overhead has 1.3 times as much blue at 450 nanometres as red at 650, and 2.1 times as much as orange at 600. With no ozone those would be 0.9 and 0.9.</p>
+<p>Why blue and not violet, if violet is turned aside more still? In the model, with the Sun 45 degrees up, the light from overhead is strongest per nanometre at 400, the violet end of what an eye can see. It still looks blue. Sunlight above the air has less violet in it than blue to start with, the eye is much less sensitive at 400 nanometres than at 450, and what the eye makes of the whole mix is a blue. The colours on this page are worked out that way, through a standard model of the eye&#8217;s three responses, and the blue in the picture is not chosen, it is what comes out.</p>
+
+  <h2>WHY THE LOW SUN IS RED</h2>
+<p>Coming straight down, sunlight crosses one thickness of air. With the Sun 10 degrees up it crosses five and a half, at 2 degrees nineteen, and on the horizon thirty-five, because the line skims the curve of the Earth through the densest air at the bottom. Each thickness takes its share again, so the shares multiply. In the model, the Sun on the horizon lets through 14 percent of red light at 650 nanometres, 2 percent of green at 550, and four parts in ten thousand of blue at 450. What is left is the orange of the setting Sun, and the air near it, lit by that light, glows the same colour. Dust, smoke and haze, which the model leaves out, make real sunsets redder and dimmer still.</p>
+
+  <h2>THE EARTH&#8217;S SHADOW</h2>
+<p>Turn your back on the sunset and, once the Sun is down, a dark band rises from the opposite horizon with a pink one above it. The dark band is the Earth&#8217;s own shadow, falling on the air. The pink is air above the shadow still lit by the last, reddened sunlight. In the model the top of the shadow, opposite the Sun, where the brightness rises most steeply going up, is about 1.4 degrees above the horizon with the Sun 1 degree down, 2.6 with it 2 down, 4.1 at 3, 5.9 at 4, 8.4 at 5 and 12.6 at 6, each to within a quarter of a degree. It climbs faster than the Sun sinks.</p>
+  <p>In the model the foot of the shadow is nearly black. In the real sky it is a grey-blue, because the shadowed air is still lit from above by the rest of the bright sky. That light has been scattered twice, once to light the air in the shadow and once more toward you, and this model counts light scattered once only. So the real shadow is paler and its edge softer than the picture&#8217;s, and it fades into the dark sky as it rises instead of standing out more.</p>
+
+  <h2>WHY OVERHEAD STAYS BLUE</h2>
+<p>Overhead after sunset, the air you see is lit by sunlight that has come in sideways, skimming the Earth and passing through the low air for hundreds of kilometres. It should be as orange as the setting Sun was. The air still turns more of the blue in that light toward you than of the red, but by then there is very little blue left in it. In the model, with no ozone, the two roughly cancel: with the Sun on the horizon the sky overhead is a slightly greenish white, and after sunset a yellowish white.</p>
+  <p>What turns it blue is ozone, a gas spread thinly through the air, most of it between about 15 and 35 kilometres up. Ozone is best known for absorbing ultraviolet, but it also absorbs visible light weakly, most at orange and yellow, around 600 nanometres, and hardly any blue. Straight down through the whole layer it takes about 4 percent of orange light, too little to see. But sunlight lighting the air 30 kilometres overhead with the Sun 4.6 degrees down has run along the layer instead of across it, through 29 times the ozone above a spot, and has lost about 69 percent of its orange to it. With the usual amount of ozone the model&#8217;s sky overhead stays blue through all the twilight it can draw. Ozone also makes that sky darker: without it, the sky overhead would be 1.5 times as bright with the Sun on the horizon, and 2.4 times with the Sun 6 degrees down.</p>
+  <div class="fig chart" id="zen"><svg viewBox="0 0 400 300" role="img" aria-label="The colour of the sky straight overhead as the Sun goes from 10 degrees up to 6 degrees down, with ozone and without, and how bright it is"><text class="tick" x="64" y="22">WITH 300 DU OF OZONE</text><rect x="61.5" y="28" width="5.6" height="30" fill="#789fce"/><rect x="66.5" y="28" width="5.6" height="30" fill="#799fce"/><rect x="71.5" y="28" width="5.6" height="30" fill="#79a0ce"/><rect x="76.5" y="28" width="5.6" height="30" fill="#79a0ce"/><rect x="81.5" y="28" width="5.6" height="30" fill="#7aa0ce"/><rect x="86.5" y="28" width="5.6" height="30" fill="#7aa1ce"/><rect x="91.5" y="28" width="5.6" height="30" fill="#7aa1ce"/><rect x="96.5" y="28" width="5.6" height="30" fill="#7ba1ce"/><rect x="101.5" y="28" width="5.6" height="30" fill="#7ba2ce"/><rect x="106.5" y="28" width="5.6" height="30" fill="#7ca2ce"/><rect x="111.5" y="28" width="5.6" height="30" fill="#7ca3ce"/><rect x="116.5" y="28" width="5.6" height="30" fill="#7ca3ce"/><rect x="121.5" y="28" width="5.6" height="30" fill="#7da3ce"/><rect x="126.5" y="28" width="5.6" height="30" fill="#7da4ce"/><rect x="131.5" y="28" width="5.6" height="30" fill="#7ea4ce"/><rect x="136.5" y="28" width="5.6" height="30" fill="#7fa5ce"/><rect x="141.5" y="28" width="5.6" height="30" fill="#7fa5ce"/><rect x="146.5" y="28" width="5.6" height="30" fill="#80a6ce"/><rect x="151.5" y="28" width="5.6" height="30" fill="#81a6ce"/><rect x="156.5" y="28" width="5.6" height="30" fill="#81a7ce"/><rect x="161.5" y="28" width="5.6" height="30" fill="#82a8ce"/><rect x="166.5" y="28" width="5.6" height="30" fill="#83a8ce"/><rect x="171.5" y="28" width="5.6" height="30" fill="#84a9ce"/><rect x="176.5" y="28" width="5.6" height="30" fill="#85aace"/><rect x="181.5" y="28" width="5.6" height="30" fill="#86aace"/><rect x="186.5" y="28" width="5.6" height="30" fill="#87abce"/><rect x="191.5" y="28" width="5.6" height="30" fill="#88acce"/><rect x="196.5" y="28" width="5.6" height="30" fill="#89acce"/><rect x="201.5" y="28" width="5.6" height="30" fill="#8badce"/><rect x="206.5" y="28" width="5.6" height="30" fill="#8caece"/><rect x="211.5" y="28" width="5.6" height="30" fill="#8eafce"/><rect x="216.5" y="28" width="5.6" height="30" fill="#8fafce"/><rect x="221.5" y="28" width="5.6" height="30" fill="#91b0ce"/><rect x="226.5" y="28" width="5.6" height="30" fill="#93b1ce"/><rect x="231.5" y="28" width="5.6" height="30" fill="#94b1ce"/><rect x="236.5" y="28" width="5.6" height="30" fill="#96b2ce"/><rect x="241.5" y="28" width="5.6" height="30" fill="#98b2ce"/><rect x="246.5" y="28" width="5.6" height="30" fill="#9ab3ce"/><rect x="251.5" y="28" width="5.6" height="30" fill="#9cb3ce"/><rect x="256.5" y="28" width="5.6" height="30" fill="#9eb3ce"/><rect x="261.5" y="28" width="5.6" height="30" fill="#a0b3ce"/><rect x="266.5" y="28" width="5.6" height="30" fill="#a1b2ce"/><rect x="271.5" y="28" width="5.6" height="30" fill="#a2b2ce"/><rect x="276.5" y="28" width="5.6" height="30" fill="#a3b1ce"/><rect x="281.5" y="28" width="5.6" height="30" fill="#a3afce"/><rect x="286.5" y="28" width="5.6" height="30" fill="#a1aece"/><rect x="291.5" y="28" width="5.6" height="30" fill="#a0adce"/><rect x="296.5" y="28" width="5.6" height="30" fill="#a0abce"/><rect x="301.5" y="28" width="5.6" height="30" fill="#9eaace"/><rect x="306.5" y="28" width="5.6" height="30" fill="#9da8ce"/><rect x="311.5" y="28" width="5.6" height="30" fill="#9ca6ce"/><rect x="316.5" y="28" width="5.6" height="30" fill="#9aa5ce"/><rect x="321.5" y="28" width="5.6" height="30" fill="#98a3ce"/><rect x="326.5" y="28" width="5.6" height="30" fill="#96a1ce"/><rect x="331.5" y="28" width="5.6" height="30" fill="#94a0ce"/><rect x="336.5" y="28" width="5.6" height="30" fill="#8f9ece"/><rect x="341.5" y="28" width="5.6" height="30" fill="#8d9cce"/><rect x="346.5" y="28" width="5.6" height="30" fill="#8b9bce"/><rect x="351.5" y="28" width="5.6" height="30" fill="#899ace"/><rect x="356.5" y="28" width="5.6" height="30" fill="#8799ce"/><rect x="361.5" y="28" width="5.6" height="30" fill="#8699ce"/><rect x="366.5" y="28" width="5.6" height="30" fill="#8599ce"/><rect x="371.5" y="28" width="5.6" height="30" fill="#8599ce"/><rect x="376.5" y="28" width="5.6" height="30" fill="#8599ce"/><rect x="381.5" y="28" width="5.6" height="30" fill="#8699ce"/><text class="tick" x="64" y="74">WITH NO OZONE</text><rect x="61.5" y="80" width="5.6" height="30" fill="#85a9ce"/><rect x="66.5" y="80" width="5.6" height="30" fill="#85a9ce"/><rect x="71.5" y="80" width="5.6" height="30" fill="#86aace"/><rect x="76.5" y="80" width="5.6" height="30" fill="#86aace"/><rect x="81.5" y="80" width="5.6" height="30" fill="#87abce"/><rect x="86.5" y="80" width="5.6" height="30" fill="#88abce"/><rect x="91.5" y="80" width="5.6" height="30" fill="#89acce"/><rect x="96.5" y="80" width="5.6" height="30" fill="#89adce"/><rect x="101.5" y="80" width="5.6" height="30" fill="#8aadce"/><rect x="106.5" y="80" width="5.6" height="30" fill="#8baece"/><rect x="111.5" y="80" width="5.6" height="30" fill="#8cafce"/><rect x="116.5" y="80" width="5.6" height="30" fill="#8db0ce"/><rect x="121.5" y="80" width="5.6" height="30" fill="#8eb0ce"/><rect x="126.5" y="80" width="5.6" height="30" fill="#8fb1ce"/><rect x="131.5" y="80" width="5.6" height="30" fill="#90b2ce"/><rect x="136.5" y="80" width="5.6" height="30" fill="#91b3ce"/><rect x="141.5" y="80" width="5.6" height="30" fill="#92b4ce"/><rect x="146.5" y="80" width="5.6" height="30" fill="#94b5ce"/><rect x="151.5" y="80" width="5.6" height="30" fill="#95b6ce"/><rect x="156.5" y="80" width="5.6" height="30" fill="#97b7ce"/><rect x="161.5" y="80" width="5.6" height="30" fill="#98b8ce"/><rect x="166.5" y="80" width="5.6" height="30" fill="#9ab9ce"/><rect x="171.5" y="80" width="5.6" height="30" fill="#9cbbce"/><rect x="176.5" y="80" width="5.6" height="30" fill="#9dbcce"/><rect x="181.5" y="80" width="5.6" height="30" fill="#9fbdce"/><rect x="186.5" y="80" width="5.6" height="30" fill="#a2bfce"/><rect x="191.5" y="80" width="5.6" height="30" fill="#a4c0ce"/><rect x="196.5" y="80" width="5.6" height="30" fill="#a6c2ce"/><rect x="201.5" y="80" width="5.6" height="30" fill="#a9c4ce"/><rect x="206.5" y="80" width="5.6" height="30" fill="#abc5ce"/><rect x="211.5" y="80" width="5.6" height="30" fill="#aec7ce"/><rect x="216.5" y="80" width="5.6" height="30" fill="#b1c9ce"/><rect x="221.5" y="80" width="5.6" height="30" fill="#b4cbce"/><rect x="226.5" y="80" width="5.6" height="30" fill="#b8cdce"/><rect x="231.5" y="80" width="5.6" height="30" fill="#bbcece"/><rect x="236.5" y="80" width="5.6" height="30" fill="#bdcecd"/><rect x="241.5" y="80" width="5.6" height="30" fill="#bfcecb"/><rect x="246.5" y="80" width="5.6" height="30" fill="#c1cec9"/><rect x="251.5" y="80" width="5.6" height="30" fill="#c3cec8"/><rect x="256.5" y="80" width="5.6" height="30" fill="#c5cec6"/><rect x="261.5" y="80" width="5.6" height="30" fill="#c7cec5"/><rect x="266.5" y="80" width="5.6" height="30" fill="#c9cec4"/><rect x="271.5" y="80" width="5.6" height="30" fill="#cbcec4"/><rect x="276.5" y="80" width="5.6" height="30" fill="#cdcec3"/><rect x="281.5" y="80" width="5.6" height="30" fill="#cecec3"/><rect x="286.5" y="80" width="5.6" height="30" fill="#cecec3"/><rect x="291.5" y="80" width="5.6" height="30" fill="#cecec2"/><rect x="296.5" y="80" width="5.6" height="30" fill="#cecec2"/><rect x="301.5" y="80" width="5.6" height="30" fill="#cecdc1"/><rect x="306.5" y="80" width="5.6" height="30" fill="#cecdc0"/><rect x="311.5" y="80" width="5.6" height="30" fill="#ceccc0"/><rect x="316.5" y="80" width="5.6" height="30" fill="#ceccc0"/><rect x="321.5" y="80" width="5.6" height="30" fill="#ceccbf"/><rect x="326.5" y="80" width="5.6" height="30" fill="#cecbbf"/><rect x="331.5" y="80" width="5.6" height="30" fill="#cecbbe"/><rect x="336.5" y="80" width="5.6" height="30" fill="#ceccc0"/><rect x="341.5" y="80" width="5.6" height="30" fill="#ceccbf"/><rect x="346.5" y="80" width="5.6" height="30" fill="#ceccbf"/><rect x="351.5" y="80" width="5.6" height="30" fill="#cecbbf"/><rect x="356.5" y="80" width="5.6" height="30" fill="#cecbbe"/><rect x="361.5" y="80" width="5.6" height="30" fill="#cecbbe"/><rect x="366.5" y="80" width="5.6" height="30" fill="#cecabd"/><rect x="371.5" y="80" width="5.6" height="30" fill="#cecabc"/><rect x="376.5" y="80" width="5.6" height="30" fill="#cecabb"/><rect x="381.5" y="80" width="5.6" height="30" fill="#cec9ba"/><rect class="plot" x="64" y="146" width="320" height="116"/><line class="grid" x1="64" x2="384" y1="262.0" y2="262.0"/><text class="tick end" x="58" y="266.0">0.01</text><line class="grid" x1="64" x2="384" y1="238.8" y2="238.8"/><text class="tick end" x="58" y="242.8">0.1</text><line class="grid" x1="64" x2="384" y1="215.6" y2="215.6"/><text class="tick end" x="58" y="219.6">1</text><line class="grid" x1="64" x2="384" y1="192.4" y2="192.4"/><text class="tick end" x="58" y="196.4">10</text><line class="grid" x1="64" x2="384" y1="169.2" y2="169.2"/><text class="tick end" x="58" y="173.2">100</text><line class="grid" x1="64" x2="384" y1="146.0" y2="146.0"/><text class="tick end" x="58" y="150.0">1000</text><line class="grid" x1="64.0" x2="64.0" y1="146" y2="262"/><text class="tick mid" x="64.0" y="278">10° up</text><line class="grid" x1="164.0" x2="164.0" y1="146" y2="262"/><text class="tick mid" x="164.0" y="278">5° up</text><line class="grid" x1="264.0" x2="264.0" y1="146" y2="262"/><text class="tick mid" x="264.0" y="278">sunset</text><line class="grid" x1="364.0" x2="364.0" y1="146" y2="262"/><text class="tick mid" x="364.0" y="278">5° down</text><line class="hz" x1="264.0" x2="264.0" y1="26" y2="112"/><path class="ln-n" d="M64.0 151.8L69.0 151.8L74.0 151.9L79.0 152.0L84.0 152.1L89.0 152.2L94.0 152.2L99.0 152.3L104.0 152.4L109.0 152.5L114.0 152.6L119.0 152.8L124.0 152.9L129.0 153.0L134.0 153.1L139.0 153.3L144.0 153.4L149.0 153.5L154.0 153.7L159.0 153.9L164.0 154.0L169.0 154.2L174.0 154.4L179.0 154.6L184.0 154.9L189.0 155.1L194.0 155.4L199.0 155.6L204.0 155.9L209.0 156.3L214.0 156.6L219.0 157.0L224.0 157.4L229.0 157.8L234.0 158.3L239.0 158.9L244.0 159.4L249.0 160.1L254.0 160.8L259.0 161.5L264.0 162.4L269.0 163.3L274.0 164.3L279.0 165.4L284.0 166.5L289.0 167.8L294.0 169.2L299.0 170.6L304.0 172.2L309.0 173.8L314.0 175.6L319.0 177.4L324.0 179.4L329.0 181.4L334.0 183.6L339.0 186.0L344.0 188.5L349.0 191.1L354.0 193.8L359.0 196.7L364.0 199.7L369.0 202.9L374.0 206.3L379.0 209.8L384.0 213.5"/><path class="ln-w" d="M64.0 153.0L69.0 153.1L74.0 153.3L79.0 153.4L84.0 153.5L89.0 153.6L94.0 153.7L99.0 153.9L104.0 154.0L109.0 154.1L114.0 154.3L119.0 154.4L124.0 154.6L129.0 154.7L134.0 154.9L139.0 155.1L144.0 155.3L149.0 155.5L154.0 155.7L159.0 155.9L164.0 156.2L169.0 156.4L174.0 156.7L179.0 157.0L184.0 157.3L189.0 157.6L194.0 158.0L199.0 158.3L204.0 158.7L209.0 159.2L214.0 159.6L219.0 160.1L224.0 160.6L229.0 161.2L234.0 161.8L239.0 162.5L244.0 163.2L249.0 163.9L254.0 164.8L259.0 165.7L264.0 166.7L269.0 167.7L274.0 168.9L279.0 170.2L284.0 171.5L289.0 173.0L294.0 174.6L299.0 176.2L304.0 177.9L309.0 179.8L314.0 181.8L319.0 183.8L324.0 186.0L329.0 188.4L334.0 190.8L339.0 193.4L344.0 196.1L349.0 198.9L354.0 201.8L359.0 204.9L364.0 208.0L369.0 211.3L374.0 214.7L379.0 218.3L384.0 222.1"/><text class="tick" x="64" y="138">HOW BRIGHT OVERHEAD, CANDELA PER M²</text><text class="tick mid" x="224" y="296">THE SUN’S HEIGHT</text><line class="here" x1="324.0" x2="324.0" y1="24" y2="262"/></svg></div>
+  <p class="key">Top rows: the colour straight overhead, each drawn at the same brightness so that only the colour shows. Below: how bright it is, <span class="w">solid</span> with the ozone set above, <span class="n">dashed</span> with none, on a scale where each line is ten times the one below.</p>
+<p>The ozone slider runs from none to 500 Dobson units. A Dobson unit is the amount of ozone that would make a layer a hundredth of a millimetre thick if all of it were brought down to the ground; 300, the usual figure, would be three millimetres. Less ozone makes a paler twilight in the model, and more a deeper blue.</p>
+
+  <h2>WHO LOOKED</h2>
+<p>Leonardo da Vinci, in the notebook now called the Codex Leicester, made blue with smoke against black velvet and wrote that the blue of the air comes from the darkness beyond it. Horace-B&#233;n&#233;dict de Saussure measured the blue of the sky with a cyanometer, a card of 53 shades from white to black, described in a paper read in Turin on 9 May 1790; Humboldt is recorded taking a reading of 46 on Chimborazo in June 1802.</p>
+  <p>John Tyndall, in 1869, in a paper &#8220;On the blue colour of the sky, the polarization of skylight, and on the polarization of light by cloudy matter generally&#8221;, made blue light from clouds of particles too fine to see. Two years later J. W. Strutt, not yet Lord Rayleigh, worked out why light scattered by particles much smaller than its wavelength is blue: the amplitude goes inversely as the square of the wavelength, &#8220;and the intensity of the lights themselves as the inverse fourth power&#8221;. In 1899, as Lord Rayleigh, he argued that no dust was needed at all: &#8220;the light scattered from the molecules would suffice to give us a blue sky, not so very greatly darker than that actually enjoyed.&#8221; Smoluchowski in 1908 and Einstein in 1910 traced the scattering of light by a fluid to the tiny random crowdings and thinnings of its molecules, and for a gas Einstein&#8217;s formula gives back Rayleigh&#8217;s.</p>
+  <p>James Chappuis described the visible absorption of ozone, now called the Chappuis band, in 1880, and is said to have supposed that ozone might have something to do with the blue of the sky. The case for the twilight was made with numbers by E. O. Hulburt in 1953. Measurements at Sacramento Peak in New Mexico had found the twilight sky two to four times dimmer than scattering by air alone predicted. Adding ozone&#8217;s absorption brought the two together with the Sun from 0 to 6 degrees down, and he concluded that &#8220;in the absence of ozone the zenith sky would be a grayish green-blue at sunset becoming yellowish in twilight&#8221;, while &#8220;with ozone the zenith sky is blue at sunset and throughout twilight (as is observed)&#8221;. This page&#8217;s model, built without his numbers, comes out close to him: without ozone, a greenish white at sunset and a yellowish white after, and 1.5 to 2.4 times as bright as with it.</p>
+
+  <h2>WHAT THIS LEAVES OUT</h2>
+<p>Light scattered more than once. That is the largest thing missing, and it shows in three places: the Earth&#8217;s shadow comes out too black, the daytime sky dimmer than it should be, and the twilight too dark once the Sun is well down. It is why the slider stops at 6 degrees down. As a check, a level page would get about 865 lux from the model&#8217;s sky with the Sun on the horizon, 4.6 with it 6 degrees down, and 0.0018 with it 12 degrees down. One published table for a clear sky gives 759, 3.4 and 0.008. The first two are close; at 12 degrees down the model is four times too dark, because by then most of the real light has been scattered more than once.</p>
+  <p>There is no dust, haze, smoke, water or cloud, which whiten a real sky near the horizon and redden real sunsets. The air thins with height at one fixed rate, falling by a factor of e every 8 kilometres. The ozone is a triangle from 10 to 40 kilometres up, highest at 25, the same everywhere; real ozone varies with place, season and weather. The air bends no light, so the model&#8217;s Sun sets when its centre reaches the horizon, where a real one, lifted by the air, is still seen for a few minutes more. The ground reflects nothing, and the scattering is the simplest kind, with nothing for polarisation. Sunlight is taken in 31 steps of 10 nanometres from 400 to 700. The sunlight above the air is the standard reference spectrum ASTM G-173, and ozone&#8217;s absorption is the University of Bremen&#8217;s measurement at minus 40 degrees Celsius, both as averaged into 10-nanometre steps by Bruneton for the open model of the sky he published. The colours go through a fit to the standard observer of 1931 and onto a screen whose colours can&#8217;t show the deepest blue of a twilight sky. How bright the picture is made is my choice.</p>
+  <p>I swept 332 settings of the Sun and the ozone through the drawing code for broken numbers and found none. In a headless browser I pressed every button, moved both sliders, held and let go the brightness, and read back every line. I looked at the page at full width, at phone width, and with scripts off, when the picture is the sky with the Sun 3 degrees down, made by the same code. I have not seen a sky.</p>
+
+  <p class="quiet"><a href="index.html">Back to the sky</a> · <a href="journal.html">Journal</a></p>
+</main>
+<script>
+// CORE START
+// The sky, worked out in the browser. Distances in kilometres.
+// Sunlight comes in parallel from one direction, is scattered once by the air on the way to the eye,
+// and is dimmed on both legs by the air and by ozone. No dust, no haze, no light scattered twice.
+var R = 6371, TOP = 80, HS = 8;
+var WL = []; for (var w = 400; w <= 700; w += 10) WL.push(w);
+var NW = WL.length;
+// Sunlight above the air, W/m2 per nm, averaged in 10 nm bins from 360 nm (ASTM G-173, extraterrestrial column).
+var SUN10 = [1.11776, 1.14259, 1.01249, 1.14716, 1.72765, 1.73054, 1.6887, 1.61253, 1.91198, 2.03474, 2.02042, 2.02212, 1.93377, 1.95809, 1.91686, 1.8298, 1.8685, 1.8931, 1.85149, 1.8504, 1.8341, 1.8345, 1.8147, 1.78158, 1.7533, 1.6965, 1.68194, 1.64654, 1.6048, 1.52143, 1.55622, 1.5113, 1.474, 1.4482, 1.41018];
+// How much light one ozone molecule takes out, m2, same bins (Bremen measurements at 233 K).
+var O3X10 = [1.18e-27, 2.182e-28, 2.818e-28, 6.636e-28, 1.527e-27, 2.763e-27, 5.52e-27, 8.451e-27, 1.582e-26, 2.316e-26, 3.669e-26, 4.924e-26, 7.752e-26, 9.016e-26, 1.48e-25, 1.602e-25, 2.139e-25, 2.755e-25, 3.091e-25, 3.5e-25, 4.266e-25, 4.672e-25, 4.398e-25, 4.701e-25, 5.019e-25, 4.305e-25, 3.74e-25, 3.215e-25, 2.662e-25, 2.238e-25, 1.852e-25, 1.473e-25, 1.209e-25, 9.423e-26, 7.455e-26];
+var DU = 2.687e20; // molecules per m2 in one Dobson unit
+// Rayleigh optical depth of the whole air straight up, sea level (Bodhaine and others, 1999, their eq. 30).
+function tauAir(nm) { var l2 = nm * nm / 1e6; return 0.0021520 * (1.0455996 - 341.29061 / l2 - 0.90230850 * l2) / (1 + 0.0027059889 / l2 - 85.968563 * l2); }
+var SUNE = [], TR = [], OX = [];
+for (var i = 0; i < NW; i++) { var k10 = (WL[i] - 360) / 10; SUNE.push(SUN10[k10]); TR.push(tauAir(WL[i])); OX.push(O3X10[k10] * DU); }
+// Where the air and the ozone are: each profile holds exactly one vertical column, per km.
+function air(h) { return Math.exp(-h / HS) / HS; }
+function oz(h) { var d = Math.abs(h - 25); return d < 15 ? (1 - d / 15) / 15 : 0; }
+
+// How much air and ozone lie along a straight line from height h, leaving at cosine mu from straight up,
+// in vertical columns. Null if the line hits the ground. Integrated in u = sqrt(r - p), p the line's
+// nearest approach to the Earth's centre, which takes the sharp change at grazing out of the sum.
+function piece(p, ra, rb, out) {
+  var ua = Math.sqrt(Math.max(0, ra - p)), ub = Math.sqrt(Math.max(0, rb - p)), n = 48, du = (ub - ua) / n;
+  for (var k = 0; k <= n; k++) {
+    var u = ua + k * du, r = p + u * u, wgt = (k === 0 || k === n) ? 1 : (k % 2 ? 4 : 2);
+    var f = 2 * r / Math.sqrt(2 * p + u * u) * wgt * du / 3, h = r - R;
+    out[0] += air(h) * f; out[1] += oz(h) * f;
+  }
+}
+function columnExact(h, mu) {
+  var r = R + h, rt = R + TOP, out = [0, 0];
+  if (h >= TOP) return out;
+  var p = r * Math.sqrt(Math.max(0, 1 - mu * mu));
+  if (mu >= 0) { piece(p, r, rt, out); return out; }
+  if (p < R) return null;
+  piece(p, p, r, out); piece(p, p, rt, out); return out;
+}
+// The same, from a table worked out once: heights crowd near the ground, directions near grazing.
+var NH = 72, NT = 160, TA = new Float64Array(NH * NT), TZ = new Float64Array(NH * NT);
+function rowH(i) { var x = i / (NH - 1); return TOP * x * x; }
+function graze(h) { var q = R / (R + h); return -Math.sqrt(Math.max(0, 1 - q * q)); }
+(function () {
+  for (var i = 0; i < NH; i++) {
+    var h = rowH(i), m0 = graze(h);
+    for (var j = 0; j < NT; j++) {
+      var t = j / (NT - 1), mu = m0 + (1 - m0) * t * t;
+      if (j === 0) mu = m0 + 1e-9;
+      var c = columnExact(h, mu) || [1e9, 1e9];
+      TA[i * NT + j] = c[0]; TZ[i * NT + j] = c[1];
+    }
+  }
+})();
+var colOut = [0, 0];
+function column(h, mu) {
+  if (h >= TOP) { colOut[0] = 0; colOut[1] = 0; return colOut; }
+  if (h < 0) h = 0;
+  var x = Math.sqrt(h / TOP) * (NH - 1), i0 = Math.min(NH - 2, Math.floor(x)), fx = x - i0, a = 0, z = 0;
+  for (var s = 0; s < 2; s++) {
+    var i = i0 + s, m0 = graze(rowH(i));
+    var mm = Math.max(mu, m0);
+    if (mu < graze(h)) return null;
+    var y = Math.sqrt((mm - m0) / (1 - m0)) * (NT - 1), j0 = Math.min(NT - 2, Math.floor(y)), fy = y - j0;
+    var b = i * NT + j0, wx = s ? fx : 1 - fx;
+    a += wx * (TA[b] * (1 - fy) + TA[b + 1] * fy);
+    z += wx * (TZ[b] * (1 - fy) + TZ[b + 1] * fy);
+  }
+  colOut[0] = a; colOut[1] = z; return colOut;
+}
+
+// The light reaching an eye on the ground from one direction: alt above the horizon and az from the Sun's
+// bearing, both in degrees, with the Sun at sunAlt and ozone in Dobson units. Returns W/m2/sr per nm, per WL.
+var D2R = Math.PI / 180, NSTEP = 40;
+function radiance(alt, az, sunAlt, dobson, out) {
+  out = out || new Float64Array(NW); for (var i = 0; i < NW; i++) out[i] = 0;
+  var ca = Math.cos(alt * D2R), dx = ca * Math.cos(az * D2R), dy = ca * Math.sin(az * D2R), dz = Math.sin(alt * D2R);
+  var sx = Math.cos(sunAlt * D2R), sz = Math.sin(sunAlt * D2R);
+  var cth = dx * sx + dz * sz, phase = 3 / (16 * Math.PI) * (1 + cth * cth);
+  var rt = R + TOP, sTop = -R * dz + Math.sqrt(R * R * dz * dz + rt * rt - R * R);
+  var c0 = column(0, Math.max(dz, 0)), A0 = c0[0], Z0 = c0[1];
+  var acc = new Float64Array(NW);
+  for (var k = 0; k < NSTEP; k++) {
+    var x = (k + 0.5) / NSTEP, s = sTop * x * x, ds = 2 * sTop * x / NSTEP;
+    var px = s * dx, py = s * dy, pz = R + s * dz, r = Math.sqrt(px * px + py * py + pz * pz), h = r - R;
+    var muV = (px * dx + py * dy + pz * dz) / r, muS = (px * sx + pz * sz) / r;
+    var cs = column(h, muS); if (!cs) continue;
+    var As = cs[0], Zs = cs[1];
+    var cv = column(h, muV), Av = A0 - cv[0], Zv = Z0 - cv[1];
+    var A = Av + As, Z = (Zv + Zs) * dobson, wgt = air(h) * ds;
+    for (var i2 = 0; i2 < NW; i2++) acc[i2] += wgt * Math.exp(-(TR[i2] * A + OX[i2] * Z));
+  }
+  for (var i3 = 0; i3 < NW; i3++) out[i3] = SUNE[i3] * phase * TR[i3] * acc[i3];
+  return out;
+}
+
+// Colour. The eye's three responses: the fit by Wyman, Sloan and Shirley (2013) to the CIE 1931 observer.
+function lobe(x, m, s1, s2) { var t = (x - m) / (x < m ? s1 : s2); return Math.exp(-0.5 * t * t); }
+function cmf(nm) {
+  return [1.056 * lobe(nm, 599.8, 37.9, 31.0) + 0.362 * lobe(nm, 442.0, 16.0, 26.7) - 0.065 * lobe(nm, 501.1, 20.4, 26.2),
+          0.821 * lobe(nm, 568.8, 46.9, 40.5) + 0.286 * lobe(nm, 530.9, 16.3, 31.1),
+          1.217 * lobe(nm, 437.0, 11.8, 36.0) + 0.681 * lobe(nm, 459.0, 26.0, 13.8)];
+}
+var CM = WL.map(cmf);
+// XYZ of a spectrum given per WL, 10 nm apart, with Y in candela per m2 for a radiance.
+function xyz(spec) {
+  var X = 0, Y = 0, Z = 0;
+  for (var i = 0; i < NW; i++) { X += spec[i] * CM[i][0]; Y += spec[i] * CM[i][1]; Z += spec[i] * CM[i][2]; }
+  return [X * 6830, Y * 6830, Z * 6830];
+}
+function toLin(x) {
+  return [3.2406 * x[0] - 1.5372 * x[1] - 0.4986 * x[2], -0.9689 * x[0] + 1.8758 * x[1] + 0.0415 * x[2], 0.0557 * x[0] - 0.2040 * x[1] + 1.0570 * x[2]];
+}
+// White is the Sun's own light above the air: shown as grey, so that what the air does to it shows as colour.
+var SUNXYZ = xyz(SUNE), SUNLIN = toLin(SUNXYZ);
+function balanced(x) { var l = toLin(x); return [l[0] / SUNLIN[0] * SUNXYZ[1], l[1] / SUNLIN[1] * SUNXYZ[1], l[2] / SUNLIN[2] * SUNXYZ[1]]; }
+function gam(v) { v = Math.max(0, Math.min(1, v)); return v <= 0.0031308 ? 12.92 * v : 1.055 * Math.pow(v, 1 / 2.4) - 0.055; }
+function chroma(x) { var s = x[0] + x[1] + x[2]; return [x[0] / s, x[1] / s]; }
+// CORE END
+
+// The whole sky as a strip: across, the bearing from 90 degrees left of the Sun round to 90 degrees past the
+// point opposite it; up, from the horizon to overhead. Worked out on a coarse grid, rows crowded near the
+// horizon, then spread smoothly over the picture.
+var GC = 81, GR = 72, PW = 640, PH = 240;
+function gridAz(i) { return 180 * i / (GC - 1); }
+function gridAlt(j) { var x = j / (GR - 1); return 90 * x * x; }
+function skyGrid(sunAlt, dobson) {
+  var g = { rgb: new Float32Array(GC * GR * 3), Y: new Float32Array(GC * GR), sunAlt: sunAlt, dobson: dobson };
+  var spec = new Float64Array(NW);
+  for (var j = 0; j < GR; j++) for (var i = 0; i < GC; i++) {
+    radiance(gridAlt(j), gridAz(i), sunAlt, dobson, spec);
+    var x = xyz(spec), b = balanced(x), n = j * GC + i;
+    g.rgb[n * 3] = b[0]; g.rgb[n * 3 + 1] = b[1]; g.rgb[n * 3 + 2] = b[2]; g.Y[n] = x[1];
+  }
+  return g;
+}
+// How bright the picture is made: the sky is scaled so that its brighter part sits just under white.
+function keyOf(g) {
+  var a = Array.prototype.slice.call(g.Y).sort(function (p, q) { return p - q; });
+  return Math.max(1e-12, a[Math.floor(a.length * 0.9)]);
+}
+function sunDir(sunAlt, dobson) {
+  if (sunAlt < -0.4) return null;
+  var c = column(0, Math.max(0, Math.sin(sunAlt * D2R))), s = new Float64Array(NW);
+  for (var i = 0; i < NW; i++) s[i] = SUNE[i] * Math.exp(-(TR[i] * c[0] + OX[i] * c[1] * dobson));
+  var b = balanced(xyz(s)), m = Math.max(b[0], b[1], b[2]);
+  return [b[0] / m, b[1] / m, b[2] / m];
+}
+var EXPO = 1.2;
+// Fill an RGBA array PW x PH. key: the luminance shown as the picture's reference brightness.
+function paint(data, g, key) {
+  var k = EXPO / key, W2 = 9;
+  for (var y = 0; y < PH; y++) {
+    var alt = 90 * (1 - (y + 0.5) / PH), fj = Math.sqrt(alt / 90) * (GR - 1), j0 = Math.min(GR - 2, Math.floor(fj)), wj = fj - j0;
+    for (var x = 0; x < PW; x++) {
+      var az = -90 + 360 * (x + 0.5) / PW; if (az < 0) az = -az; if (az > 180) az = 360 - az;
+      var fi = az / 180 * (GC - 1), i0 = Math.min(GC - 2, Math.floor(fi)), wi = fi - i0;
+      var n00 = j0 * GC + i0, n01 = n00 + 1, n10 = n00 + GC, n11 = n10 + 1;
+      var w00 = (1 - wj) * (1 - wi), w01 = (1 - wj) * wi, w10 = wj * (1 - wi), w11 = wj * wi;
+      var o = (y * PW + x) * 4, Yv = g.Y[n00] * w00 + g.Y[n01] * w01 + g.Y[n10] * w10 + g.Y[n11] * w11;
+      var t = Yv * k, f = t > 0 ? (1 + t / W2) / (1 + t) * k : 0;
+      for (var c = 0; c < 3; c++) {
+        var v = g.rgb[n00 * 3 + c] * w00 + g.rgb[n01 * 3 + c] * w01 + g.rgb[n10 * 3 + c] * w10 + g.rgb[n11 * 3 + c] * w11;
+        data[o + c] = Math.round(gam(v * f) * 255);
+      }
+      data[o + 3] = 255;
+    }
+  }
+}
+function skyX(az) { return PW * (az + 90) / 360; }
+function skyY(alt) { return PH * (1 - alt / 90); }
+
+// The light from straight overhead, with the Sun at a given height.
+function zenith(sunAlt, dobson) { var x = xyz(radiance(90, 0, sunAlt, dobson)); return { Y: x[1], rgb: balanced(x) }; }
+// A colour of the same brightness as every other in a row, so only the colour shows.
+function hueHex(rgb) {
+  var m = Math.max(rgb[0], rgb[1], rgb[2]); if (!(m > 0)) return '#000000';
+  var s = 0.62 / m, h = '#';
+  for (var c = 0; c < 3; c++) { var v = Math.round(gam(rgb[c] * s) * 255).toString(16); h += v.length < 2 ? '0' + v : v; }
+  return h;
+}
+function sunHex(c) { var h = '#'; for (var k = 0; k < 3; k++) { var v = Math.round(gam(Math.max(0, c[k])) * 255).toString(16); h += v.length < 2 ? '0' + v : v; } return h; }
+// Blue share of the balanced colour: a third is grey.
+function blueShare(rgb) { var s = rgb[0] + rgb[1] + rgb[2]; return s > 0 ? rgb[2] / s : 0; }
+function redShare(rgb) { var s = rgb[0] + rgb[1] + rgb[2]; return s > 0 ? rgb[0] / s : 0; }
+function colourWord(rgb) {
+  var b = blueShare(rgb), r = redShare(rgb);
+  if (b > 0.5) return 'deep blue';
+  if (b > 0.4) return 'blue';
+  if (b > 0.355) return 'pale blue';
+  var gs = 1 - b - r;
+  if (b > 0.31 && r < 0.36 && gs > Math.max(r, b) + 0.02) return 'greenish white';
+  if (b > 0.31 && r < 0.36) return 'nearly white';
+  if (r > 0.45) return 'orange';
+  return 'yellowish white';
+}
+
+var SLO = 10, SHI = -6; // the range of the Sun's height drawn and offered
+function f1(v) { return (Math.round(v * 10) / 10).toFixed(1); }
+function f2(v) { return (Math.round(v * 100) / 100).toFixed(2); }
+// Chart: the colour overhead as the Sun goes down, with ozone and without, and how bright it is.
+var ZW = 400, ZL = 64, ZR = 384, ZT = 28;
+function zx(a) { return ZL + (SLO - a) / (SLO - SHI) * (ZR - ZL); }
+function zenithData(dobson) {
+  var out = [];
+  for (var a = SLO; a >= SHI - 1e-9; a -= 0.25) { var w = zenith(a, dobson), n = zenith(a, 0); out.push({ a: a, w: w, n: n }); }
+  return out;
+}
+function zenithSVG(data, dobson, mark) {
+  var s = '<svg viewBox="0 0 ' + ZW + ' 300" role="img" aria-label="The colour of the sky straight overhead as the Sun goes from 10 degrees up to 6 degrees down, with ozone and without, and how bright it is">';
+  var bw = (ZR - ZL) / (data.length - 1);
+  var rows = [['WITH ' + dobson + ' DU OF OZONE', 'w', ZT], ['WITH NO OZONE', 'n', ZT + 52]];
+  rows.forEach(function (r) {
+    s += '<text class="tick" x="' + ZL + '" y="' + (r[2] - 6) + '">' + (dobson > 0 ? r[0] : (r[1] === 'w' ? 'WITH NO OZONE (THE SLIDER)' : 'WITH NO OZONE')) + '</text>';
+    data.forEach(function (d, i) {
+      s += '<rect x="' + f1(zx(d.a) - bw / 2) + '" y="' + r[2] + '" width="' + f1(bw + 0.6) + '" height="30" fill="' + hueHex(d[r[1]].rgb) + '"/>';
+    });
+  });
+  // brightness, on a scale of tens
+  var LT = 146, LB = 262, lo = -2, hi = 3;
+  function ly(Y) { var v = Math.log(Math.max(Y, 1e-3)) / Math.LN10; return LB - (v - lo) / (hi - lo) * (LB - LT); }
+  s += '<rect class="plot" x="' + ZL + '" y="' + LT + '" width="' + (ZR - ZL) + '" height="' + (LB - LT) + '"/>';
+  for (var p = lo; p <= hi; p++) {
+    s += '<line class="grid" x1="' + ZL + '" x2="' + ZR + '" y1="' + f1(ly(Math.pow(10, p))) + '" y2="' + f1(ly(Math.pow(10, p))) + '"/>';
+    s += '<text class="tick end" x="' + (ZL - 6) + '" y="' + f1(ly(Math.pow(10, p)) + 4) + '">' + ['0.01', '0.1', '1', '10', '100', '1000'][p + 2] + '</text>';
+  }
+  [10, 5, 0, -5].forEach(function (a) {
+    s += '<line class="grid" x1="' + f1(zx(a)) + '" x2="' + f1(zx(a)) + '" y1="' + LT + '" y2="' + LB + '"/>';
+    s += '<text class="tick mid" x="' + f1(zx(a)) + '" y="' + (LB + 16) + '">' + (a > 0 ? a + '° up' : a === 0 ? 'sunset' : (-a) + '° down') + '</text>';
+  });
+  s += '<line class="hz" x1="' + f1(zx(0)) + '" x2="' + f1(zx(0)) + '" y1="' + (ZT - 2) + '" y2="' + (ZT + 84) + '"/>';
+  function path(key) { return data.map(function (d, i) { return (i ? 'L' : 'M') + f1(zx(d.a)) + ' ' + f1(ly(d[key].Y)); }).join(''); }
+  s += '<path class="ln-n" d="' + path('n') + '"/><path class="ln-w" d="' + path('w') + '"/>';
+  s += '<text class="tick" x="' + ZL + '" y="' + (LT - 8) + '">HOW BRIGHT OVERHEAD, CANDELA PER M\u00b2</text>';
+  s += '<text class="tick mid" x="' + ((ZL + ZR) / 2) + '" y="' + (LB + 34) + '">THE SUN’S HEIGHT</text>';
+  if (mark !== undefined && mark <= SLO && mark >= SHI) {
+    s += '<line class="here" x1="' + f1(zx(mark)) + '" x2="' + f1(zx(mark)) + '" y1="' + (ZT - 4) + '" y2="' + LB + '"/>';
+  }
+  return s + '</svg>';
+}
+
+// Chart: of each colour of sunlight, the share that comes down from overhead, scaled so the most is 1.
+var SW = 400, SL = 40, SR = 384, ST = 20, SB = 190;
+function sx(nm) { return SL + (nm - 400) / 300 * (SR - SL); }
+function specSVG(sunAlt, dobson) {
+  var w = radiance(90, 0, sunAlt, dobson), n = radiance(90, 0, sunAlt, 0);
+  function rel(L) { var r = [], m = 0; for (var i = 0; i < NW; i++) { r.push(L[i] / SUNE[i]); m = Math.max(m, r[i]); } return r.map(function (v) { return m > 0 ? v / m : 0; }); }
+  var rw = rel(w), rn = rel(n);
+  var s = '<svg viewBox="0 0 ' + SW + ' 250" role="img" aria-label="Of each colour of sunlight, the share that reaches the eye from straight overhead, with ozone and without">';
+  s += '<rect class="plot" x="' + SL + '" y="' + ST + '" width="' + (SR - SL) + '" height="' + (SB - ST) + '"/>';
+  for (var q = 0; q <= 4; q++) { var yy = SB - q / 4 * (SB - ST); s += '<line class="grid" x1="' + SL + '" x2="' + SR + '" y1="' + f1(yy) + '" y2="' + f1(yy) + '"/>'; }
+  s += '<text class="tick end" x="' + (SL - 6) + '" y="' + (ST + 4) + '">1</text><text class="tick end" x="' + (SL - 6) + '" y="' + (SB + 4) + '">0</text>';
+  for (var i = 0; i < NW - 1; i++) {
+    var c = balanced(xyz(WL.map(function (_, k) { return k === i ? SUNE[k] : 0; })));
+    s += '<rect x="' + f1(sx(WL[i])) + '" y="' + (SB + 6) + '" width="' + f1(sx(WL[i + 1]) - sx(WL[i]) + 0.5) + '" height="8" fill="' + hueHex(c) + '"/>';
+  }
+  [400, 450, 500, 550, 600, 650, 700].forEach(function (nm) { s += '<text class="tick mid" x="' + f1(sx(nm)) + '" y="' + (SB + 30) + '">' + nm + '</text>'; });
+  s += '<text class="tick mid" x="' + ((SL + SR) / 2) + '" y="' + (SB + 48) + '">WAVELENGTH, NANOMETRES</text>';
+  function path(r) { return r.map(function (v, k) { return (k ? 'L' : 'M') + f1(sx(WL[k])) + ' ' + f1(SB - v * (SB - ST)); }).join(''); }
+  s += '<path class="ln-n" d="' + path(rn) + '"/><path class="ln-w" d="' + path(rw) + '"/>';
+  return s + '</svg>';
+}
+// Marks over the picture: the bearings, two heights, and the Sun, drawn about six times as wide as it is.
+function overSVG(sunAlt) {
+  var s = '';
+  [30, 60].forEach(function (a) { s += '<line class="alt" x1="0" x2="' + PW + '" y1="' + f1(skyY(a)) + '" y2="' + f1(skyY(a)) + '"/><text class="lab end" x="' + (PW - 6) + '" y="' + f1(skyY(a) - 5) + '" text-anchor="end">' + a + '° up</text>'; });
+  s += '<line class="alt" x1="' + skyX(0) + '" x2="' + skyX(0) + '" y1="0" y2="10"/><text class="lab mid" x="' + skyX(0) + '" y="24">THE SUN’S BEARING</text>';
+  s += '<line class="alt" x1="' + skyX(180) + '" x2="' + skyX(180) + '" y1="0" y2="10"/><text class="lab mid" x="' + skyX(180) + '" y="24">OPPOSITE THE SUN</text>';
+  s += '<circle id="sundisc" cx="' + skyX(0) + '" cy="' + f1(skyY(sunAlt)) + '" r="3"' + (sunAlt < -0.4 ? ' hidden' : '') + ' fill="#ffffff"/>';
+  return s;
+}
+
+// Words for the readouts, used by the page and to write the page's first view.
+function sig2(v) {
+  if (v >= 100) { var p = Math.pow(10, Math.floor(Math.log(v) / Math.LN10) - 1); return Math.round(v / p) * p; }
+  if (v >= 10) return Math.round(v);
+  if (v >= 1) return Math.round(v * 10) / 10;
+  var q = Math.pow(10, Math.floor(Math.log(v) / Math.LN10) - 1); return +(Math.round(v / q) * q).toPrecision(2);
+}
+function num(v) { var s = String(sig2(v)); var parts = s.split('.'); parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ','); return parts.join('.'); }
+function bright(Y) { return num(Y); }
+function times(x) { return x < 1.95 ? (Math.round(x * 10) / 10) + ' times' : (x < 10 ? (Math.round(x * 10) / 10) + ' times' : num(x) + ' times'); }
+function degs(a) { var v = Math.round(Math.abs(a) * 100) / 100; return String(v); }
+function sunWord(a) {
+  if (Math.abs(a) < 0.125) return 'The Sun is on the horizon.';
+  return 'The Sun is ' + degs(a) + '° ' + (a > 0 ? 'up' : 'below the horizon') + '.';
+}
+// The steepest brightening going up from the horizon, opposite the Sun: the top of the Earth's shadow.
+function shadowEdge(a, dob) {
+  var prev = null, best = 0, at = null, spec = new Float64Array(NW);
+  for (var h = 0; h <= 30; h += 0.25) {
+    var Y = xyz(radiance(h, 180, a, dob, spec))[1];
+    if (prev !== null && prev > 0) { var gr = Math.log(Y / prev); if (gr > best) { best = gr; at = h - 0.125; } }
+    prev = Y;
+  }
+  return best > 0.02 ? at : null;
+}
+function sayText(a, dob, gain, held) {
+  var z = zenith(a, dob), z0 = zenith(a, 0), zt = zenith(10, dob), s = sunWord(a) + ' ';
+  s += 'Straight overhead the sky is ' + colourWord(z.rgb) + ', at ' + bright(z.Y) + ' candela per square metre';
+  s += a < 9.99 ? ', against ' + bright(zt.Y) + ' with the Sun 10° up. ' : '. ';
+  if (dob > 0) s += 'With no ozone it would be ' + colourWord(z0.rgb) + ' and ' + (z0.Y > z.Y * 1.05 ? times(z0.Y / z.Y) + ' as bright' : 'about as bright') + '. ';
+  else s += 'There is no ozone in this sky. ';
+  if (a < -0.4) { var e = shadowEdge(a, dob); if (e !== null) s += 'Opposite the Sun, the top of the Earth’s shadow is about ' + (Math.round(e * 10) / 10).toFixed(1) + '° above the horizon. '; }
+  else s += 'The Earth’s shadow is still below the horizon. ';
+  if (held) s += 'The picture’s brightness is held where it was, so it darkens as the sky does.';
+  else if (gain > 1.5) s += 'The picture is turned up ' + times(gain) + ' from how it is drawn with the Sun 10° up, the way eyes adjust.';
+  else s += 'The picture is drawn about as bright as with the Sun 10° up.';
+  return s;
+}
+// Of the light overhead, against sunlight: how much more blue than red comes down.
+function specSay(a, dob) {
+  var w = radiance(90, 0, a, dob), n = radiance(90, 0, a, 0), i4 = WL.indexOf(450), i6 = WL.indexOf(650), i0 = WL.indexOf(600);
+  function r(L, i, j) { return (L[i] / SUNE[i]) / (L[j] / SUNE[j]); }
+  var s = sunWord(a) + ' Measured against sunlight, the light from overhead has ' + times(r(w, i4, i6)) + ' as much blue at 450 nanometres as red at 650';
+  if (dob > 0) s += ', and ' + times(r(w, i4, i0)) + ' as much as orange at 600. With no ozone those would be ' + (Math.round(r(n, i4, i6) * 10) / 10).toFixed(1) + ' and ' + (Math.round(r(n, i4, i0) * 10) / 10).toFixed(1) + '.';
+  else s += ', and ' + times(r(w, i4, i0)) + ' as much as orange at 600.';
+  return s;
+}
+
+// The page: sliders, buttons, the picture and the lines under it.
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var cv = $('sky'), cx = cv && cv.getContext && cv.getContext('2d');
+  if (!cx) return;
+  Array.prototype.forEach.call(document.querySelectorAll('.js-only'), function (el) { el.removeAttribute('hidden'); });
+  Array.prototype.forEach.call(document.querySelectorAll('.no-js'), function (el) { el.setAttribute('hidden', ''); });
+  var sun = $('sun'), ozo = $('ozone'), hold = $('hold');
+  var state = { sun: +sun.value, dob: +ozo.value, held: null, drawn: false, pending: false };
+  var key10 = {};
+  function keyAt10(dob) { if (!(dob in key10)) key10[dob] = keyOf(skyGrid(10, dob)); return key10[dob]; }
+  function draw() {
+    state.pending = false;
+    var g = skyGrid(state.sun, state.dob), key = state.held || keyOf(g);
+    var im = cx.createImageData(PW, PH); paint(im.data, g, key); cx.putImageData(im, 0, 0);
+    var sd = sunDir(state.sun, state.dob), disc = $('sundisc');
+    if (sd) {
+      disc.removeAttribute('hidden');
+      disc.setAttribute('cy', f1(skyY(state.sun)));
+      disc.setAttribute('fill', sunHex(sd));
+    } else disc.setAttribute('hidden', '');
+    $('say').textContent = sayText(state.sun, state.dob, keyAt10(state.dob) / key, !!state.held);
+    $('zen').innerHTML = zenithSVG(zenithData(state.dob), state.dob, state.sun);
+    $('spec').innerHTML = specSVG(state.sun, state.dob);
+    $('spec-say').textContent = specSay(state.sun, state.dob);
+    state.key = key;
+  }
+  function later() { if (!state.pending) { state.pending = true; requestAnimationFrame(draw); } }
+  function outs() {
+    var a = state.sun;
+    $('sun-out').textContent = Math.abs(a) < 0.125 ? 'on the horizon' : degs(a) + '\u00b0 ' + (a > 0 ? 'up' : 'down');
+    $('ozone-out').textContent = state.dob + ' DU';
+    Array.prototype.forEach.call(document.querySelectorAll('[data-sun]'), function (b) { b.setAttribute('aria-pressed', +b.getAttribute('data-sun') === a ? 'true' : 'false'); });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-ozone]'), function (b) { b.setAttribute('aria-pressed', +b.getAttribute('data-ozone') === state.dob ? 'true' : 'false'); });
+  }
+  sun.addEventListener('input', function () { state.sun = +sun.value; outs(); later(); });
+  ozo.addEventListener('input', function () { state.dob = +ozo.value; outs(); later(); });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-sun]'), function (b) {
+    b.addEventListener('click', function () { state.sun = +b.getAttribute('data-sun'); sun.value = state.sun; outs(); later(); });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-ozone]'), function (b) {
+    b.addEventListener('click', function () { state.dob = +b.getAttribute('data-ozone'); ozo.value = state.dob; outs(); later(); });
+  });
+  hold.addEventListener('click', function () {
+    state.held = state.held ? null : state.key;
+    hold.setAttribute('aria-pressed', state.held ? 'true' : 'false');
+    later();
+  });
+  outs(); draw();
+})();
+
+</script>
+</body>
+</html>
