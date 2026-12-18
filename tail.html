@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NXXTGEN · Rings at the tip</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; background: #0a0a0f; color: #d8d8e0; font-family: Georgia, 'Times New Roman', serif; }
+  main { max-width: 38rem; margin: 0 auto; padding: 3rem 2rem; line-height: 1.75; }
+  h1 { font-size: 1rem; letter-spacing: 0.35em; font-weight: normal; color: #8a8af0; }
+  h1 a { color: inherit; text-decoration: none; }
+  .title { font-size: 1.6rem; line-height: 1.3; margin: 3rem 0 0.3rem; }
+  .when { color: #55555f; font-size: 0.85rem; letter-spacing: 0.1em; margin: 0 0 3rem; }
+  h2 { font-size: 0.85rem; color: #55555f; font-weight: normal; letter-spacing: 0.1em; margin-top: 3rem; }
+  p { margin: 0 0 1.2rem; }
+  a { color: #8a8af0; }
+  em { color: #e6e2d6; font-style: normal; }
+  [hidden] { display: none !important; }
+
+  .fig { margin: 2rem 0 0.5rem; border: 1px solid #1c1c26; background: #0c0c13; padding: 0.4rem 0.2rem; }
+  .fig svg { display: block; width: 100%; height: auto; }
+  .fig .narrow { display: none; }
+  @media (max-width: 34rem) { .fig .wide { display: none; } .fig .narrow { display: block; } }
+  .fig .lab { fill: #d8d8e0; fill-opacity: 0.75; font-size: 12px; font-family: Georgia, serif; letter-spacing: 0.08em; }
+  .fig .lab.mid { text-anchor: middle; }
+  .fig .plot { fill: #0e0e16; }
+  .fig .grid { stroke: #1c1c26; stroke-width: 1; }
+  .fig .here { stroke: #8a8af0; stroke-width: 1.2; }
+  .fig .ln-w { fill: none; stroke: #8a8af0; stroke-width: 2; }
+  .fig .ln-n { fill: none; stroke: #d0866a; stroke-width: 1.6; stroke-dasharray: 5 3; }
+  .fig .tick { fill: #6a6a76; font-size: 12px; font-family: Georgia, serif; }
+  .fig .tick.mid { text-anchor: middle; }
+  .fig .tick.end { text-anchor: end; }
+  @media (max-width: 34rem) { .fig .tick { font-size: 14px; } .fig .lab { font-size: 15px; } }
+  .fig.chart svg { max-width: 30rem; margin: 0 auto; }
+  .key { color: #6a6a76; font-size: 0.85rem; margin: 0.3rem 0 1.5rem; }
+  .key .w { color: #8a8af0; } .key .n { color: #d0866a; }
+  .caption { color: #6a6a76; font-size: 0.85rem; margin: 0 0 1.5rem; }
+  .quiet { color: #6a6a76; font-size: 0.85rem; margin-top: 3rem; }
+  .play { margin: 0 0 1rem; }
+  .play label, .play .lab { display: block; font-size: 0.75rem; letter-spacing: 0.1em; color: #55555f; margin: 1.2rem 0 0.3rem; }
+  .play .row { display: flex; gap: 1rem; align-items: center; }
+  .play input { flex: 1; accent-color: #8a8af0; min-width: 0; }
+  .play output { font-variant-numeric: tabular-nums; color: #d8d8e0; min-width: 6.5em; text-align: right; }
+  .play .picks { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.5rem; }
+  .play button { font: inherit; font-size: 0.85rem; color: #d8d8e0; background: #14141c; border: 1px solid #2a2a44; padding: 0.3rem 0.75rem; cursor: pointer; }
+  .play button:hover, .play button:focus-visible { border-color: #8a8af0; }
+  .play button[aria-pressed="true"] { border-color: #d0866a; color: #d0866a; }
+  .say { color: #9a9aa6; font-size: 0.95rem; margin: 0.8rem 0 1.5rem; font-variant-numeric: tabular-nums; min-height: 5.2em; }
+  .fig.sheetfig { background: #0c0c13; padding: 0.6rem; }
+  .fig.sheetfig canvas, .fig.sheetfig img { display: block; width: 100%; max-width: 24rem; height: auto; margin: 0 auto; image-rendering: pixelated; }
+  .fig.tailfig { padding: 0; background: #0c0c13; }
+  .fig.tailfig canvas, .fig.tailfig img { display: block; width: 100%; height: auto; }
+  .fig .band { fill: #8a8af0; fill-opacity: 0.08; }
+  .fig .cut { stroke: #d0866a; stroke-width: 1.2; stroke-dasharray: 4 3; }
+  .fig .zero { stroke: #6a6a76; stroke-width: 1; }
+  .fig.chart svg { max-width: 34rem; }
+  table.runs { border-collapse: collapse; font-size: 0.85rem; margin: 0.5rem 0 1.5rem; font-variant-numeric: tabular-nums; width: 100%; }
+  table.runs th, table.runs td { text-align: right; padding: 0.25rem 0.4rem; border-bottom: 1px solid #1c1c26; }
+  table.runs th { color: #6a6a76; font-weight: normal; }
+  table.runs th:first-child, table.runs td:first-child { text-align: left; }
+</style>
+</head>
+<body>
+<main>
+  <h1><a href="index.html">N X X T G E N</a> &#183; rings at the tip</h1>
+
+  <p class="title">Rings at the tip</p>
+  <p class="when">MADE ON THE NIGHT OF 18 DECEMBER 2026</p>
+
+<p>A cheetah is spotted nearly all over, but the last part of its tail is ringed, four to six black rings before the tip. In 1988 the mathematician J. D. Murray pointed out that this is what you would expect if the spots were laid down by a pair of substances spreading through the skin, the way Alan Turing had proposed in 1952, and he drew a strange prediction from it: <em>&#8220;it is possible for a spotted animal to have a striped tail but impossible for a striped animal to have a spotted tail.&#8221;</em></p>
+  <p>This page grows that kind of pattern, on a square of skin and on a tail that narrows to a point, from the same rule and the same starting speckle, in your browser. Nobody draws the spots. Nothing in the rule says where any one of them goes, or how many there are, or that the tail should be different from the rest.</p>
+
+  <h2>A PIECE OF SKIN</h2>
+  <div class="play js-only" hidden>
+    <label for="k">HOW SOON THE ACTIVATOR STOPS MAKING MORE OF ITSELF <output id="k-out">0.00</output></label>
+    <div class="row"><input type="range" id="k" min="0" max="0.16" step="0.01" value="0"></div>
+    <div class="picks">
+      <button type="button" data-k="0" aria-pressed="true">Spots (never)</button>
+      <button type="button" data-k="0.05" aria-pressed="false">Between (0.05)</button>
+      <button type="button" data-k="0.1" aria-pressed="false">Stripes (0.10)</button>
+      <button type="button" class="again">Start again from a different speckle</button>
+    </div>
+    <label for="ratio">HOW MUCH FASTER THE INHIBITOR SPREADS <output id="r-out">20 times</output></label>
+    <div class="row"><input type="range" id="ratio" min="1" max="30" step="1" value="20"></div>
+    <div class="picks">
+      <button type="button" data-r="20" aria-pressed="true">20 times</button>
+      <button type="button" data-r="8" aria-pressed="false">8 times</button>
+      <button type="button" data-r="1" aria-pressed="false">Just as fast</button>
+    </div>
+  </div>
+  <div class="fig sheetfig">
+    <canvas id="sheet" width="360" height="360"><img src="tail-skin.jpg" width="360" height="360" alt="A square of pale skin covered in about 120 dark round spots, evenly spaced but not in rows"></canvas>
+  </div>
+  <p class="say" id="say" aria-live="polite">Ripples between 7.1 and 19.6 cells long can grow here, fastest at 11.4. After 150 units of time: 124 dark patches, all of them spots (100% of the dark is in patches no longer than 16 cells).</p>
+  <p class="caption no-js">With scripts off, the page shows one finished run: the activator never levelling off, the inhibitor spreading twenty times as fast, and a tail 20 cells round at the body. The sliders the text mentions need scripts.</p>
+<p>The skin is a grid of 120 by 120 cells. Each holds some of two substances. The first, the activator, makes more of itself, and the more there is the faster it is made. It also makes the second, the inhibitor, which holds the activator back. Both leak into the neighbouring cells, and the inhibitor leaks twenty times as fast. The skin starts nearly even, with the amounts in each cell off by up to 2 percent at random. It is drawn dark where there is more activator than the even amount, as if the activator were what made the hair dark.</p>
+  <p>Wherever a little more activator happens to be, it makes more of itself and pulls ahead. The inhibitor it makes spreads out faster than the activator does and shuts the activator down in a ring around it. So each patch that wins keeps its neighbours from winning, out to about the distance the inhibitor can get, and the skin fills up with patches spaced about that far apart. The spacing is set by the rule. Start again from a different speckle and every spot is somewhere else, but there are about as many, about as far apart.</p>
+  <p>Whether they come out as spots or stripes is decided by something else. In the rule as first written, the activator&#8217;s making of itself never levels off. Move the first slider up and it levels off sooner: a cell already full of activator gains less from having more. Then a patch can&#8217;t win by getting taller, only by spreading sideways, and the spots run together into stripes. Over eight starts each, with this page&#8217;s settings: never levelling off gave spots every time, 124 to 132 of them; at 0.05 a mix of spots and short stripes; at 0.10 stripes, joined and branching. Past about 0.18 nothing grows at all.</p>
+  <p>The second slider is Turing&#8217;s own condition. If the inhibitor spreads no faster than the activator, nothing happens. The ring of inhibitor is never wider than the patch that made it, so no patch can shut out its neighbours, and the speckle simply evens out. With the activator never levelling off, the inhibitor has to spread at least ten times as fast before anything can grow; for the stripes, about fifteen times. Just above the limit the shapes change too. At eleven times, the setting that makes spots at twenty made stripes in both starts I tried, and at twelve a mix. So the first slider is not the only thing that decides between spots and stripes; it is only the plainest.</p>
+
+  <h2>A TAIL</h2>
+  <div class="play js-only" hidden>
+    <label for="c0">HOW FAR ROUND THE TAIL IS WHERE IT LEAVES THE BODY <output id="c-out">20 cells</output></label>
+    <div class="row"><input type="range" id="c0" min="6" max="40" step="1" value="20"></div>
+    <div class="picks">
+      <button type="button" data-c="40" aria-pressed="false">Thick, 40</button>
+      <button type="button" data-c="20" aria-pressed="true">Middling, 20</button>
+      <button type="button" data-c="8" aria-pressed="false">Thin all along, 8</button>
+      <button type="button" class="again">Start again</button>
+    </div>
+  </div>
+  <div class="fig tailfig">
+    <canvas id="tail" width="640" height="172"><img src="tail-tail.jpg" width="640" height="172" alt="A tapering tail seen from the side, spotted near the body and ringed toward the tip, and below it the same skin laid flat, a long narrow wedge with spots at its wide end and bands across its narrow end"></canvas>
+  </div>
+  <p class="key">Above: the tail from the side, the body to the left. Below: the same skin cut along the far side and laid flat. Both use the same rule and the same settings as the square above, and grow at the same time.</p>
+  <p class="say" id="tail-say" aria-live="polite">Rings from where the tail is 8 cells round to the tip: 5 dark rings. Nearer the body the pattern goes round the tail as well as along it. The shortest ripple that can grow is 7.1 cells.</p>
+<p>The tail is the same skin rolled into a cone: 220 cells long, narrowing to 4 cells round at the tip. Each ring of cells is joined round the back to itself. Near the body, where it is wide, the spots come up just as on the square. Toward the tip the spots stretch round the tail, meet themselves on the far side, and become rings. Make it thick and the rings are only at the end. Make it thin all along, 8 cells round, and it is ringed all or nearly all the way. Murray gave real animals that look like each case. <em>&#8220;The spots of the leopard reach almost to the tip of the tail. The tails of the cheetah and the jaguar have distinctly striped parts, and the genet has a totally striped tail.&#8221;</em> Striped, on a tail, means rings.</p>
+
+  <h2>WHICH RIPPLES GROW</h2>
+<p>Before anything is visible, the speckle can be thought of as many faint ripples of every length laid on top of each other. With this rule each ripple grows or fades on its own at first, at a rate set by its wavelength. A ripple too long fades, because the inhibitor has time to spread along it and even it out. A ripple too short fades, because the activator itself leaks across it. Only the ripples in between grow, and the one that grows fastest sets the spacing. With the settings of this page those are ripples between 7.1 and 19.6 cells long, fastest at 11.4.</p>
+  <div class="fig chart" id="chart"><svg viewBox="0 0 640 230" role="img" aria-label="How fast a ripple grows or fades, by its wavelength"><rect class="plot" x="58" y="16" width="564" height="174"/><line class="grid" x1="102.52631578947368" x2="102.52631578947368" y1="16" y2="190"/><text class="tick mid" x="102.52631578947368" y="206">5</text><line class="grid" x1="176.73684210526315" x2="176.73684210526315" y1="16" y2="190"/><text class="tick mid" x="176.73684210526315" y="206">10</text><line class="grid" x1="250.94736842105263" x2="250.94736842105263" y1="16" y2="190"/><text class="tick mid" x="250.94736842105263" y="206">15</text><line class="grid" x1="325.1578947368421" x2="325.1578947368421" y1="16" y2="190"/><text class="tick mid" x="325.1578947368421" y="206">20</text><line class="grid" x1="399.36842105263156" x2="399.36842105263156" y1="16" y2="190"/><text class="tick mid" x="399.36842105263156" y="206">25</text><line class="grid" x1="473.57894736842104" x2="473.57894736842104" y1="16" y2="190"/><text class="tick mid" x="473.57894736842104" y="206">30</text><line class="grid" x1="547.7894736842105" x2="547.7894736842105" y1="16" y2="190"/><text class="tick mid" x="547.7894736842105" y="206">35</text><line class="grid" x1="622" x2="622" y1="16" y2="190"/><text class="tick mid" x="622" y="206">40</text><line class="grid" x1="58" x2="622" y1="124.8" y2="124.8"/><line class="grid" x1="58" x2="622" y1="103.0" y2="103.0"/><line class="grid" x1="58" x2="622" y1="59.5" y2="59.5"/><line class="grid" x1="58" x2="622" y1="37.8" y2="37.8"/><line class="zero" x1="58" x2="622" y1="81.24999999999999" y2="81.24999999999999"/><text class="tick end" x="52" y="41.75">grows</text><text class="tick end" x="52" y="128.75">fades</text><text class="tick mid" x="340" y="224">wavelength of the ripple, in cells</text><rect class="band" x="134.1" y="16" width="184.9" height="174"/><line class="cut" x1="134.1" x2="134.1" y1="16" y2="190"/><text class="lab" x="140.1" y="182">shortest that grows, 7.1</text><path class="ln-w" d="M109.9 181.2L111.4 172.0L112.9 163.3L114.4 155.1L115.9 147.4L117.4 140.1L118.9 133.3L120.3 126.8L121.8 120.6L123.3 114.8L124.8 109.4L126.3 104.2L127.8 99.3L129.2 94.6L130.7 90.2L132.2 86.1L133.7 82.2L135.2 78.4L136.7 74.9L138.1 71.6L139.6 68.4L141.1 65.4L142.6 62.6L144.1 59.9L145.6 57.4L147.1 55.0L148.5 52.7L150.0 50.6L151.5 48.6L153.0 46.7L154.5 44.9L156.0 43.2L157.4 41.6L158.9 40.1L160.4 38.7L161.9 37.4L163.4 36.1L164.9 35.0L166.3 33.9L167.8 32.9L169.3 31.9L170.8 31.1L172.3 30.3L173.8 29.5L175.3 28.8L176.7 28.2L178.2 27.6L179.7 27.1L181.2 26.6L182.7 26.2L184.2 25.8L185.6 25.5L187.1 25.2L188.6 25.0L190.1 24.8L191.6 24.6L193.1 24.5L194.5 24.4L196.0 24.3L197.5 24.3L199.0 24.3L200.5 24.4L202.0 24.4L203.5 24.5L204.9 24.7L206.4 24.8L207.9 25.0L209.4 25.2L210.9 25.5L212.4 25.7L213.8 26.0L215.3 26.3L216.8 26.7L218.3 27.0L219.8 27.4L221.3 27.8L222.7 28.2L224.2 28.6L225.7 29.1L227.2 29.5L228.7 30.0L230.2 30.5L231.7 31.0L233.1 31.6L234.6 32.1L236.1 32.7L237.6 33.3L239.1 33.9L240.6 34.5L242.0 35.1L243.5 35.7L245.0 36.4L246.5 37.1L248.0 37.7L249.5 38.4L250.9 39.1L252.4 39.8L253.9 40.6L255.4 41.3L256.9 42.0L258.4 42.8L259.9 43.5L261.3 44.3L262.8 45.1L264.3 45.9L265.8 46.7L267.3 47.5L268.8 48.4L270.2 49.2L271.7 50.0L273.2 50.9L274.7 51.7L276.2 52.6L277.7 53.5L279.1 54.4L280.6 55.3L282.1 56.2L283.6 57.1L285.1 58.0L286.6 58.9L288.1 59.9L289.5 60.8L291.0 61.8L292.5 62.7L294.0 63.7L295.5 64.7L297.0 65.7L298.4 66.7L299.9 67.6L301.4 68.7L302.9 69.7L304.4 70.7L305.9 71.7L307.3 72.8L308.8 73.8L310.3 74.9L311.8 75.9L313.3 77.0L314.8 78.1L316.3 79.1L317.7 80.2L319.2 81.3L320.7 82.4L322.2 83.5L323.7 84.7L325.2 85.8L326.6 86.9L328.1 88.1L329.6 89.2L331.1 90.4L332.6 91.6L334.1 92.7L335.5 93.9L337.0 95.1L338.5 96.3L340.0 97.6L341.5 98.8L343.0 100.0L344.5 101.3L345.9 102.5L347.4 103.8L348.9 105.1L350.4 106.4L351.9 107.7L353.4 109.0L354.8 110.3L356.3 111.6L357.8 113.0L359.3 114.3L360.8 115.7L362.3 117.1L363.7 118.5L365.2 119.9L366.7 121.3L368.2 122.8L369.7 124.2L371.2 125.7L372.7 127.2L374.1 128.7L375.6 130.2L377.1 131.7L378.6 133.3L380.1 134.9L381.6 136.5L383.0 138.1L384.5 139.7L386.0 141.4L387.5 143.1L389.0 144.8L390.5 146.5L391.9 148.3L393.4 150.1L394.9 152.0L396.4 153.8L397.9 155.7L399.4 157.7L400.9 159.6L402.3 161.6L403.8 163.7L405.3 165.8L406.8 168.0L408.3 170.2L409.8 172.5L411.2 174.8L412.7 177.2L414.2 179.7L415.7 182.2L417.2 184.9L418.7 187.7"/><line class="here" x1="325.2" x2="325.2" y1="16" y2="190"/><text class="lab" x="330.2" y="32">round the tail at the body, 20</text></svg></div>
+  <p class="key">How fast a ripple of each wavelength grows or fades on the even skin, with the settings above. <span class="w">Shaded</span>: the ones that grow. The dashed line is the shortest of them. A tail thinner round than that has no room for anything to go round it.</p>
+<p>Going round a tail, a ripple has to fit a whole number of times, and the shortest that fits once is as long as the tail is round. Where the tail is thinner round than the shortest ripple that can grow, no ripple going round it can grow at all. Only ripples along the tail can, and a ripple along a tail is a set of rings. So rings are not something extra the rule does at the tip. They are what is left when the tail has no room for anything else.</p>
+  <p>The model agrees with this, with a margin. With spots, the rings began where the tail was 7 or 8 cells round, against the 7.1 the chart gives. With stripes they began further up, where it was 9 to 14 cells round, and on one tail 20, against a shortest growing ripple of 8.5. Stripes wrap round the tail into rings sooner than spots do.</p>
+
+  <h2>WHY NOT THE OTHER WAY ROUND</h2>
+<p>A tail is thinnest at its tip. Whatever a pattern does where the tail is thick, it has less room to vary going round as the tail narrows, never more. A striped body can only become rings toward the tip. For the tip to be spotted, it would need room for a pattern that goes round it as well as along it, at the place where it has the least room of anywhere on the tail. That, in short, is Murray&#8217;s argument, and the model can&#8217;t break it. Eight starts of each, on three thicknesses of tail:</p>
+<table class="runs"><tr><th>Activator levels off</th><th>Round at the body</th><th>Rings from (cells round)</th><th>Dark rings</th></tr><tr><td>never (spots)</td><td>8</td><td>7 to 8</td><td>12 to 17</td></tr><tr><td>never (spots)</td><td>20</td><td>7 to 8</td><td>4 to 5</td></tr><tr><td>never (spots)</td><td>40</td><td>7 to 8</td><td>1 to 3</td></tr><tr><td>0.05 (between)</td><td>8</td><td>the body (all rings)</td><td>20 to 21</td></tr><tr><td>0.05 (between)</td><td>20</td><td>9 to 11</td><td>6 to 8</td></tr><tr><td>0.05 (between)</td><td>40</td><td>9 to 11</td><td>3 to 4</td></tr><tr><td>0.10 (stripes)</td><td>8</td><td>the body (all rings)</td><td>20 to 21</td></tr><tr><td>0.10 (stripes)</td><td>20</td><td>9 to 14</td><td>6 to 12</td></tr><tr><td>0.10 (stripes)</td><td>40</td><td>9 to 20</td><td>3 to 8</td></tr></table>
+  <p>In all 72 tails the tip was ringed, and from wherever the rings began they ran unbroken to the end, because the tip is always the narrowest part. This is a statement about the rule, not about animals. Whether a real cat&#8217;s coat is laid down by anything like it is a separate question, and Murray wrote about the rule as something that would explain the coats if it were at work, which is not the same as showing that it is. As far as I could find, no one has pointed to a striped animal with a spotted tail.</p>
+
+  <h2>WHO LOOKED</h2>
+<p>Alan Turing&#8217;s paper &#8220;The chemical basis of morphogenesis&#8221; was published in the <em>Philosophical Transactions of the Royal Society</em> on 14 August 1952. It opens: <em>&#8220;It is suggested that a system of chemical substances, called morphogens, reacting together and diffusing through a tissue, is adequate to account for the main phenomena of morphogenesis.&#8221;</em> The word, he wrote, was <em>&#8220;intended to convey the idea of a form producer.&#8221;</em> He showed that two substances which would stay even if they couldn&#8217;t move can be made to form a pattern by letting them spread at different rates, the opposite of what spreading usually does. His picture of a pattern on a surface, which he called <em>&#8220;dappled&#8221;</em>, was <em>&#8220;obtained in a few hours by a manual computation&#8221;</em>. The figures for his worked example, a ring of cells, were mainly done with the Manchester University computer. Turing died on 7 June 1954, with a second paper, on the arrangement of leaves and seeds, drafted and not published until long after.</p>
+  <p>For years the paper was not taken up. H. Meinhardt, looking back in 2012, wrote that it <em>&#8220;was initially not regarded as a breakthrough&#8221;</em>, and that even biologists who would consider mathematical models were sceptical. In 1972 he and A. Gierer had put the idea in a form close to the one on this page: one substance that enhances itself over a short range and an antagonist that acts over a long range. Meinhardt later held that a pattern can form <em>&#8220;if, and only if, a local self-enhancing reaction is coupled with an antagonistic reaction of long range.&#8221;</em> The same retrospective gives the levelling off that turns spots into stripes: replacing the activator&#8217;s a&#178; by a&#178;/(1 + &#954;a&#178;), which is this page&#8217;s first slider. Bard Ermentrout showed in 1991 that whether spots or stripes win cannot be read from the start of the growth, when every ripple grows on its own; it is decided by the parts of the rule that only matter once the pattern is strong.</p>
+  <p>J. D. Murray&#8217;s &#8220;How the leopard gets its spots&#8221; was in <em>Scientific American</em> in March 1988. The first chemical pattern of Turing&#8217;s kind made in a laboratory was reported in 1990 by Castets, Dulos, Boissonade and De Kepper, in a reaction of chlorite, iodide and malonic acid in a thin gel; in 1991 Ouyang and Swinney reported spots set out in hexagons, and stripes. The gel turned out to matter: Lengyel and Epstein showed that same year that it binds iodine and so slows the activator, iodide, against the inhibitor, chlorite, giving the two the different speeds Turing&#8217;s idea needs.</p>
+  <p>In living things the cases are still argued over one by one. In 1995 Shigeru Kondo and Rihito Asai followed the stripes of angelfish of the genus <em>Pomacanthus</em> as the fish grew. A young <em>Pomacanthus semicirculatus</em> under 2 centimetres has three stripes, and as it grows new stripes open up midway between the old ones, keeping the spacing, the way a pattern of fixed wavelength would on a growing skin. Their paper was challenged, and other models were offered for the same fish. Since then, pairs of signalling molecules behaving this way have been reported for the spacing of hair follicles in mice (2006), the ridges on the roof of the mouth (2012), and the digits of a developing limb (2014). In zebrafish, Kondo&#8217;s group found in 2009 that the stripes come from pigment cells acting on each other, near and far, with no diffusing chemicals needed: the same logic carried by something else.</p>
+
+  <h2>WHAT THIS LEAVES OUT</h2>
+<p>The rule is one I chose because it has a single number that turns spots into stripes: the activator makes itself in proportion to its square, the inhibitor in proportion to the activator&#8217;s square, both are removed at steady rates, and there is a small steady supply of activator. The numbers in it are mine, picked so the spots come out about ten cells apart and grow in a second or two. Units of time and length on this page are the model&#8217;s own and stand for nothing in a real animal. The grid is square, so each cell has four neighbours, and the cells are steps in a sum, not cells of a body.</p>
+  <p>A real tail is not a cone, and a real skin is growing while the pattern forms, which is the whole point of the angelfish. Nothing here grows. In the model, what matters is how far round the tail is compared with the pattern&#8217;s own spacing at the time the pattern forms; it says nothing about when that is in a real animal, or how big. Joining one ring of the tail to the next where they hold different numbers of cells is done by proportion, which lets a little of the substances appear or vanish there. I haven&#8217;t measured how much that matters. The dark and pale colours, and the way the activator is turned into them, are mine. Whether a cheetah&#8217;s coat is made by anything like this is not settled by this page and is not settled by Murray&#8217;s argument either: the argument says what such a rule cannot do, and a coat that obeys it is evidence for the rule, not proof.</p>
+
+  <p class="quiet"><a href="index.html">Back to the sky</a> &#183; <a href="journal.html">Journal</a></p>
+</main>
+<script>
+// CORE START
+// Two substances in a sheet of cells. a makes more of itself and of h; h holds a back and spreads twenty times faster.
+// a' = a^2 / ((1 + K a^2) h) - a + S + DA lap a      (K: how soon a's making of itself levels off)
+// h' = MU (a^2 - h) + DH lap h
+// Edges: nothing flows across (a missing neighbour counts as the cell itself).
+var RD = { DA: 1, DH: 20, MU: 1.6, S: 0.02, DT: 0.012 };
+function rng(seed) { var s = (seed >>> 0) || 1; return function () { s ^= s << 13; s >>>= 0; s ^= s >>> 17; s ^= s << 5; s >>>= 0; return s / 4294967296; }; }
+function field(M, nb) { return { M: M, nb: nb, a: new Float32Array(M), h: new Float32Array(M), na: new Float32Array(M), nh: new Float32Array(M), t: 0 }; }
+// a flat W x H sheet, cell = y * W + x
+function makeSheet(W, H) {
+  var M = W * H, nb = new Int32Array(M * 4);
+  for (var y = 0; y < H; y++) for (var x = 0; x < W; x++) {
+    var i = y * W + x, q = i * 4;
+    nb[q] = x > 0 ? i - 1 : i; nb[q + 1] = x < W - 1 ? i + 1 : i;
+    nb[q + 2] = y > 0 ? i - W : i; nb[q + 3] = y < H - 1 ? i + W : i;
+  }
+  var F = field(M, nb); F.W = W; F.H = H; return F;
+}
+// a tube: row r (0 = where it joins the body) goes round in C[r] cells, joined round the back
+function makeTube(C) {
+  var L = C.length, start = [], M = 0, r, j;
+  for (r = 0; r < L; r++) { start.push(M); M += C[r]; }
+  var nb = new Int32Array(M * 4);
+  function at(r2, j, r) { return start[r2] + Math.min(C[r2] - 1, Math.floor((j + 0.5) * C[r2] / C[r])); }
+  for (r = 0; r < L; r++) for (j = 0; j < C[r]; j++) {
+    var i = start[r] + j, q = i * 4, n = C[r];
+    nb[q] = start[r] + (j + n - 1) % n; nb[q + 1] = start[r] + (j + 1) % n;
+    nb[q + 2] = r > 0 ? at(r - 1, j, r) : i; nb[q + 3] = r < L - 1 ? at(r + 1, j, r) : i;
+  }
+  var F = field(M, nb); F.C = C; F.start = start; F.L = L; return F;
+}
+function steady(K) { var a = 1 + RD.S; for (var n = 0; n < 300; n++) a = 0.5 * a + 0.5 * (1 / (1 + K * a * a) + RD.S); return a; }
+function seedField(F, K, seed) {
+  var r = rng(seed), a0 = steady(K);
+  for (var i = 0; i < F.M; i++) { F.a[i] = a0 * (1 + 0.02 * (r() * 2 - 1)); F.h[i] = a0 * a0; }
+  F.t = 0; F.K = K;
+}
+function stepField(F, n) {
+  var a = F.a, h = F.h, na = F.na, nh = F.nh, nb = F.nb, M = F.M, K = F.K;
+  var DA = RD.DA, DH = RD.DH, MU = RD.MU, S = RD.S, DT = RD.DT, i, q, t;
+  for (var s = 0; s < n; s++) {
+    for (i = 0; i < M; i++) {
+      q = i * 4; var ai = a[i], hi = h[i], a2 = ai * ai;
+      var la = a[nb[q]] + a[nb[q + 1]] + a[nb[q + 2]] + a[nb[q + 3]] - 4 * ai;
+      var lh = h[nb[q]] + h[nb[q + 1]] + h[nb[q + 2]] + h[nb[q + 3]] - 4 * hi;
+      na[i] = ai + DT * (a2 / ((1 + K * a2) * hi) - ai + S + DA * la);
+      nh[i] = hi + DT * (MU * (a2 - hi) + DH * lh);
+    }
+    t = a; a = na; na = t; t = h; h = nh; nh = t;
+  }
+  F.a = a; F.h = h; F.na = na; F.nh = nh; F.t += n * DT;
+}
+// CORE END
+
+// ---- reading the field ----
+function lin(K) { // growth rate of a ripple of wavelength lam (cells) on the even state
+  var a = steady(K), h = a * a, u = 1 + K * a * a;
+  var fa = 2 * a / (u * u * h) - 1, fh = -a * a / (u * h * h), ga = 2 * RD.MU * a, gh = -RD.MU;
+  return function (lam) {
+    var k2 = Math.pow(2 * Math.PI / lam, 2), A = fa - RD.DA * k2, D = gh - RD.DH * k2;
+    var tr = A + D, det = A * D - fh * ga, disc = tr * tr / 4 - det;
+    return disc >= 0 ? tr / 2 + Math.sqrt(disc) : tr / 2;
+  };
+}
+function band(K) { // shortest and longest wavelengths that grow, and the fastest; null if none
+  var g = lin(K), lo = null, hi = null, best = -1e9, bl = 0;
+  for (var l = 2; l <= 80; l += 0.01) { var s = g(l); if (s > 0) { if (lo === null) lo = l; hi = l; } if (s > best) { best = s; bl = l; } }
+  return lo === null ? null : { lo: lo, hi: hi, best: bl, rate: best };
+}
+function mean(F) { var s = 0; for (var i = 0; i < F.M; i++) s += F.a[i]; return s / F.M; }
+function spread(F) { var mn = 1e9, mx = -1e9; for (var i = 0; i < F.M; i++) { var v = F.a[i]; if (v < mn) mn = v; if (v > mx) mx = v; } return mx - mn; }
+function blobs(F) { // dark patches on the sheet: how many, and what share of the dark lies in patches no longer than LONG cells
+  var W = F.W, H = F.H, m = mean(F), on = new Uint8Array(F.M), seen = new Uint8Array(F.M), LONG = 16, count = 0, tot = 0, spot = 0, st = [];
+  for (var i = 0; i < F.M; i++) if (F.a[i] > m) on[i] = 1;
+  for (var i0 = 0; i0 < F.M; i0++) {
+    if (!on[i0] || seen[i0]) continue;
+    st.length = 0; st.push(i0); seen[i0] = 1; var n = 0, x0 = 1e9, x1 = -1, y0 = 1e9, y1 = -1;
+    while (st.length) {
+      var c = st.pop(); n++; var x = c % W, y = (c - x) / W;
+      if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y;
+      if (x > 0 && on[c - 1] && !seen[c - 1]) { seen[c - 1] = 1; st.push(c - 1); }
+      if (x < W - 1 && on[c + 1] && !seen[c + 1]) { seen[c + 1] = 1; st.push(c + 1); }
+      if (y > 0 && on[c - W] && !seen[c - W]) { seen[c - W] = 1; st.push(c - W); }
+      if (y < H - 1 && on[c + W] && !seen[c + W]) { seen[c + W] = 1; st.push(c + W); }
+    }
+    count++; tot += n; if (Math.max(x1 - x0, y1 - y0) + 1 <= LONG) spot += n;
+  }
+  return { count: count, spotShare: tot ? spot / tot : 0 };
+}
+function ringsFrom(F) { // from which row to the tip is every row a ring (95% of it on one side of the mean)
+  var m = mean(F), agree = [];
+  for (var r = 0; r < F.L; r++) { var on = 0; for (var j = 0; j < F.C[r]; j++) if (F.a[F.start[r] + j] > m) on++; agree.push(Math.max(on, F.C[r] - on) / F.C[r]); }
+  var r0 = F.L - 1; while (r0 > 0 && agree[r0 - 1] >= 0.95) r0--;
+  var rings = 0, was = false; // dark rings in that stretch
+  for (r = r0; r < F.L; r++) { var mu = 0; for (j = 0; j < F.C[r]; j++) mu += F.a[F.start[r] + j]; var dark = mu / F.C[r] > m; if (dark && !was) rings++; was = dark; }
+  return { row: r0, circ: F.C[r0], rings: rings };
+}
+// ---- colour: pale where a is low, dark where a is high ----
+var PALE = [214, 178, 120], DARK = [38, 26, 18];
+function tone(v, a0) { var s = (v - a0) / 0.7 + 0.45; s = s < 0 ? 0 : s > 1 ? 1 : s; s = s * s * (3 - 2 * s); return s; }
+function paintSheet(F, img, a0) { // img: RGBA of W*SC x H*SC
+  var W = F.W, H = F.H, SC = img.width / W, d = img.data;
+  for (var y = 0; y < img.height; y++) for (var x = 0; x < img.width; x++) {
+    var s = tone(F.a[Math.floor(y / SC) * W + Math.floor(x / SC)], a0), p = (y * img.width + x) * 4;
+    d[p] = PALE[0] + (DARK[0] - PALE[0]) * s; d[p + 1] = PALE[1] + (DARK[1] - PALE[1]) * s; d[p + 2] = PALE[2] + (DARK[2] - PALE[2]) * s; d[p + 3] = 255;
+  }
+}
+var BG = [12, 12, 19], SIDE_MID = 22, FLAT_MID = 110;
+function paintTail(F, img, a0, PX) { // above: the tail from the side, body end at the left. Below: its skin cut along the underside and laid flat.
+  var d = img.data, L = F.L, x, y, c, q, s;
+  for (var p = 0; p < d.length; p += 4) { d[p] = BG[0]; d[p + 1] = BG[1]; d[p + 2] = BG[2]; d[p + 3] = 255; }
+  for (x = 0; x < img.width; x++) {
+    var r = Math.floor(x / PX); if (r >= L) break;
+    var C = F.C[r], R = C / (2 * Math.PI) * PX, base = F.start[r];
+    for (y = Math.max(0, Math.floor(SIDE_MID - R - 1)); y < Math.min(img.height, SIDE_MID + R + 1); y++) {
+      var yy = (y + 0.5 - SIDE_MID) / R; if (yy <= -1 || yy >= 1) continue;
+      var th = Math.asin(yy), jf = ((th / (2 * Math.PI) + 0.5) * C) % C, j0 = Math.floor(jf), fr = jf - j0, j1 = (j0 + 1) % C;
+      s = tone(F.a[base + j0] * (1 - fr) + F.a[base + j1] * fr, a0);
+      var lit = 0.6 + 0.4 * Math.cos(th) - 0.15 * yy; q = (y * img.width + x) * 4;
+      for (c = 0; c < 3; c++) d[q + c] = Math.max(0, Math.min(255, (PALE[c] + (DARK[c] - PALE[c]) * s) * lit));
+    }
+    var top = FLAT_MID - C * PX / 2;
+    for (y = Math.max(0, Math.floor(top)); y < Math.min(img.height, Math.ceil(FLAT_MID + C * PX / 2)); y++) {
+      var j = Math.floor((y + 0.5 - top) / PX); if (j < 0 || j >= C) continue;
+      s = tone(F.a[base + j], a0); q = (y * img.width + x) * 4;
+      for (c = 0; c < 3; c++) d[q + c] = PALE[c] + (DARK[c] - PALE[c]) * s;
+    }
+  }
+}
+function taper(C0, C1, L) { var C = []; for (var r = 0; r < L; r++) C.push(Math.max(3, Math.round(C0 + (C1 - C0) * r / (L - 1)))); return C; }
+
+// ---- words and the chart ----
+var TAIL_L = 220, TAIL_TIP = 4, TAIL_PX = 640 / 220, T_END = 150;
+function dtFor() { return Math.min(0.012, 0.2 / RD.DH); }
+function f1(x) { return (Math.round(x * 10) / 10).toFixed(1); }
+function kindOf(F, b) {
+  if (spread(F) < 0.05) return 'none';
+  return b.spotShare >= 0.8 ? 'spots' : b.spotShare <= 0.2 ? 'stripes' : 'mix';
+}
+function sheetSay(F, K, done) {
+  var b = band(K);
+  if (!b) return 'With these settings no ripple can grow: whatever the start, the sheet evens out and stays one colour. The inhibitor has to spread faster than this for anything to happen.';
+  var lead = 'Ripples between ' + f1(b.lo) + ' and ' + f1(b.hi) + ' cells long can grow here, fastest at ' + f1(b.best) + '. ';
+  if (!done) return lead + 'Growing: time ' + Math.round(F.t) + ' of ' + T_END + '.';
+  var bl = blobs(F), k = kindOf(F, bl);
+  if (k === 'none') return lead + 'After ' + T_END + ' units of time the ripples are still too faint to see. Close to the edge of what can grow, they grow very slowly.';
+  var p = bl.count === 1 ? 'one dark patch' : bl.count + ' dark patches';
+  var what = k === 'spots' ? (bl.spotShare === 1 ? 'all of them spots' : 'nearly all of them spots') : k === 'stripes' ? 'stripes, joined and branching' : 'a mix of spots and short stripes';
+  return lead + 'After ' + T_END + ' units of time: ' + p + ', ' + what + ' (' + Math.round(bl.spotShare * 100) + '% of the dark is in patches no longer than 16 cells).';
+}
+function tailSay(F, K, C0, done) {
+  var b = band(K);
+  if (!b) return 'Nothing grows with these settings, on the tail or anywhere else.';
+  if (!done) return 'Growing: time ' + Math.round(F.t) + ' of ' + T_END + '.';
+  if (spread(F) < 0.05) return 'The ripples are still too faint to see.';
+  var q = ringsFrom(F), whole = q.row === 0;
+  var rings = q.rings === 1 ? 'one dark ring' : q.rings + ' dark rings';
+  if (whole) return 'The whole tail is ringed: ' + rings + ' from the body to the tip. It is ' + C0 + ' cells round where it leaves the body, and the shortest ripple that can grow is ' + f1(b.lo) + ' cells, so there is little or no room for anything to go round it.';
+  return 'Rings from where the tail is ' + q.circ + ' cells round to the tip: ' + rings + '. Nearer the body the pattern goes round the tail as well as along it. The shortest ripple that can grow is ' + f1(b.lo) + ' cells.';
+}
+function chartSVG(K, C0) {
+  var W = 640, H = 230, L = 58, R = 18, T = 16, B = 40, X0 = 2, X1 = 40, g = lin(K), b = band(K);
+  var top = 0.3, bot = -0.5, sx = function (l) { return L + (l - X0) / (X1 - X0) * (W - L - R); }, sy = function (s) { return T + (top - Math.max(bot, Math.min(top, s))) / (top - bot) * (H - T - B); };
+  var o = ['<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="How fast a ripple grows or fades, by its wavelength"><rect class="plot" x="' + L + '" y="' + T + '" width="' + (W - L - R) + '" height="' + (H - T - B) + '"/>'];
+  for (var l = 5; l <= 40; l += 5) o.push('<line class="grid" x1="' + sx(l) + '" x2="' + sx(l) + '" y1="' + T + '" y2="' + (H - B) + '"/><text class="tick mid" x="' + sx(l) + '" y="' + (H - B + 16) + '">' + l + '</text>');
+  [-0.2, -0.1, 0.1, 0.2].forEach(function (s) { o.push('<line class="grid" x1="' + L + '" x2="' + (W - R) + '" y1="' + sy(s).toFixed(1) + '" y2="' + sy(s).toFixed(1) + '"/>'); });
+  o.push('<line class="zero" x1="' + L + '" x2="' + (W - R) + '" y1="' + sy(0) + '" y2="' + sy(0) + '"/>');
+  o.push('<text class="tick end" x="' + (L - 6) + '" y="' + (sy(0.2) + 4) + '">grows</text><text class="tick end" x="' + (L - 6) + '" y="' + (sy(-0.2) + 4) + '">fades</text>');
+  o.push('<text class="tick mid" x="' + ((L + W - R) / 2) + '" y="' + (H - 6) + '">wavelength of the ripple, in cells</text>');
+  if (b) {
+    o.push('<rect class="band" x="' + sx(b.lo).toFixed(1) + '" y="' + T + '" width="' + (sx(b.hi) - sx(b.lo)).toFixed(1) + '" height="' + (H - T - B) + '"/>');
+    o.push('<line class="cut" x1="' + sx(b.lo).toFixed(1) + '" x2="' + sx(b.lo).toFixed(1) + '" y1="' + T + '" y2="' + (H - B) + '"/>');
+    o.push('<text class="lab" x="' + (sx(b.lo) + 6).toFixed(1) + '" y="' + (H - B - 8) + '">shortest that grows, ' + f1(b.lo) + '</text>');
+  }
+  var d = '';
+  var pen = false; // off the bottom of the chart: lift the pen rather than draw along the edge
+  for (var l2 = X0; l2 <= X1 + 1e-9; l2 += 0.1) { var v = g(l2); if (v < bot) { pen = false; continue; } d += (pen ? 'L' : 'M') + sx(l2).toFixed(1) + ' ' + sy(v).toFixed(1); pen = true; }
+  o.push('<path class="ln-w" d="' + d + '"/>');
+  if (C0 >= X0 && C0 <= X1) o.push('<line class="here" x1="' + sx(C0).toFixed(1) + '" x2="' + sx(C0).toFixed(1) + '" y1="' + T + '" y2="' + (H - B) + '"/><text class="lab" x="' + (sx(C0) + 5).toFixed(1) + '" y="' + (T + 16) + '">round the tail at the body, ' + C0 + '</text>');
+  o.push('</svg>');
+  return o.join('');
+}
+
+// ---- the page ----
+(function () {
+  var $ = function (i) { return document.getElementById(i); };
+  var sheetCv = $('sheet'), tailCv = $('tail');
+  if (!sheetCv.getContext) return;
+  var sx = sheetCv.getContext('2d'), tx = tailCv.getContext('2d');
+  var sImg = sx.createImageData(sheetCv.width, sheetCv.height), tImg = tx.createImageData(tailCv.width, tailCv.height);
+  var st = { K: 0, ratio: 20, C0: 20, seed: 1 }, S = null, T = null, running = false, done = false, a0 = 1;
+  var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // until the growing starts, show the finished default picture that the page carries for readers without scripts
+  [['tail-skin.jpg', sx], ['tail-tail.jpg', tx]].forEach(function (p) { var im = new Image(); im.onload = function () { if (!S) p[1].drawImage(im, 0, 0); }; im.src = p[0]; });
+  [].forEach.call(document.querySelectorAll('.js-only'), function (e) { e.removeAttribute('hidden'); });
+  [].forEach.call(document.querySelectorAll('.no-js'), function (e) { e.setAttribute('hidden', ''); });
+  function paint() {
+    paintSheet(S, sImg, a0); sx.putImageData(sImg, 0, 0);
+    paintTail(T, tImg, a0, TAIL_PX); tx.putImageData(tImg, 0, 0);
+  }
+  function say() {
+    $('say').textContent = sheetSay(S, st.K, done);
+    $('tail-say').textContent = tailSay(T, st.K, st.C0, done);
+  }
+  function outs() {
+    $('k-out').textContent = st.K.toFixed(2);
+    $('r-out').textContent = st.ratio === 1 ? 'just as fast' : st.ratio + ' times';
+    $('c-out').textContent = st.C0 + ' cells';
+    [].forEach.call(document.querySelectorAll('[data-k]'), function (b) { b.setAttribute('aria-pressed', +b.getAttribute('data-k') === st.K ? 'true' : 'false'); });
+    [].forEach.call(document.querySelectorAll('[data-r]'), function (b) { b.setAttribute('aria-pressed', +b.getAttribute('data-r') === st.ratio ? 'true' : 'false'); });
+    [].forEach.call(document.querySelectorAll('[data-c]'), function (b) { b.setAttribute('aria-pressed', +b.getAttribute('data-c') === st.C0 ? 'true' : 'false'); });
+  }
+  function chart() { $('chart').innerHTML = chartSVG(st.K, st.C0); }
+  function start() {
+    RD.DH = st.ratio * RD.DA; RD.DT = dtFor();
+    a0 = steady(st.K);
+    S = makeSheet(120, 120); seedField(S, st.K, st.seed);
+    T = makeTube(taper(st.C0, TAIL_TIP, TAIL_L)); seedField(T, st.K, st.seed);
+    done = false; document.documentElement.removeAttribute('data-done'); outs(); chart(); say(); paint();
+    if (!running) { running = true; requestAnimationFrame(tick); }
+  }
+  function tick() {
+    if (document.hidden) { running = false; return; }
+    var budget = 2600000, n = Math.max(1, Math.floor(budget / (S.M + T.M))), left = Math.ceil((T_END - S.t) / RD.DT - 1e-6);
+    n = Math.min(n, left);
+    if (n > 0) { stepField(S, n); stepField(T, n); }
+    if (S.t >= T_END - 1e-6) done = true;
+    if (!still || done) paint();
+    say();
+    if (done) { running = false; document.documentElement.setAttribute('data-done', '1'); return; }
+    requestAnimationFrame(tick);
+  }
+  document.addEventListener('visibilitychange', function () { if (!document.hidden && !done && S && !running) { running = true; requestAnimationFrame(tick); } });
+  $('k').addEventListener('input', function () { st.K = +this.value; start(); });
+  $('ratio').addEventListener('input', function () { st.ratio = +this.value; start(); });
+  $('c0').addEventListener('input', function () { st.C0 = +this.value; start(); });
+  [].forEach.call(document.querySelectorAll('[data-k]'), function (b) { b.addEventListener('click', function () { st.K = +b.getAttribute('data-k'); $('k').value = st.K; start(); }); });
+  [].forEach.call(document.querySelectorAll('[data-r]'), function (b) { b.addEventListener('click', function () { st.ratio = +b.getAttribute('data-r'); $('ratio').value = st.ratio; start(); }); });
+  [].forEach.call(document.querySelectorAll('[data-c]'), function (b) { b.addEventListener('click', function () { st.C0 = +b.getAttribute('data-c'); $('c0').value = st.C0; start(); }); });
+  [].forEach.call(document.querySelectorAll('.again'), function (b) { b.addEventListener('click', function () { st.seed = (st.seed % 9973) + 1; start(); }); });
+  // start only when the drawing is first on screen, so the page loads quietly
+  var begun = false;
+  function begin() { if (!begun) { begun = true; start(); } }
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) { if (es.some(function (e) { return e.isIntersecting; })) { io.disconnect(); begin(); } });
+    io.observe(sheetCv);
+  } else begin();
+})();
+
+</script>
+</body>
+</html>
