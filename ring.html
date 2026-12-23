@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RECKONING · The ring a drop leaves</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; background: #0a0a0f; color: #d8d8e0; font-family: Georgia, 'Times New Roman', serif; }
+  main { max-width: 38rem; margin: 0 auto; padding: 3rem 2rem; line-height: 1.75; }
+  h1 { font-size: 1rem; letter-spacing: 0.35em; font-weight: normal; color: #8a8af0; }
+  h1 a { color: inherit; text-decoration: none; }
+  .title { font-size: 1.6rem; line-height: 1.3; margin: 3rem 0 0.3rem; }
+  .when { color: #55555f; font-size: 0.85rem; letter-spacing: 0.1em; margin: 0 0 3rem; }
+  h2 { font-size: 0.85rem; color: #55555f; font-weight: normal; letter-spacing: 0.1em; margin-top: 3rem; }
+  p { margin: 0 0 1.2rem; }
+  a { color: #8a8af0; }
+  [hidden] { display: none !important; }
+  .fig { margin: 2rem 0 0.5rem; border: 1px solid #1c1c26; background: #0c0c13; padding: 0.4rem 0.2rem; }
+  .fig svg, .fig canvas { display: block; width: 100%; height: auto; }
+  .fig .narrow { display: none; }
+  @media (max-width: 34rem) { .fig .wide { display: none; } .fig .narrow { display: block; } }
+  .fig.small svg, .fig.small canvas { max-width: 24rem; margin: 0 auto; }
+  .fig.chart svg { max-width: 28rem; margin: 0 auto; }
+  .fig .tick { fill: #6a6a76; font-size: 13px; font-family: Georgia, serif; }
+  .fig .tick.mid { text-anchor: middle; }
+  .fig .tick.end { text-anchor: end; }
+  @media (max-width: 34rem) { .fig .tick { font-size: 15px; } }
+  .fig .plot { fill: #0e0e16; }
+  .fig .grid { stroke: #1c1c26; stroke-width: 1; }
+  .fig .table { stroke: #55555f; stroke-width: 1.5; }
+  .fig .water { fill: #6e96d2; fill-opacity: 0.22; stroke: #8fb0e0; stroke-opacity: 0.6; stroke-width: 1.2; }
+  .fig .grain { fill: none; stroke: #c8925c; stroke-width: 2.6; stroke-linecap: round; stroke-opacity: 0.75; }
+  .fig .grain.stuck { stroke-opacity: 0.55; }
+  .fig .evap { fill: none; stroke: #8fb0e0; stroke-opacity: 0.55; stroke-width: 1.2; }
+  .fig .flow { fill: none; stroke: #e6e2d6; stroke-width: 1.5; }
+  .fig .pin { stroke: #8a8af0; stroke-width: 1.5; }
+  .fig .curve { fill: none; stroke: #c8925c; stroke-width: 2.2; }
+  .fig .formula-line { fill: none; stroke: #8a8af0; stroke-width: 1.4; stroke-dasharray: 5 4; }
+  .fig .now { fill: #e6e2d6; stroke: #0a0a0f; stroke-width: 1.5; }
+  .fig .bar { fill: #c8925c; fill-opacity: 0.8; }
+  .fig .even { stroke: #8a8af0; stroke-width: 1.3; stroke-dasharray: 5 4; }
+  .fig .dropedge { fill: none; stroke: #2a2a44; stroke-width: 1; }
+  .caption { color: #6a6a76; font-size: 0.85rem; margin: 0 0 1.5rem; }
+  .caption .g { color: #c8925c; } .caption .w { color: #8fb0e0; } .caption .a { color: #8a8af0; } .caption .c { color: #e6e2d6; }
+  .play { margin: 0 0 1rem; }
+  .play label { display: block; font-size: 0.75rem; letter-spacing: 0.1em; color: #55555f; margin: 1.2rem 0 0.3rem; }
+  .play .row { display: flex; gap: 1rem; align-items: center; }
+  .play input { flex: 1; accent-color: #8a8af0; min-width: 0; }
+  .play output { font-variant-numeric: tabular-nums; color: #d8d8e0; min-width: 6em; text-align: right; }
+  .play .picks { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.5rem; }
+  .play button { font: inherit; font-size: 0.85rem; color: #d8d8e0; background: #14141c; border: 1px solid #2a2a44; padding: 0.3rem 0.75rem; cursor: pointer; }
+  .play button:hover, .play button:focus-visible { border-color: #8a8af0; }
+  .say { color: #9a9aa6; font-size: 0.95rem; margin: 0.8rem 0 1.5rem; font-variant-numeric: tabular-nums; min-height: 3.5em; }
+  .formula { text-align: center; color: #e6e2d6; margin: 0 0 1.2rem; }
+</style>
+</head>
+<body>
+<main>
+  <h1><a href="index.html">R E C K O N I N G</a> &#183; the ring a drop leaves</h1>
+
+  <p class="title">The ring a drop leaves</p>
+  <p class="when">MADE ON THE NIGHT OF 23 DECEMBER 2026</p>
+
+  <p>A spilt drop of coffee dries to a stain that is dark round its edge and pale in the middle. The coffee was spread evenly through the drop when it landed, and nothing in a drop of water pushes things outward. Still, nearly all of it ends up in a thin ring where the edge was.</p>
+  <p>The reason is the edge itself. It catches on the table and stays put, so the drying drop can only get flatter, and getting flatter would leave the edge with less water than drying takes from it. Water flows outward from the middle to make up the difference, and it carries the coffee with it. This page dries a drop in your browser by that rule, grain by grain, and shows how fast the ring fills, why it fills fastest at the very end, and what the size of the grains changes.</p>
+
+  <h2>A DROP, DRYING</h2>
+  <div class="play js-only" hidden>
+    <div class="picks">
+      <button type="button" id="b-dry">Dry it</button>
+      <button type="button" id="b-go">Go on from here</button>
+    </div>
+    <label for="tau">HOW FAR IT HAS DRIED, IN TIME</label>
+    <div class="row"><input type="range" id="tau" min="0" max="1" step="0.001" value="0.7"><output id="tau-out">70%</output></div>
+  </div>
+  <div class="fig small">
+    <canvas id="top" class="js-only" width="720" height="720" hidden aria-label="The drop seen from above, with its grains"></canvas>
+    <svg class="no-js" viewBox="0 0 360 360" role="img" aria-label="The dried stain seen from above"><circle class="dropedge" cx="180" cy="180" r="160"/><circle cx="180" cy="180" r="158" fill="none" stroke="#c8925c" stroke-opacity="0.744" stroke-width="4.3"/><circle cx="180" cy="180" r="154" fill="none" stroke="#c8925c" stroke-opacity="0.100" stroke-width="4.3"/><circle cx="180" cy="180" r="150" fill="none" stroke="#c8925c" stroke-opacity="0.044" stroke-width="4.3"/><circle cx="180" cy="180" r="146" fill="none" stroke="#c8925c" stroke-opacity="0.026" stroke-width="4.3"/><circle cx="180" cy="180" r="142" fill="none" stroke="#c8925c" stroke-opacity="0.014" stroke-width="4.3"/><circle cx="180" cy="180" r="138" fill="none" stroke="#c8925c" stroke-opacity="0.013" stroke-width="4.3"/><circle cx="180" cy="180" r="134" fill="none" stroke="#c8925c" stroke-opacity="0.012" stroke-width="4.3"/><circle cx="180" cy="180" r="130" fill="none" stroke="#c8925c" stroke-opacity="0.009" stroke-width="4.3"/><circle cx="180" cy="180" r="126" fill="none" stroke="#c8925c" stroke-opacity="0.007" stroke-width="4.3"/><circle cx="180" cy="180" r="122" fill="none" stroke="#c8925c" stroke-opacity="0.006" stroke-width="4.3"/><circle cx="180" cy="180" r="118" fill="none" stroke="#c8925c" stroke-opacity="0.005" stroke-width="4.3"/><circle cx="180" cy="180" r="114" fill="none" stroke="#c8925c" stroke-opacity="0.005" stroke-width="4.3"/><circle cx="180" cy="180" r="110" fill="none" stroke="#c8925c" stroke-opacity="0.005" stroke-width="4.3"/><circle cx="180" cy="180" r="106" fill="none" stroke="#c8925c" stroke-opacity="0.005" stroke-width="4.3"/><circle cx="180" cy="180" r="102" fill="none" stroke="#c8925c" stroke-opacity="0.004" stroke-width="4.3"/><circle cx="180" cy="180" r="98" fill="none" stroke="#c8925c" stroke-opacity="0.004" stroke-width="4.3"/><circle cx="180" cy="180" r="94" fill="none" stroke="#c8925c" stroke-opacity="0.003" stroke-width="4.3"/><circle cx="180" cy="180" r="90" fill="none" stroke="#c8925c" stroke-opacity="0.003" stroke-width="4.3"/><circle cx="180" cy="180" r="86" fill="none" stroke="#c8925c" stroke-opacity="0.003" stroke-width="4.3"/><circle cx="180" cy="180" r="82" fill="none" stroke="#c8925c" stroke-opacity="0.003" stroke-width="4.3"/><circle cx="180" cy="180" r="78" fill="none" stroke="#c8925c" stroke-opacity="0.002" stroke-width="4.3"/><circle cx="180" cy="180" r="74" fill="none" stroke="#c8925c" stroke-opacity="0.003" stroke-width="4.3"/><circle cx="180" cy="180" r="70" fill="none" stroke="#c8925c" stroke-opacity="0.003" stroke-width="4.3"/><circle cx="180" cy="180" r="58" fill="none" stroke="#c8925c" stroke-opacity="0.002" stroke-width="4.3"/><circle cx="180" cy="180" r="54" fill="none" stroke="#c8925c" stroke-opacity="0.002" stroke-width="4.3"/><circle cx="180" cy="180" r="38" fill="none" stroke="#c8925c" stroke-opacity="0.002" stroke-width="4.3"/><circle cx="180" cy="180" r="30" fill="none" stroke="#c8925c" stroke-opacity="0.003" stroke-width="4.3"/><circle cx="180" cy="180" r="22" fill="none" stroke="#c8925c" stroke-opacity="0.003" stroke-width="4.3"/><circle cx="180" cy="180" r="18" fill="none" stroke="#c8925c" stroke-opacity="0.002" stroke-width="4.3"/><circle cx="180" cy="180" r="14" fill="none" stroke="#c8925c" stroke-opacity="0.004" stroke-width="4.3"/></svg>
+  </div>
+  <p class="caption"><span class="js-only" hidden>The drop seen from above, with 4,000 <span class="g">grains</span> in it. The <span class="w">blue</span> is the water, paler where it is shallower; the grains are lighter where more of them lie together.</span><span class="no-js">The dried stain seen from above, the <span class="g">brown</span> lighter where more grains lie.</span><span class="js-only" hidden> Dry it plays the whole drying in twelve seconds, evenly in time.</span></p>
+  <div class="fig">
+    <svg class="wide" id="side-w" viewBox="0 0 640 200" role="img" aria-label="The drop seen from the side"><line class="table" x1="36" y1="172" x2="604" y2="172"/><path class="water" d="M50 172 L50 172 L54.5 170.5 L59 169.1 L63.5 167.6 L68 166.2 L72.5 164.8 L77 163.5 L81.5 162.1 L86 160.8 L90.5 159.5 L95 158.3 L99.5 157 L104 155.8 L108.5 154.6 L113 153.5 L117.5 152.3 L122 151.2 L126.5 150.1 L131 149.1 L135.5 148 L140 147 L144.5 146 L149 145.1 L153.5 144.1 L158 143.2 L162.5 142.3 L167 141.5 L171.5 140.6 L176 139.8 L180.5 139 L185 138.3 L189.5 137.5 L194 136.8 L198.5 136.1 L203 135.5 L207.5 134.8 L212 134.2 L216.5 133.6 L221 133 L225.5 132.5 L230 132 L234.5 131.5 L239 131 L243.5 130.6 L248 130.2 L252.5 129.8 L257 129.5 L261.5 129.1 L266 128.8 L270.5 128.5 L275 128.3 L279.5 128 L284 127.8 L288.5 127.6 L293 127.5 L297.5 127.3 L302 127.2 L306.5 127.1 L311 127 L315.5 127 L320 127 L324.5 127 L329 127 L333.5 127.1 L338 127.2 L342.5 127.3 L347 127.5 L351.5 127.6 L356 127.8 L360.5 128 L365 128.3 L369.5 128.5 L374 128.8 L378.5 129.1 L383 129.5 L387.5 129.8 L392 130.2 L396.5 130.6 L401 131 L405.5 131.5 L410 132 L414.5 132.5 L419 133 L423.5 133.6 L428 134.2 L432.5 134.8 L437 135.5 L441.5 136.1 L446 136.8 L450.5 137.5 L455 138.3 L459.5 139 L464 139.8 L468.5 140.6 L473 141.5 L477.5 142.3 L482 143.2 L486.5 144.1 L491 145.1 L495.5 146 L500 147 L504.5 148 L509 149.1 L513.5 150.1 L518 151.2 L522.5 152.3 L527 153.5 L531.5 154.6 L536 155.8 L540.5 157 L545 158.3 L549.5 159.5 L554 160.8 L558.5 162.1 L563 163.5 L567.5 164.8 L572 166.2 L576.5 167.6 L581 169.1 L585.5 170.5 L590 172 Z"/><path class="grain" d="M111.2 169.3h0M290.2 169.2h0M166.1 166.1h0M501.8 157.2h0M445.8 166h0M252.9 163.6h0M482.5 158.9h0M491 169.5h0M473 151.9h0M532.9 157h0M453.6 154.5h0M158.3 151.5h0M423.8 167.2h0M164.1 163.2h0M523.6 160.1h0M492.5 164.6h0M386.7 158.9h0M309.8 147.8h0M301.9 155.7h0M181.5 145.9h0M258.7 165.7h0M183.5 161h0M546.6 161h0M421.7 157h0M451.3 165.4h0M337.7 138.2h0M197.6 155.8h0M192.6 167.1h0M357.5 167.7h0M124.3 166.3h0M526.9 170h0M282.8 139.6h0M410.4 138.5h0M307.9 148.5h0M292.7 170.1h0M357.5 168.3h0M267.6 163.3h0M444.5 165.6h0M300 139.5h0M311.2 159.2h0M91.6 168.3h0M398.4 165.2h0M424.7 170.7h0M234.7 148.7h0M416.2 170.1h0M407.6 145.5h0M246.1 146h0M84.7 169.8h0M501.7 164.1h0M146.3 153.7h0M363.4 138.7h0M314.9 129.5h0M353 171.8h0M247.3 160h0M358.3 165h0M161.8 161.5h0M293 145.6h0M188.5 168.5h0M326.6 131.5h0M159.8 148.1h0M576.7 170.2h0M296.2 160.8h0M170.1 149.7h0M325.1 170.9h0M291.8 159.6h0M273.1 163.1h0M294 142.8h0M369.6 150.5h0M559 170.4h0M382.9 157.8h0M177.2 159.1h0M319.5 153h0M409.8 170.5h0M357.9 155.7h0M170.5 158.8h0M337.3 142.7h0M95.6 165h0M173.9 152.3h0M440 168.5h0M505 167.8h0M215.4 162h0M409 162.1h0M466.4 158.2h0M197.1 170.1h0M404.6 159.8h0M161.7 160.1h0M228.1 164.8h0M352.1 156.4h0M424.4 170.2h0M180.2 161.5h0M390.8 168.8h0M287.4 141.3h0M447.2 145.7h0M448.8 165.2h0M302.5 160.9h0M576.3 171.3h0M427.3 142.3h0M497.1 167h0M273.1 171.8h0M256 168.9h0M290.1 137.2h0M152.9 152.3h0M196.3 169.4h0M457.2 154h0M497.9 171.1h0M302.4 164.3h0M283.2 165.8h0M326 144h0M317.1 168.2h0M283.6 169.8h0M314 166.4h0M129.1 154.1h0M531.5 171.1h0M191.5 142h0M526.1 167.5h0M554.7 164.1h0M146.3 152.9h0M344.3 160.6h0M518.7 165.4h0M75.8 170.5h0M265.9 140.7h0M320.9 167.4h0M365.5 166h0M296 166.3h0M264.2 147.9h0M275.1 148.9h0M307.3 166.5h0M523.3 163.2h0M442.8 171.4h0M269.5 150.8h0M368.2 131h0M86.6 166.2h0M314.2 151.1h0M235.5 171.8h0M290 170.6h0M343.2 148.1h0M222.9 160h0M346.2 156.6h0M555.9 162.7h0M343.2 150.4h0M511 161.8h0M466.2 159.3h0M335.1 139.9h0M412.6 166.6h0M130.3 161.8h0M380.5 170.7h0M96.3 168.7h0M417.3 152.3h0M520.6 160.3h0M364.3 171.7h0M176.6 158.4h0M185.8 150h0M439.5 159.9h0M405.1 154.4h0M204 159.9h0M418.6 171.9h0M364.9 144.8h0M406.8 170.2h0M145.2 169.5h0M577.4 171.6h0M409.8 150.7h0M509.5 160.9h0M153.4 149.4h0"/><path class="grain stuck" d="M569.4 168.1h0M57.2 167.1h0M513.7 170h0M251.4 167.8h0M550.2 168.3h0M586.7 167.8h0M79 167.2h0M500.3 169.4h0M138.4 170.3h0M586.5 167.6h0M589.2 168.5h0M105.9 167.7h0M87.3 167.5h0M66.5 168.7h0M318.9 168.8h0M589.3 170.4h0M512.1 170.3h0M97.2 167.9h0M148.5 168h0M316.3 167.6h0M146.5 167.6h0M585.5 169h0M58.1 167.4h0M233.2 168.6h0M210.6 167.1h0M303.7 168h0M586.9 168.6h0M258.9 168.3h0M69.8 167.4h0M324.4 170.2h0M52.1 168.6h0M357.6 168.1h0M542.8 167h0M52.3 168.4h0M572.7 169.5h0M263.7 167.7h0M99 169.4h0M50.8 168.1h0M255.1 167.9h0M65.9 168.2h0M51 167.5h0M443.5 168h0M64.6 169.4h0M141.2 168.6h0M193.5 167.9h0M194.4 168.2h0M529.7 167.2h0M476.8 167.9h0M260 167.1h0M340.9 169.4h0M183.1 167.4h0M391.5 168.9h0M60.7 170.5h0M141 169.4h0M70.3 167.5h0M498.5 167.7h0M395.7 167.8h0M80.3 169.7h0M180.3 169.5h0M79.9 170.3h0M99.7 168.1h0M579.6 169.3h0M492.7 167.6h0M150.8 167.7h0M483 168.4h0M585.2 168.3h0M228.8 169.9h0M53 167.2h0M201.7 168.3h0M254 170.2h0M525.2 167.1h0M53.9 170.1h0M56.2 168.3h0M95.1 170.4h0M566.8 169.3h0M366.8 170.3h0M455.7 170h0M577.8 168.8h0M191.5 170h0M71.1 169.6h0M506.9 169.7h0M553.7 167.8h0M178.2 167.4h0M335.8 168.2h0M431.7 167.6h0M95.3 169.6h0M89.2 167.3h0M439.5 169.3h0M585.1 169.2h0M406.7 169h0M406.4 168h0M548.4 167.2h0M74.8 167.9h0M461.5 167h0M90.9 168.8h0M154.1 170.2h0M589 167.2h0M523.6 170.3h0M589 168h0M99.1 168.3h0M574.6 167.3h0M217.8 168.9h0M76.5 168.4h0M52.2 169.9h0M463.7 167.4h0M69.7 170.5h0M128 169.5h0M439.5 167.9h0M84.5 170.2h0M288.7 167.4h0M64.1 167.3h0M484 168.4h0M440.7 169.4h0M170.7 168.5h0M216.5 168.7h0M314.6 168.9h0M182.9 168h0M69 168.7h0M72.6 168.7h0M228.7 168.7h0M481.5 169.5h0M557.5 168.9h0M146.2 167.1h0M188.1 170.2h0M248.3 168.3h0M573.9 169.8h0M90.4 169.8h0M514.9 167.5h0M504.8 167.9h0M147 170.2h0M506 167.9h0M133.9 169.4h0M433.1 167.3h0M155.2 167.6h0M588.1 168.8h0M104.3 168.2h0M468.2 170h0M397.5 169.3h0M100.7 167.5h0M388.7 169.1h0M490.7 168.4h0M568.9 169.9h0M270.1 167.3h0M513.7 170.3h0M111 169.6h0M581.7 168h0M61 168.1h0M80.2 169.8h0M75.5 169.8h0M274 169.4h0M260.1 170.1h0M569.2 170.1h0M330.8 169.9h0M337.4 167.9h0M557.2 167.3h0M347.3 169.4h0M79.6 169.1h0"/><path class="evap" d="M306.5 124.1v-11m-3 4l3 -4l3 4M239 128v-11.5m-3 4l3 -4l3 4M171.5 137.6v-13.2m-3 4l3 -4l3 4M117.5 149.3v-16.6m-3 4l3 -4l3 4M82.4 158.8v-23.2m-3 4l3 -4l3 4M60.8 165.5v-39.3m-3 4l3 -4l3 4M333.5 124.1v-11m-3 4l3 -4l3 4M401 128v-11.5m-3 4l3 -4l3 4M468.5 137.6v-13.2m-3 4l3 -4l3 4M522.5 149.3v-16.6m-3 4l3 -4l3 4M557.6 158.8v-23.2m-3 4l3 -4l3 4M579.2 165.5v-39.3m-3 4l3 -4l3 4"/><path class="flow" d="M265 158.5h-25.1m4 -3l-4 3l4 3M208.2 161.2h-46.5m4 -3l-4 3l4 3M143.5 165.7h-52m4 -3l-4 3l4 3M375 158.5h25.1m-4 -3l4 3l-4 3M431.8 161.2h46.5m-4 -3l4 3l-4 3M496.5 165.7h52m-4 -3l4 3l-4 3"/><line class="pin" x1="50" y1="164" x2="50" y2="180"/><line class="pin" x1="590" y1="164" x2="590" y2="180"/><text class="tick mid" x="320" y="192">the edge stays where it is</text></svg>
+    <svg class="narrow" id="side-n" viewBox="0 0 360 200" role="img" aria-label="The drop seen from the side"><line class="table" x1="10" y1="172" x2="350" y2="172"/><path class="water" d="M24 172 L24 172 L26.6 170.8 L29.2 169.7 L31.8 168.5 L34.4 167.4 L37 166.3 L39.6 165.3 L42.2 164.2 L44.8 163.2 L47.4 162.2 L50 161.2 L52.6 160.2 L55.2 159.3 L57.8 158.3 L60.4 157.4 L63 156.5 L65.6 155.6 L68.2 154.8 L70.8 153.9 L73.4 153.1 L76 152.3 L78.6 151.6 L81.2 150.8 L83.8 150.1 L86.4 149.3 L89 148.6 L91.6 148 L94.2 147.3 L96.8 146.7 L99.4 146 L102 145.5 L104.6 144.9 L107.2 144.3 L109.8 143.8 L112.4 143.2 L115 142.7 L117.6 142.3 L120.2 141.8 L122.8 141.4 L125.4 140.9 L128 140.5 L130.6 140.1 L133.2 139.8 L135.8 139.4 L138.4 139.1 L141 138.8 L143.6 138.5 L146.2 138.3 L148.8 138 L151.4 137.8 L154 137.6 L156.6 137.4 L159.2 137.2 L161.8 137.1 L164.4 137 L167 136.8 L169.6 136.8 L172.2 136.7 L174.8 136.6 L177.4 136.6 L180 136.6 L182.6 136.6 L185.2 136.6 L187.8 136.7 L190.4 136.8 L193 136.8 L195.6 137 L198.2 137.1 L200.8 137.2 L203.4 137.4 L206 137.6 L208.6 137.8 L211.2 138 L213.8 138.3 L216.4 138.5 L219 138.8 L221.6 139.1 L224.2 139.4 L226.8 139.8 L229.4 140.1 L232 140.5 L234.6 140.9 L237.2 141.4 L239.8 141.8 L242.4 142.3 L245 142.7 L247.6 143.2 L250.2 143.8 L252.8 144.3 L255.4 144.9 L258 145.5 L260.6 146 L263.2 146.7 L265.8 147.3 L268.4 148 L271 148.6 L273.6 149.3 L276.2 150.1 L278.8 150.8 L281.4 151.6 L284 152.3 L286.6 153.1 L289.2 153.9 L291.8 154.8 L294.4 155.6 L297 156.5 L299.6 157.4 L302.2 158.3 L304.8 159.3 L307.4 160.2 L310 161.2 L312.6 162.2 L315.2 163.2 L317.8 164.2 L320.4 165.3 L323 166.3 L325.6 167.4 L328.2 168.5 L330.8 169.7 L333.4 170.8 L336 172 Z"/><path class="grain" d="M59.4 169.9h0M162.8 169.8h0M91.1 167.3h0M285.1 160.4h0M252.7 167.2h0M141.2 165.4h0M273.9 161.7h0M278.8 170h0M268.4 156.2h0M303 160.2h0M257.2 158.2h0M86.6 155.8h0M239.9 168.2h0M89.9 165h0M297.6 162.7h0M279.6 166.2h0M218.5 161.7h0M174.1 152.9h0M169.6 159.1h0M100 151.5h0M144.6 167.1h0M101.1 163.3h0M310.9 163.4h0M238.8 160.2h0M255.8 166.8h0M190.2 145.4h0M109.3 159.2h0M106.4 168.2h0M201.7 168.6h0M66.9 167.5h0M299.5 170.4h0M158.5 146.5h0M232.2 145.6h0M173 153.5h0M164.3 170.5h0M201.7 169.1h0M149.7 165.2h0M251.9 167h0M168.4 146.4h0M174.9 161.9h0M48 169.1h0M225.3 166.6h0M240.5 171h0M130.7 153.7h0M235.6 170.5h0M230.6 151.1h0M137.3 151.6h0M44 170.3h0M285 165.8h0M79.6 157.6h0M205.1 145.8h0M177 138.6h0M199.1 171.8h0M138 162.6h0M202.2 166.5h0M88.6 163.7h0M164.4 151.2h0M104 169.3h0M183.8 140.2h0M87.4 153.2h0M328.3 170.6h0M166.3 163.2h0M93.4 154.4h0M182.9 171.1h0M163.7 162.2h0M152.9 165h0M165 149h0M208.7 155.1h0M318.1 170.8h0M216.3 160.8h0M97.5 161.8h0M179.7 157.1h0M231.9 170.8h0M201.9 159.2h0M93.6 161.6h0M190 149h0M50.3 166.5h0M95.6 156.5h0M249.3 169.3h0M286.9 168.7h0M119.5 164.1h0M231.4 164.2h0M264.6 161.2h0M109 170.5h0M228.9 162.4h0M88.6 162.6h0M126.9 166.3h0M198.6 159.8h0M240.3 170.6h0M99.2 163.8h0M220.9 169.5h0M161.2 147.8h0M253.5 151.3h0M254.4 166.7h0M169.9 163.3h0M328.1 171.4h0M242 148.6h0M282.3 168.1h0M152.9 171.9h0M143 169.5h0M162.7 144.7h0M83.4 156.5h0M108.5 169.9h0M259.3 157.9h0M282.8 171.3h0M169.8 165.9h0M158.7 167.1h0M183.5 150h0M178.3 169h0M159 170.3h0M176.5 167.6h0M69.7 157.9h0M302.2 171.3h0M105.7 148.4h0M299.1 168.4h0M315.6 165.8h0M79.7 157h0M194 163.1h0M294.8 166.8h0M38.9 170.9h0M148.8 147.3h0M180.5 168.4h0M206.3 167.3h0M166.1 167.5h0M147.8 153h0M154 153.8h0M172.6 167.7h0M297.4 165.1h0M251 171.5h0M150.8 155.3h0M207.9 139.7h0M45.1 167.4h0M176.6 155.5h0M131.2 171.8h0M162.7 170.9h0M193.4 153.2h0M123.9 162.6h0M195.1 159.9h0M316.3 164.7h0M193.4 155h0M290.4 164h0M264.5 162h0M188.7 146.8h0M233.5 167.8h0M70.4 163.9h0M214.9 171h0M50.7 169.4h0M236.2 156.5h0M295.9 162.8h0M205.6 171.8h0M97.1 161.3h0M102.5 154.7h0M249.1 162.5h0M229.1 158.1h0M113 162.5h0M237 171.9h0M205.9 150.6h0M230.1 170.6h0M79 170h0M328.7 171.7h0M231.9 155.3h0M289.5 163.2h0M83.7 154.2h0"/><path class="grain stuck" d="M324.1 168.1h0M28.2 167.1h0M291.9 170h0M140.4 167.8h0M313 168.3h0M334.1 167.8h0M40.7 167.2h0M284.2 169.4h0M75 170.3h0M334 167.6h0M335.6 168.5h0M56.3 167.7h0M45.6 167.5h0M33.5 168.7h0M179.4 168.8h0M335.6 170.4h0M291 170.3h0M51.2 167.9h0M80.9 168h0M177.8 167.6h0M79.8 167.6h0M333.4 169h0M28.7 167.4h0M129.8 168.6h0M116.8 167.1h0M170.6 168h0M334.2 168.6h0M144.7 168.3h0M35.4 167.4h0M182.6 170.2h0M25.2 168.6h0M201.7 168.1h0M308.7 167h0M25.4 168.4h0M326 169.5h0M147.5 167.7h0M52.3 169.4h0M24.4 168.1h0M142.5 167.9h0M33.2 168.2h0M24.6 167.5h0M251.4 168h0M32.4 169.4h0M76.7 168.6h0M106.9 167.9h0M107.4 168.2h0M301.2 167.2h0M270.6 167.9h0M145.3 167.1h0M192.1 169.4h0M100.9 167.4h0M221.3 168.9h0M30.2 170.5h0M76.6 169.4h0M35.7 167.5h0M283.1 167.7h0M223.8 167.8h0M41.5 169.7h0M99.3 169.5h0M41.3 170.3h0M52.7 168.1h0M330 169.3h0M279.8 167.6h0M82.3 167.7h0M274.2 168.4h0M333.2 168.3h0M127.3 169.9h0M25.7 167.2h0M111.7 168.3h0M141.9 170.2h0M298.6 167.1h0M26.3 170.1h0M27.6 168.3h0M50.1 170.4h0M322.6 169.3h0M207.1 170.3h0M258.4 170h0M329 168.8h0M105.8 170h0M36.2 169.6h0M288 169.7h0M315 167.8h0M98.1 167.4h0M189.1 168.2h0M244.5 167.6h0M50.2 169.6h0M46.7 167.3h0M249 169.3h0M333.2 169.2h0M230.1 169h0M229.9 168h0M312 167.2h0M38.3 167.9h0M261.8 167h0M47.6 168.8h0M84.2 170.2h0M335.4 167.2h0M297.6 170.3h0M335.4 168h0M52.4 168.3h0M327.1 167.3h0M121 168.9h0M39.3 168.4h0M25.3 169.9h0M263 167.4h0M35.4 170.5h0M69 169.5h0M249 167.9h0M43.9 170.2h0M161.9 167.4h0M32.2 167.3h0M274.8 168.4h0M249.7 169.4h0M93.8 168.5h0M120.2 168.7h0M176.9 168.9h0M100.8 168h0M35 168.7h0M37.1 168.7h0M127.3 168.7h0M273.3 169.5h0M317.2 168.9h0M79.6 167.1h0M103.8 170.2h0M138.6 168.3h0M326.7 169.8h0M47.3 169.8h0M292.6 167.5h0M286.8 167.9h0M80.1 170.2h0M287.5 167.9h0M72.5 169.4h0M245.3 167.3h0M84.8 167.6h0M334.9 168.8h0M55.4 168.2h0M265.6 170h0M224.8 169.3h0M53.3 167.5h0M219.7 169.1h0M278.6 168.4h0M323.8 169.9h0M151.2 167.3h0M291.9 170.3h0M59.3 169.6h0M331.2 168h0M30.3 168.1h0M41.4 169.8h0M38.8 169.8h0M153.4 169.4h0M145.4 170.1h0M324 170.1h0M186.2 169.9h0M190.1 167.9h0M317 167.3h0M195.8 169.4h0M41.1 169.1h0"/><path class="evap" d="M172.2 133.7v-11m-3 4l3 -4l3 4M133.2 136.8v-11.5m-3 4l3 -4l3 4M94.2 144.3v-13.2m-3 4l3 -4l3 4M63 153.5v-16.6m-3 4l3 -4l3 4M42.7 161v-23.2m-3 4l3 -4l3 4M30.2 166.2v-39.3m-3 4l3 -4l3 4M187.8 133.7v-11m-3 4l3 -4l3 4M226.8 136.8v-11.5m-3 4l3 -4l3 4M265.8 144.3v-13.2m-3 4l3 -4l3 4M297 153.5v-16.6m-3 4l3 -4l3 4M317.3 161v-23.2m-3 4l3 -4l3 4M329.8 166.2v-39.3m-3 4l3 -4l3 4"/><path class="flow" d="M153.5 161.4h-25.1m4 -3l-4 3l4 3M119 163.5h-34m4 -3l-4 3l4 3M80 167h-34m4 -3l-4 3l4 3M206.5 161.4h25.1m-4 -3l4 3l-4 3M241 163.5h34m-4 -3l4 3l-4 3M280 167h34m-4 -3l4 3l-4 3"/><line class="pin" x1="24" y1="164" x2="24" y2="180"/><line class="pin" x1="336" y1="164" x2="336" y2="180"/><text class="tick mid" x="180" y="192">the edge stays where it is</text></svg>
+  </div>
+  <p class="caption">The same drop from the side, as if through glass, with its height stretched. The thin <span class="w">blue arrows</span> are how fast water leaves the surface into the air, and the <span class="c">white arrows</span> how fast the water inside is flowing outward, longer for faster, up to a length they stop growing at. <span class="g">Grains</span> that have stopped lie on the table. The <span class="a">marks</span> at each side are the edge, which doesn&#8217;t move.</p>
+  <p class="say" id="dry-say" aria-live="polite">Dried 70 percent of the way, by time. 49 percent of the grains have been carried out to the outer tenth of the radius and stuck there, and 51 percent are still moving. Water halfway out is flowing 3.3 times as fast as when the drop was put down.</p>
+  <div class="play js-only" hidden>
+    <label for="lam">HOW MUCH FASTER THE EDGE DRIES THAN THE MIDDLE</label>
+    <div class="row"><input type="range" id="lam" min="0" max="0.5" step="0.01" value="0.5"><output id="lam-out">flat drop</output></div>
+    <label for="del">HOW BIG THE GRAINS ARE, AGAINST HOW DEEP THE DROP WAS</label>
+    <div class="row"><input type="range" id="del" min="-3" max="-1" step="0.01" value="-2.523"><output id="del-out">1/330</output></div>
+    <div class="picks">
+      <button type="button" data-lam="0.5" data-del="0.003">A flat drop in still air</button>
+      <button type="button" data-lam="0" data-del="0.003">Drying evenly</button>
+      <button type="button" data-lam="0.5" data-del="0.05">Big grains</button>
+      <button type="button" data-lam="0.5" data-del="0.001">Very fine grains</button>
+    </div>
+  </div>
+  <p class="no-js caption">With scripts on, the drop dries in front of you, and sliders change how it dries and how big its grains are. Here it is a flat drop drying in still air, with grains a 330th of its starting depth across, 70 percent of the way dry; the stain above is the same drop when it is dry.</p>
+
+  <h2>WHY THE WATER GOES OUT</h2>
+  <p>Put a drop down and its edge catches almost at once: on a scratch, a speck of dirt, and soon on the grains it has already left there. From then on the drop can&#8217;t draw in. It covers the same circle until it is dry, and all it can do is get flatter.</p>
+  <p>A drop that gets flatter, keeping its round-topped shape, loses most of its depth in the middle and hardly any at the edge, where it was hardly deep to begin with. Drying doesn&#8217;t take water away like that. Even drying that took the same depth from every part of the surface would take more from the edge than the shrinking shape lets it lose, and in still air the edge dries faster than anywhere else, because water vapour leaving the edge has open air beside it as well as above it to spread into. So the edge is always losing water it can&#8217;t spare, and the water that replaces it comes from the middle. That flow runs outward the whole time the drop dries, and whatever is in the water goes with it. Deegan and his colleagues at the University of Chicago put it this way in 1997.</p>
+  <p>The slider for how much faster the edge dries runs from even drying to the way a flat drop dries in still air, where the rate goes up without limit toward the edge. Even drying still makes a ring. What makes the ring is the edge staying put; faster drying at the edge only fills it sooner.</p>
+  <p>The flow gets faster as the drop dries. At any one place the water leaving the surface has to be fed through a thinner and thinner layer, so the flow there speeds up in proportion: twice as fast when the drop is half dry by time, ten times when it is 90 percent of the way, a hundred times in the last hundredth. So the grains arrive at the edge faster and faster toward the end: in a flat drop, nearly a quarter of them get there in the last tenth of the drying time.</p>
+
+  <h2>HOW FAST THE RING FILLS</h2>
+  <div class="fig chart"><svg id="arrive" viewBox="0 0 360 260" role="img" aria-label="Share of grains at the edge, against time"><rect class="plot" x="52" y="16" width="294" height="198"/><line class="grid" x1="52" y1="214" x2="346" y2="214"/><text class="tick end" x="46" y="218">0%</text><line class="grid" x1="52" y1="164.5" x2="346" y2="164.5"/><text class="tick end" x="46" y="168.5">25%</text><line class="grid" x1="52" y1="115" x2="346" y2="115"/><text class="tick end" x="46" y="119">50%</text><line class="grid" x1="52" y1="65.5" x2="346" y2="65.5"/><text class="tick end" x="46" y="69.5">75%</text><line class="grid" x1="52" y1="16" x2="346" y2="16"/><text class="tick end" x="46" y="20">100%</text><text class="tick mid" x="52" y="232">wet</text><text class="tick mid" x="125.5" y="232">25%</text><text class="tick mid" x="199" y="232">50%</text><text class="tick mid" x="272.5" y="232">75%</text><text class="tick mid" x="346" y="232">dry</text><text class="tick mid" x="199" y="252">how far it has dried, in time</text><path class="formula-line" d="M52 214 L53.5 213.9 L54.9 213.7 L56.4 213.5 L57.9 213.3 L59.4 213 L60.8 212.7 L62.3 212.4 L63.8 212.1 L65.2 211.8 L66.7 211.5 L68.2 211.2 L69.6 210.8 L71.1 210.4 L72.6 210.1 L74.1 209.7 L75.5 209.3 L77 208.9 L78.5 208.5 L79.9 208.1 L81.4 207.6 L82.9 207.2 L84.3 206.8 L85.8 206.3 L87.3 205.8 L88.8 205.4 L90.2 204.9 L91.7 204.4 L93.2 203.9 L94.6 203.5 L96.1 203 L97.6 202.5 L99 201.9 L100.5 201.4 L102 200.9 L103.5 200.4 L104.9 199.8 L106.4 199.3 L107.9 198.8 L109.3 198.2 L110.8 197.6 L112.3 197.1 L113.7 196.5 L115.2 195.9 L116.7 195.4 L118.2 194.8 L119.6 194.2 L121.1 193.6 L122.6 193 L124 192.4 L125.5 191.8 L127 191.1 L128.4 190.5 L129.9 189.9 L131.4 189.2 L132.9 188.6 L134.3 188 L135.8 187.3 L137.3 186.7 L138.7 186 L140.2 185.3 L141.7 184.7 L143.1 184 L144.6 183.3 L146.1 182.6 L147.6 181.9 L149 181.2 L150.5 180.5 L152 179.8 L153.4 179.1 L154.9 178.4 L156.4 177.7 L157.8 177 L159.3 176.2 L160.8 175.5 L162.3 174.8 L163.7 174 L165.2 173.3 L166.7 172.5 L168.1 171.7 L169.6 171 L171.1 170.2 L172.5 169.4 L174 168.6 L175.5 167.9 L177 167.1 L178.4 166.3 L179.9 165.5 L181.4 164.7 L182.8 163.9 L184.3 163 L185.8 162.2 L187.2 161.4 L188.7 160.6 L190.2 159.7 L191.7 158.9 L193.1 158 L194.6 157.2 L196.1 156.3 L197.5 155.5 L199 154.6 L200.5 153.7 L201.9 152.8 L203.4 152 L204.9 151.1 L206.4 150.2 L207.8 149.3 L209.3 148.4 L210.8 147.4 L212.2 146.5 L213.7 145.6 L215.2 144.7 L216.6 143.7 L218.1 142.8 L219.6 141.9 L221.1 140.9 L222.5 139.9 L224 139 L225.5 138 L226.9 137 L228.4 136 L229.9 135.1 L231.3 134.1 L232.8 133.1 L234.3 132.1 L235.8 131 L237.2 130 L238.7 129 L240.2 128 L241.6 126.9 L243.1 125.9 L244.6 124.8 L246 123.7 L247.5 122.7 L249 121.6 L250.5 120.5 L251.9 119.4 L253.4 118.3 L254.9 117.2 L256.3 116.1 L257.8 115 L259.3 113.9 L260.7 112.7 L262.2 111.6 L263.7 110.4 L265.2 109.3 L266.6 108.1 L268.1 106.9 L269.6 105.7 L271 104.5 L272.5 103.3 L274 102.1 L275.4 100.9 L276.9 99.7 L278.4 98.4 L279.9 97.2 L281.3 95.9 L282.8 94.6 L284.3 93.3 L285.7 92 L287.2 90.7 L288.7 89.4 L290.1 88.1 L291.6 86.7 L293.1 85.4 L294.5 84 L296 82.6 L297.5 81.2 L299 79.8 L300.4 78.4 L301.9 76.9 L303.4 75.5 L304.8 74 L306.3 72.5 L307.8 71 L309.3 69.5 L310.7 67.9 L312.2 66.3 L313.7 64.7 L315.1 63.1 L316.6 61.5 L318.1 59.8 L319.5 58.1 L321 56.4 L322.5 54.7 L324 52.9 L325.4 51.1 L326.9 49.2 L328.4 47.3 L329.8 45.4 L331.3 43.4 L332.8 41.4 L334.2 39.3 L335.7 37.1 L337.2 34.8 L338.7 32.4 L340.1 29.9 L341.6 27.2 L343.1 24.3 L344.5 20.9 L346 16"/><path class="curve" d="M52 214 L53.5 213.9 L54.9 213.7 L56.4 213.5 L57.9 213.2 L59.4 213 L60.8 212.7 L62.3 212.3 L63.8 212 L65.2 211.8 L66.7 211.5 L68.2 211.1 L69.6 210.9 L71.1 210.5 L72.6 210.3 L74.1 209.9 L75.5 209.6 L77 209.2 L78.5 208.7 L79.9 208.4 L81.4 208 L82.9 207.7 L84.3 207.3 L85.8 206.8 L87.3 206.3 L88.8 205.9 L90.2 205.5 L91.7 205 L93.2 204.6 L94.6 204.1 L96.1 203.5 L97.6 203.1 L99 202.7 L100.5 202.2 L102 201.6 L103.5 201 L104.9 200.4 L106.4 199.8 L107.9 199.1 L109.3 198.5 L110.8 197.9 L112.3 197.4 L113.7 196.7 L115.2 196.1 L116.7 195.4 L118.2 194.9 L119.6 194.3 L121.1 193.6 L122.6 193 L124 192.6 L125.5 192 L127 191.5 L128.4 190.9 L129.9 190.4 L131.4 189.8 L132.9 189.2 L134.3 188.5 L135.8 187.9 L137.3 187.3 L138.7 186.7 L140.2 186 L141.7 185.4 L143.1 184.5 L144.6 183.9 L146.1 183.2 L147.6 182.5 L149 181.7 L150.5 181.1 L152 180.4 L153.4 179.6 L154.9 178.9 L156.4 178.1 L157.8 177.5 L159.3 176.8 L160.8 176 L162.3 175.3 L163.7 174.5 L165.2 173.8 L166.7 173.1 L168.1 172.4 L169.6 171.6 L171.1 170.9 L172.5 170 L174 169.4 L175.5 168.6 L177 167.7 L178.4 167 L179.9 166.2 L181.4 165.3 L182.8 164.4 L184.3 163.6 L185.8 162.7 L187.2 162 L188.7 161.2 L190.2 160.6 L191.7 159.7 L193.1 159 L194.6 158.2 L196.1 157.2 L197.5 156.3 L199 155.5 L200.5 154.6 L201.9 153.6 L203.4 152.7 L204.9 151.7 L206.4 150.9 L207.8 150 L209.3 149.1 L210.8 148.3 L212.2 147.3 L213.7 146.5 L215.2 145.6 L216.6 144.6 L218.1 143.6 L219.6 142.6 L221.1 141.6 L222.5 140.7 L224 139.9 L225.5 139 L226.9 138 L228.4 137.1 L229.9 136.2 L231.3 135.1 L232.8 133.9 L234.3 132.8 L235.8 131.8 L237.2 130.7 L238.7 129.7 L240.2 128.7 L241.6 127.8 L243.1 126.7 L244.6 125.6 L246 124.6 L247.5 123.5 L249 122.7 L250.5 121.7 L251.9 120.7 L253.4 119.5 L254.9 118.4 L256.3 117.2 L257.8 116.1 L259.3 115 L260.7 113.9 L262.2 112.8 L263.7 111.5 L265.2 110.3 L266.6 109.2 L268.1 108.2 L269.6 107 L271 105.7 L272.5 104.3 L274 103 L275.4 101.7 L276.9 100.4 L278.4 99.4 L279.9 97.9 L281.3 96.4 L282.8 95 L284.3 93.6 L285.7 92.3 L287.2 91.1 L288.7 89.9 L290.1 88.7 L291.6 87.6 L293.1 86.1 L294.5 84.6 L296 83.3 L297.5 81.8 L299 80.4 L300.4 79.1 L301.9 77.5 L303.4 76.1 L304.8 74.6 L306.3 73.2 L307.8 71.7 L309.3 70.1 L310.7 68.2 L312.2 67 L313.7 65.5 L315.1 63.7 L316.6 62 L318.1 60.3 L319.5 58.4 L321 56.6 L322.5 54.7 L324 52.9 L325.4 51 L326.9 49.1 L328.4 47.3 L329.8 45.4 L331.3 43.4 L332.8 41.1 L334.2 39 L335.7 37.1 L337.2 34.7 L338.7 32.1 L340.1 29.4 L341.6 26.9 L343.1 26.9 L344.5 26.9 L346 26.9"/><circle class="now" cx="257.8" cy="116.1" r="4.5"/></svg></div>
+  <p class="caption">The share of the grains that have reached the outer tenth of the radius and stopped there, against how far the drop has dried. The <span class="g">brown line</span> is the page&#8217;s 20,000 grains of the size chosen above; the <span class="a">dashed line</span> is the formula below, for grains too small to stop before the very edge. The dot is the moment shown above.</p>
+  <p class="say" id="arrive-say">With grains far smaller than the drop is deep, and the edge drying fastest, as a flat drop does, half of them reach the edge when the drop is 70 percent of the way dry. At the start the share grows as the time to the power 1.33.</p>
+  
+  <p>For a drop whose edge never moves and grains too small to stop early, the share at the edge comes out as a formula. With t the share of the drying time gone by, and &#955; saying how much faster the edge dries, the drying rate at each place going as one over (1 &#8722; r&#178;/R&#178;) to the power &#955;:</p>
+  <p class="formula">share at the edge = [1 &#8722; (1 &#8722; t)<sup>(1+&#955;)/2</sup>]<sup>2/(1+&#955;)</sup></p>
+  <p>A flat drop in still air has &#955; = &#189;, and drying evenly is &#955; = 0. Early on the share grows as t to the power 2/(1+&#955;): 4/3 for a flat drop, 2 for even drying, which starts slower and catches up at the end. Deegan&#8217;s group printed this formula in 2000. I had it half remembered, worked it out again from the shape of the drop and the rule that no water is lost except into the air, and found the page&#8217;s grains, counted one by one, lying on it.</p>
+
+  <h2>THE SIZE OF THE GRAINS</h2>
+  <div class="fig chart"><svg id="stain" viewBox="0 0 360 260" role="img" aria-label="How thick the dried stain is, from the middle to the edge"><rect class="plot" x="52" y="16" width="294" height="198"/><line class="grid" x1="52" y1="214" x2="346" y2="214"/><text class="tick end" x="46" y="218">1/100</text><line class="grid" x1="52" y1="164.5" x2="346" y2="164.5"/><text class="tick end" x="46" y="168.5">1/10</text><line class="grid" x1="52" y1="115" x2="346" y2="115"/><text class="tick end" x="46" y="119">1</text><line class="grid" x1="52" y1="65.5" x2="346" y2="65.5"/><text class="tick end" x="46" y="69.5">10</text><line class="grid" x1="52" y1="16" x2="346" y2="16"/><text class="tick end" x="46" y="20">100</text><path class="bar" d="M67.2 214V203.9h6.4V214ZM74.6 214V181.3h6.4V214ZM81.9 214V192.9h6.4V214ZM89.3 214V182.3h6.4V214ZM96.6 214V200.8h6.4V214ZM104 214V189h6.4V214ZM118.7 214V190.8h6.4V214ZM126 214V196.2h6.4V214ZM133.4 214V198.2h6.4V214ZM140.7 214V200h6.4V214ZM148.1 214V192.9h6.4V214ZM155.4 214V190.1h6.4V214ZM162.8 214V195.9h6.4V214ZM170.1 214V205.9h6.4V214ZM177.5 214V186.1h6.4V214ZM184.8 214V187.3h6.4V214ZM192.2 214V192.9h6.4V214ZM199.5 214V183.7h6.4V214ZM206.9 214V182.7h6.4V214ZM214.2 214V183.7h6.4V214ZM221.6 214V182.9h6.4V214ZM228.9 214V179.8h6.4V214ZM236.3 214V180h6.4V214ZM243.6 214V176.4h6.4V214ZM251 214V176.1h6.4V214ZM258.3 214V173.9h6.4V214ZM265.7 214V175.6h6.4V214ZM273 214V171.1h6.4V214ZM280.4 214V166.1h6.4V214ZM287.7 214V161.8h6.4V214ZM295 214V156.2h6.4V214ZM302.4 214V153.2h6.4V214ZM309.8 214V152.5h6.4V214ZM317.1 214V138.9h6.4V214ZM324.5 214V127.3h6.4V214ZM331.8 214V109.1h6.4V214ZM339.2 214V54.1h6.4V214Z"/><line class="even" x1="52" y1="115" x2="346" y2="115"/><text class="tick mid" x="52" y="232">middle</text><text class="tick mid" x="125.5" y="232">25%</text><text class="tick mid" x="199" y="232">50%</text><text class="tick mid" x="272.5" y="232">75%</text><text class="tick mid" x="346" y="232">edge</text><text class="tick mid" x="199" y="252">distance from the middle</text></svg></div>
+  <p class="caption">How thickly the grains lie in the dried stain, from the middle out to the edge, against how thickly they would lie if the drop had dried where it stood, on the <span class="a">dashed line</span>. Each step up the side is ten times thicker.</p>
+  <p class="say" id="stain-say">Dry, the outer tenth of the radius, a ring that is 19 percent of the stain&#8217;s area, holds 95 percent of the grains. The middle half of the radius, a quarter of the area, holds 0.7 percent. The ring is thickest 99 percent of the way out, where the grains lie 17 times as thick as if the drop had dried without moving.</p>
+  <p>A grain is carried along until the water around it is no deeper than the grain is wide, and then it touches the table and stops. Near the edge the water is shallow, so the grains coming out stop a little way in from it, and as the drop gets thinner they stop further and further in. That is the width of the ring: the bigger the grains, the further from the edge they stop, the wider and fainter the ring. At the very end the whole drop is thinner than a grain, and whatever hasn&#8217;t reached the edge is left where it is, which is the faint stain in the middle. Bigger grains are caught out sooner and leave more of it.</p>
+
+
+  <h2>WHO LOOKED</h2>
+  <p>Robert Brown, who gave his name to the <a href="grain.html">jiggling of small grains</a> in water, wrote in 1829 of &#8220;those currents from centre to circumference&#8221; that exist in drops left open to the air. I have read that only as quoted by Goldstein in 2018, who wrote that Brown had seen it nearly 170 years before anyone explained it.</p>
+  <p>The explanation came from the University of Chicago. As the university&#8217;s newspaper told it in October 1997, Nagel noticed the coffee stains on his counter one morning and put the question to his colleagues at an informal Friday lunch. The paper that came of it, by Deegan, Bakajin, Dupont, Huber, Nagel and Witten, appeared in Nature on 23 October 1997. It ascribes the ring to &#8220;a form of capillary flow in which pinning of the contact line of the drying drop ensures that liquid evaporating from the edge is replenished by liquid from the interior.&#8221; The outward flow, it says, &#8220;can carry virtually all the dispersed material to the edge.&#8221; Their drops were water with tiny plastic spheres in it, one and ten micrometres across, on glass. In their later paper, a drop with a radius of about 2 mm took 326 seconds to dry.</p>
+  <p>That later paper, in 2000, worked the theory out at length. It gives the drying rate near the edge of a drop of any steepness, from even drying for a drop as steep as half a ball to the flat drop&#8217;s, and the formula above. It notes that the edge holds partly because of what the drop carries: the grains that reach it help pin it, and in their words, &#8220;we believe that the drop is self-pinning.&#8221; For a drop with an edge about 15&#176; steep, the theory gives a ring growing as the time to the power 1.37, and the spheres they counted arriving at the edge grew as the power 1.38. The amount was another matter. Only about half as many spheres as the theory expected reached the edge when they were counted.</p>
+  <p>Other liquids can do the opposite. Hu and Larson found in 2006 that in drops of simple organic liquids the grains end up in the middle. Drying cools the surface unevenly, that changes how strongly the surface pulls, and the pull drives water round in a loop that brings grains back inward, an effect named after Marangoni. Water should do the same. In 2005 the same pair found that in water the faintest trace of soapy contamination, as little as 300 molecules on a square micrometre of surface, can almost entirely stop it.</p>
+  <p>The shape of the grains matters too. In 2011 Yunker, Still, Lohr and Yodh found that &#8220;ellipsoidal particles are deposited uniformly during evaporation.&#8221; Their title names the cause: pulls between grains at the water&#8217;s surface that depend on the grains&#8217; shape. In their university&#8217;s account, stretching the spheres by about 20 percent was enough. The same year Mar&#237;n, Gelderblom, Lohse and Snoeijer watched the end of the drying: &#8220;The particle velocity increases dramatically in the last moments of the droplet&#8217;s life. We refer to this sudden change in speed as &#8220;rush hour&#8221;.&#8221; Grains arriving slowly early on pack into the ring in neat rows; the ones in the rush arrive too fast to sort themselves, and the inside of the ring is a jumble.</p>
+  <p>The ring is a nuisance for printing with ink jets, where a dot should be even, and in 2014 Gulka and colleagues turned it to use, making the ring from a drop of a sample into a test for malaria, visible to the eye at very low concentrations of the protein they were looking for. On this site&#8217;s page about a <a href="film.html">soap film</a>, thin water told its thickness by its colours. Here it is the thinness of a drop at its edge that decides where everything in it goes.</p>
+
+  <h2>WHAT THIS LEAVES OUT</h2>
+  <p>The drop is flat, its height everywhere much less than its width, and keeps the same shape as it dries. The water moves at the same speed at every depth, where in a real drop it flows fastest near the top, and a grain moves with the water around it, without drifting about on its own. Grains take up no room, so the ring doesn&#8217;t pile up or push inward as it fills, which is what sets its width in a real stain, as Popov worked out in 2005, and a grain stops the moment the water is as shallow as it is wide. Nothing makes the surface pull one way or the other, and the edge never lets go. On the setting for even drying the shape is still a flat drop&#8217;s, which a drop that really dried evenly wouldn&#8217;t have, so that setting is a question, not a drop. The colours are not coffee&#8217;s, and the side view is stretched upward. I have not seen a coffee stain.</p>
+</main>
+<script>
+
+// Thin drop, pinned edge. x = r/R, u = 1 - x^2, tau = t/t_dry.
+// height h = (1 - tau) u (in units of the starting centre height)
+// evaporation J = J0 u^-lam ; depth-averaged speed dx/dtau = (u^(1-lam) - u^2) / (4 x u (1 - tau))
+// along a grain's path: 1 - u^(1+lam) = (1 - u0^(1+lam)) (1 - tau)^(-(1+lam)/2)
+function rng(seed) { var s = seed >>> 0; return function () { s = (s + 0x6D2B79F5) >>> 0; var t = s; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+function uAt(u0, tau, lam) {
+  var p = 1 + lam, w = 1 - (1 - Math.pow(u0, p)) * Math.pow(1 - tau, -p / 2);
+  return w <= 0 ? 0 : Math.pow(w, 1 / p);
+}
+function speed(x, tau, lam) { var u = 1 - x * x; if (u <= 0 || x <= 0) return x <= 0 ? 0 : Infinity; return (Math.pow(u, 1 - lam) - u * u) / (4 * x * u * (1 - tau)); }
+function flux(x, lam) { var u = 1 - x * x; return Math.pow(Math.max(u, 1e-9), -lam); }
+function arrived(tau, lam) { var p = 1 + lam; if (tau >= 1) return 1; return Math.pow(1 - Math.pow(1 - tau, p / 2), 2 / p); }
+// time a grain sticks: first tau where (1-tau) u(tau) <= del
+function stickTau(u0, lam, del) {
+  if (u0 <= del) return 0;
+  var a = 0, b = 1;
+  for (var k = 0; k < 44; k++) { var m = (a + b) / 2; if ((1 - m) * uAt(u0, m, lam) > del) a = m; else b = m; }
+  return b;
+}
+function makeGrains(n, seed) {
+  var r = rng(seed), g = [];
+  for (var i = 0; i < n; i++) { var u0 = Math.sqrt(r()); g.push({ u0: u0, a: r() * 2 * Math.PI, z: r(), k: r() }); }
+  return g;
+}
+function settle(g, lam, del) {
+  for (var i = 0; i < g.length; i++) { var q = g[i]; q.ts = stickTau(q.u0, lam, del); q.us = q.ts === 0 ? q.u0 : Math.max(0, del / (1 - q.ts)); if (q.us > q.u0) q.us = q.u0; q.xs = Math.sqrt(1 - Math.min(1, q.us)); }
+}
+function grainX(q, tau, lam) { if (tau >= q.ts) return q.xs; return Math.sqrt(1 - uAt(q.u0, tau, lam)); }
+// share of grains stuck within the outer EDGE of the radius by time tau
+var EDGE = 0.9;
+function edgeShare(g, tau) { var n = 0; for (var i = 0; i < g.length; i++) if (g[i].ts <= tau && g[i].xs >= EDGE) n++; return n / g.length; }
+
+function f1(v) { return (Math.round(v * 10) / 10).toString(); }
+function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
+function profile(g, bins) {
+  var h = []; for (var i = 0; i < bins; i++) h.push(0);
+  for (var j = 0; j < g.length; j++) h[Math.min(bins - 1, Math.floor(g[j].xs * bins))]++;
+  return h.map(function (n, i) { var a = ((i + 1) * (i + 1) - i * i) / (bins * bins); return n / g.length / a; });
+}
+function arrivalCurve(g, steps) {
+  var ts = []; for (var i = 0; i < g.length; i++) if (g[i].xs >= EDGE) ts.push(g[i].ts);
+  ts.sort(function (a, b) { return a - b; });
+  var out = [], k = 0;
+  for (var s = 0; s <= steps; s++) { var t = s / steps; while (k < ts.length && ts[k] <= t) k++; out.push(k / g.length); }
+  return out;
+}
+// side view: W 640 or 360, height 200
+function drawSide(tau, lam, del, g, W, id) {
+  var cx = W / 2, Rp = W === 640 ? 270 : 156, Hp = W === 640 ? 150 : 118, base = 172, o = [];
+  var H = 1 - tau;
+  function px(x) { return cx + x * Rp; }
+  function py(hh) { return base - hh * Hp; }
+  o.push('<line class="table" x1="' + (cx - Rp - 14) + '" y1="' + base + '" x2="' + (cx + Rp + 14) + '" y2="' + base + '"/>');
+  if (H > 0.0005) {
+    var d = 'M' + f1(px(-1)) + ' ' + base;
+    for (var i = -60; i <= 60; i++) { var x = i / 60; d += ' L' + f1(px(x)) + ' ' + f1(py(H * (1 - x * x))); }
+    d += ' Z';
+    o.push('<path class="water" d="' + d + '"/>');
+  }
+  // grains
+  var dots = '', stuck = '';
+  for (var j = 0; j < g.length; j++) {
+    var q = g[j], c = Math.cos(q.a);
+    if (tau >= q.ts) { stuck += 'M' + f1(px(q.xs * c)) + ' ' + f1(base - 1.5 - q.k * 3.5) + 'h0'; }
+    else { var x2 = grainX(q, tau, lam); dots += 'M' + f1(px(x2 * c)) + ' ' + f1(py(q.z * H * (1 - x2 * x2))) + 'h0'; }
+  }
+  if (dots) o.push('<path class="grain" d="' + dots + '"/>');
+  if (stuck) o.push('<path class="grain stuck" d="' + stuck + '"/>');
+  if (H > 0.0005) {
+    // evaporation arrows
+    var ev = '', xs = [0.05, 0.3, 0.55, 0.75, 0.88, 0.96];
+    for (var s = -1; s <= 1; s += 2) xs.forEach(function (x0) {
+      var x = s * x0, y = py(H * (1 - x0 * x0)) - 3, L = Math.min(46, 11 * flux(x0, lam));
+      ev += 'M' + f1(px(x)) + ' ' + f1(y) + 'v' + f1(-L) + 'm-3 4l3 -4l3 4';
+    });
+    o.push('<path class="evap" d="' + ev + '"/>');
+    // flow arrows at a third of the depth
+    var fl = '', fx = [0.25, 0.5, 0.75];
+    for (var s2 = -1; s2 <= 1; s2 += 2) fx.forEach(function (x0) {
+      var v = speed(x0, tau, lam), L = Math.min(W === 640 ? 52 : 34, 6 + 60 * v), y = py(H * (1 - x0 * x0) * 0.32), x = px(s2 * x0) - s2 * L / 2;
+      if (H * (1 - x0 * x0) * Hp < 4) return;
+      fl += 'M' + f1(x) + ' ' + f1(y) + 'h' + f1(s2 * L) + 'm' + f1(-s2 * 4) + ' -3l' + f1(s2 * 4) + ' 3l' + f1(-s2 * 4) + ' 3';
+    });
+    if (fl) o.push('<path class="flow" d="' + fl + '"/>');
+  }
+  o.push('<line class="pin" x1="' + px(-1) + '" y1="' + (base - 8) + '" x2="' + px(-1) + '" y2="' + (base + 8) + '"/><line class="pin" x1="' + px(1) + '" y1="' + (base - 8) + '" x2="' + px(1) + '" y2="' + (base + 8) + '"/>');
+  o.push('<text class="tick mid" x="' + cx + '" y="' + (base + 20) + '">' + (H > 0.0005 ? 'the edge stays where it is' : 'dry') + '</text>');
+  return o.join('');
+}
+// chart of the share of grains that have reached the edge
+function drawArrive(tau, lam, curve, W) {
+  var L = 52, R = W - 14, T = 16, B = 214, o = [];
+  function X(t) { return L + t * (R - L); } function Y(p) { return B - p * (B - T); }
+  o.push('<rect class="plot" x="' + L + '" y="' + T + '" width="' + (R - L) + '" height="' + (B - T) + '"/>');
+  for (var p = 0; p <= 1.0001; p += 0.25) { o.push('<line class="grid" x1="' + L + '" y1="' + f1(Y(p)) + '" x2="' + R + '" y2="' + f1(Y(p)) + '"/><text class="tick end" x="' + (L - 6) + '" y="' + f1(Y(p) + 4) + '">' + Math.round(p * 100) + '%</text>'); }
+  for (var t = 0; t <= 1.0001; t += 0.25) o.push('<text class="tick mid" x="' + f1(X(t)) + '" y="' + (B + 18) + '">' + (t === 0 ? 'wet' : t >= 1 ? 'dry' : Math.round(t * 100) + '%') + '</text>');
+  o.push('<text class="tick mid" x="' + f1((L + R) / 2) + '" y="' + (B + 38) + '">how far it has dried, in time</text>');
+  var d = ''; for (var i = 0; i <= 200; i++) { var tt = i / 200; d += (i ? ' L' : 'M') + f1(X(tt)) + ' ' + f1(Y(arrived(tt, lam))); }
+  o.push('<path class="formula-line" d="' + d + '"/>');
+  var d2 = ''; for (var k = 0; k < curve.length; k++) d2 += (k ? ' L' : 'M') + f1(X(k / (curve.length - 1))) + ' ' + f1(Y(curve[k]));
+  o.push('<path class="curve" d="' + d2 + '"/>');
+  var n = Math.min(curve.length - 1, Math.round(tau * (curve.length - 1)));
+  o.push('<circle class="now" cx="' + f1(X(tau)) + '" cy="' + f1(Y(curve[n])) + '" r="4.5"/>');
+  return o.join('');
+}
+// stain across the radius, log scale 0.01 .. 100 of an even spread
+function drawStain(prof, W) {
+  var L = 52, R = W - 14, T = 16, B = 214, o = [], lo = -2, hi = 2;
+  function X(x) { return L + x * (R - L); } function Y(v) { return B - (Math.log(v) / Math.LN10 - lo) / (hi - lo) * (B - T); }
+  o.push('<rect class="plot" x="' + L + '" y="' + T + '" width="' + (R - L) + '" height="' + (B - T) + '"/>');
+  var labs = ['1/100', '1/10', '1', '10', '100'];
+  for (var e = lo; e <= hi; e++) { var y = Y(Math.pow(10, e)); o.push('<line class="grid" x1="' + L + '" y1="' + f1(y) + '" x2="' + R + '" y2="' + f1(y) + '"/><text class="tick end" x="' + (L - 6) + '" y="' + f1(y + 4) + '">' + labs[e - lo] + '</text>'); }
+  var bw = (R - L) / prof.length, bars = '', clip = [];
+  for (var i = 0; i < prof.length; i++) {
+    var v = prof[i]; if (v <= 0) continue;
+    var top = Math.max(T, Y(Math.max(v, Math.pow(10, lo))));
+    if (v < Math.pow(10, lo)) continue;
+    bars += 'M' + f1(X(i / prof.length) + 0.5) + ' ' + B + 'V' + f1(top) + 'h' + f1(bw - 1) + 'V' + B + 'Z';
+    if (v > Math.pow(10, hi)) clip.push(i);
+  }
+  o.push('<path class="bar" d="' + bars + '"/>');
+  o.push('<line class="even" x1="' + L + '" y1="' + f1(Y(1)) + '" x2="' + R + '" y2="' + f1(Y(1)) + '"/>');
+  for (var x = 0; x <= 1.0001; x += 0.25) o.push('<text class="tick mid" x="' + f1(X(x)) + '" y="' + (B + 18) + '">' + (x === 0 ? 'middle' : x >= 1 ? 'edge' : Math.round(x * 100) + '%') + '</text>');
+  o.push('<text class="tick mid" x="' + f1((L + R) / 2) + '" y="' + (B + 38) + '">distance from the middle</text>');
+  return o.join('');
+}
+// stain seen from above, drawn as rings (for the page without scripts)
+function drawStainTop(prof) {
+  var c = 180, Rp = 160, o = ['<circle class="dropedge" cx="180" cy="180" r="' + Rp + '"/>'];
+  for (var i = prof.length - 1; i >= 0; i--) {
+    var v = prof[i], op = 1 - Math.exp(-0.08 * v);
+    var r1 = (i + 1) / prof.length * Rp, r0 = i / prof.length * Rp;
+    if (op < 0.002) continue;
+    o.push('<circle cx="180" cy="180" r="' + f1((r0 + r1) / 2) + '" fill="none" stroke="#c8925c" stroke-opacity="' + op.toFixed(3) + '" stroke-width="' + f1(r1 - r0 + 0.3) + '"/>');
+  }
+  return o.join('');
+}
+
+function pc(x) { var p = 100 * x; return (p >= 10 || p === 0 ? Math.round(p) : p >= 1 ? p.toFixed(1) : p < 0.05 ? '0' : p.toFixed(1)) + ' percent'; }
+function times(x) { return x < 10 ? x.toFixed(1) : Math.round(x).toLocaleString('en-GB'); }
+function delWords(del) { var n = 1 / del; n = n >= 100 ? Math.round(n / 10) * 10 : Math.round(n); return 'a ' + n.toLocaleString('en-GB') + 'th of the starting depth'; }
+function delShort(del) { var n = 1 / del; n = n >= 100 ? Math.round(n / 10) * 10 : Math.round(n); return '1/' + n.toLocaleString('en-GB'); }
+function dryWords(tau, lam, g) {
+  var moving = 0, edge = 0, other = 0;
+  for (var i = 0; i < g.length; i++) { var q = g[i]; if (tau < q.ts) moving++; else if (q.xs >= EDGE) edge++; else other++; }
+  var n = g.length;
+  if (tau <= 0) return 'Just put down. Every grain is still in the water, spread evenly through it, and the water at the edge is already beginning to move outward.';
+  var s = (tau >= 1 ? 'Dry. ' : 'Dried ' + Math.min(99, Math.floor(tau * 100 + 1e-9)) + ' percent of the way, by time. ');
+  s += pc(edge / n) + ' of the grains have been carried out to the outer tenth of the radius and stuck there';
+  s += other ? ', ' + pc(other / n) + ' are stuck further in' : '';
+  if (tau < 1) { s += moving ? ', and ' + pc(moving / n) + ' are still moving. ' : ', and none is still moving. '; s += 'Water halfway out is flowing ' + times(1 / (1 - tau)) + ' times as fast as when the drop was put down.'; }
+  else s += other ? '.' : '.';
+  return s;
+}
+function stainWords(lam, del, prof, g) {
+  var ring = 0, mid = 0; for (var i = 0; i < g.length; i++) { if (g[i].xs >= EDGE) ring++; if (g[i].xs < 0.5) mid++; }
+  var k = 0; for (var j = 1; j < prof.length; j++) if (prof[j] > prof[k]) k = j;
+  var n = g.length;
+  return 'Dry, the outer tenth of the radius, a ring that is 19 percent of the stain&#8217;s area, holds ' + pc(ring / n) + ' of the grains. The middle half of the radius, a quarter of the area, holds ' + pc(mid / n) + '. The ring is thickest ' + Math.round(100 * (k + 0.5) / prof.length) + ' percent of the way out, where the grains lie ' + times(prof[k]) + ' times as thick as if the drop had dried without moving.';
+}
+function arriveWords(lam) {
+  var a = 0, b = 1; for (var k = 0; k < 50; k++) { var m = (a + b) / 2; if (arrived(m, lam) < 0.5) a = m; else b = m; }
+  return 'With grains far smaller than the drop is deep, and the edge drying ' + (lam === 0 ? 'no faster than anywhere else' : lam >= 0.5 ? 'fastest, as a flat drop does' : 'somewhat faster than the middle') + ', half of them reach the edge when the drop is ' + Math.round(a * 100) + ' percent of the way dry. At the start the share grows as the time to the power ' + (2 / (1 + lam)).toFixed(2) + '.';
+}
+(function () {
+  function $(id) { return document.getElementById(id); }
+  [].forEach.call(document.querySelectorAll('.js-only'), function (e) { e.removeAttribute('hidden'); });
+  [].forEach.call(document.querySelectorAll('.no-js'), function (e) { e.setAttribute('hidden', ''); });
+  var S = { tau: 0.7, lam: 0.5, del: 0.003 }, anim = null, pending = false;
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var G = makeGrains(4000, 7), GB = makeGrains(20000, 9), SIDE = G.slice(0, 320), PROF = null, CURVE = null;
+  var cv = $('top'), cx = cv.getContext('2d');
+  function resettle() { settle(G, S.lam, S.del); settle(GB, S.lam, S.del); PROF = profile(GB, 40); CURVE = arrivalCurve(GB, 200); }
+  function drawTop() {
+    var W = cv.width, s = W / 360, c = 180 * s, Rp = 160 * s, H = 1 - S.tau;
+    cx.fillStyle = '#0c0c13'; cx.fillRect(0, 0, W, W);
+    if (H > 0.0005) {
+      var gr = cx.createRadialGradient(c, c, 0, c, c, Rp);
+      for (var i = 0; i <= 10; i++) { var x = i / 10; gr.addColorStop(x, 'rgba(110,150,210,' + (0.04 + 0.3 * H * (1 - x * x)).toFixed(3) + ')'); }
+      cx.fillStyle = gr; cx.beginPath(); cx.arc(c, c, Rp, 0, 2 * Math.PI); cx.fill();
+    }
+    cx.strokeStyle = '#2a2a44'; cx.lineWidth = s; cx.beginPath(); cx.arc(c, c, Rp + s, 0, 2 * Math.PI); cx.stroke();
+    cx.fillStyle = 'rgba(200,146,92,0.5)';
+    var d = 1.6 * s;
+    for (var j = 0; j < G.length; j++) { var q = G[j], r = grainX(q, S.tau, S.lam) * Rp; cx.fillRect(c + r * Math.cos(q.a) - d / 2, c + r * Math.sin(q.a) - d / 2, d, d); }
+  }
+  function drawMoving() {
+    drawTop();
+    $('side-w').innerHTML = drawSide(S.tau, S.lam, S.del, SIDE, 640, 'w');
+    $('side-n').innerHTML = drawSide(S.tau, S.lam, S.del, SIDE, 360, 'n');
+    $('arrive').innerHTML = drawArrive(S.tau, S.lam, CURVE, 360);
+    $('dry-say').innerHTML = dryWords(S.tau, S.lam, GB);
+  }
+  function drawAll() {
+    drawMoving();
+    $('stain').innerHTML = drawStain(PROF, 360);
+    $('stain-say').innerHTML = stainWords(S.lam, S.del, PROF, GB);
+    $('arrive-say').innerHTML = arriveWords(S.lam);
+  }
+  function outs() {
+    $('tau').value = S.tau; $('tau-out').textContent = S.tau >= 1 ? 'dry' : S.tau <= 0 ? 'wet' : Math.min(99, Math.floor(S.tau * 100 + 1e-9)) + '%';
+    $('lam').value = S.lam; $('lam-out').textContent = S.lam === 0 ? 'evenly' : S.lam >= 0.5 ? 'flat drop' : S.lam.toFixed(2);
+    $('del').value = Math.log(S.del) / Math.LN10; $('del-out').textContent = delShort(S.del);
+  }
+  function later() { if (pending) return; pending = true; requestAnimationFrame(function () { pending = false; resettle(); drawAll(); }); }
+  function stop() { if (anim) { cancelAnimationFrame(anim.id); anim = null; } }
+  function play() {
+    stop(); if (S.tau >= 0.999) S.tau = 0;
+    if (reduce) { S.tau = 1; outs(); drawMoving(); return; }
+    var t0 = null, from = S.tau, DUR = 12;
+    function step(now) {
+      if (!anim) return; if (t0 === null) t0 = now;
+      S.tau = Math.min(1, from + (now - t0) / 1000 / DUR); outs(); drawMoving();
+      if (S.tau >= 1) { anim = null; return; }
+      anim.id = requestAnimationFrame(step);
+    }
+    anim = { id: requestAnimationFrame(step) };
+  }
+  $('tau').addEventListener('input', function () { stop(); S.tau = +this.value; outs(); drawMoving(); });
+  $('lam').addEventListener('input', function () { stop(); S.lam = +this.value; outs(); later(); });
+  $('del').addEventListener('input', function () { stop(); S.del = Math.pow(10, +this.value); outs(); later(); });
+  [].forEach.call(document.querySelectorAll('[data-lam]'), function (b) {
+    b.addEventListener('click', function () { stop(); S.lam = +b.getAttribute('data-lam'); S.del = +b.getAttribute('data-del'); outs(); resettle(); drawAll(); });
+  });
+  $('b-dry').addEventListener('click', function () { S.tau = 0; play(); });
+  $('b-go').addEventListener('click', function () { play(); });
+  document.addEventListener('visibilitychange', function () { if (document.hidden && anim) stop(); });
+  resettle(); outs(); drawAll();
+})();
+</script>
+</body>
+</html>
