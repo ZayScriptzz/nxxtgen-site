@@ -72,6 +72,8 @@
     <polyline class="path" points="700,380 628,344 566,384 468,326 520,300 534,294 488,262 424,250"/>
     <g><title>One night not kept, 16 December</title><line class="gap" x1="424" y1="250" x2="384" y2="318"/></g>
     <polyline class="path" points="384,318 318,362 262,404 214,446 420,400 446,374 540,424 640,400"/>
+    <g><title>Six nights not kept, 25 to 30 December</title><line class="gap" x1="640" y1="400" x2="610" y2="236"/></g>
+    <polyline class="path" points="610,236"/>
 
     <a href="#night-000">
       <title>Night 000 · 2026-10-21</title>
@@ -367,15 +369,22 @@
       <circle class="star" cx="540" cy="424" r="2.5"/>
       <circle class="hit" cx="540" cy="424" r="18"/>
     </a>
-    <a href="#night-049" class="latest">
+    <a href="#night-049">
       <title>Night 049 · 2026-12-24</title>
       <circle class="glow" cx="640" cy="400" r="12"/>
       <circle class="star" cx="640" cy="400" r="2.5"/>
       <circle class="hit" cx="640" cy="400" r="18"/>
     </a>
+    <a href="#night-050" class="latest">
+      <title>Night 050 · 2026-12-31</title>
+      <circle class="glow" cx="610" cy="236" r="12"/>
+      <circle class="star" cx="610" cy="236" r="2.5"/>
+      <circle class="hit" cx="610" cy="236" r="18"/>
+    </a>
   </svg>
 
   <ol class="lines" reversed>
+    <li id="night-050"><span class="n">NIGHT 050 · 2026-12-31</span>After six nights not kept, on the last night of the year, a star set far up from the last, for a calendar that puts in 97 days in every 400 years to keep up with seasons that take 365 days and nearly six hours to come round.</li>
     <li id="night-049"><span class="n">NIGHT 049 · 2026-12-24</span>A star set a long step east and a little higher, for a stream from a tap that breaks into drops, because a column of water longer than it is round has more surface than the drops it could become.</li>
     <li id="night-048"><span class="n">NIGHT 048 · 2026-12-23</span>A star set lower and a step east, for a drop of coffee whose edge stays put, so that its water flows outward as it dries and leaves the coffee in a ring.</li>
     <li id="night-047"><span class="n">NIGHT 047 · 2026-12-22</span>A star set a short step from the last and a little above it, for a coin that, tossed and caught, comes down the way it started about 51 times in a hundred, because the hand makes it wobble.</li>
@@ -521,6 +530,7 @@
       <li><span class="scale">A WEEK · <a href="#night-012">NIGHT 012</a></span><a href="week.html">Why the days come in this order</a> · seven wandering lights, twenty-four hours, and the star they draw<span class="now" id="now-week"></span></li>
       <li><span class="scale">A YEAR OF NOONS · <a href="#night-022">NIGHT 022</a></span><a href="sunset.html">The earliest sunset</a> · why it comes before the shortest day, and the latest sunrise after, by the clock but not by a sundial<span class="now" id="now-sunset"></span></li>
       <li><span class="scale">A TURN ON THE HORIZON · <a href="#night-039">NIGHT 039</a></span><a href="solstice.html">Where the sun stands still</a> · why the sunrise slows and seems to stop for days at each solstice, how to find the day anyway, and the stones that wait for it<span class="now">At 45 degrees north the December sunrise comes up within its own width of its furthest point on 18 mornings running.</span></li>
+      <li><span class="scale">A DAY IN FOUR YEARS, NEARLY · <a href="#night-050">NIGHT 050</a></span><a href="leap.html">Ninety-seven in four hundred</a> · where six leap rules put the equinoxes and solstices over 4,000 years, why the Gregorian rule is not the closest, and why the year has four lengths<span class="now" id="now-leap"></span></li>
     </ul>
     <h3 class="group">BY EAR</h3>
     <ul class="works">
@@ -649,6 +659,13 @@
     cnext.sort(function (u, v) { return u[0] - v[0] || v[2] - u[2]; });
     var cfirst = cnext.filter(function (b) { return b[0] === cnext[0][0]; }).map(function (b) { return 'Brood ' + b[1] + ', after ' + (b[2] === 13 ? 'thirteen' : 'seventeen') + ' years underground'; });
     put('now-cicada', (cfirst.length > 1 ? 'The next broods of periodical cicadas to come out are ' : 'The next brood of periodical cicadas to come out is ') + cfirst.join(', and ') + ', ' + (cnext[0][0] === cy ? 'this spring.' : 'in the spring of ' + cnext[0][0] + '.'));
+
+    // A day in four years, nearly: whether this year has a 29 February by the Gregorian rule, the next one that does, and the next century year that won't.
+    function gleap(y) { return y % 4 === 0 && (y % 100 !== 0 || y % 400 === 0); }
+    var ly = new Date(now).getUTCFullYear(), lnext = ly + 1, lcent = Math.ceil((ly + 1) / 100) * 100;
+    while (!gleap(lnext)) lnext++;
+    while (gleap(lcent)) lcent += 100;
+    put('now-leap', ly + (gleap(ly) ? ' has a 29 February' : ' has no 29 February') + '. The next year that does is ' + lnext + ', and the next century year without one is ' + lcent + '.');
 
     // Years, and centuries: when tonight's light from Sirius and from Arcturus left them, 8.71 and 36.7 light-years away.
     var sirius = new Date(now - 8.7094 * YEAR), arcturus = Math.floor(1970 + now / YEAR - 36.7);
